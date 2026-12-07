@@ -1,0 +1,2204 @@
+{
+ "schemaVersion": "2.1",
+ "meta": {
+  "id": "nha-o-gia-dinh-3-tang-dn-2026",
+  "title": "Báo giá thi công nhà ở gia đình 2 tầng + tum – Đà Nẵng",
+  "brand": "NEW HOUSE",
+  "language": "vi",
+  "currency": "VND",
+  "purpose": "Trang mẫu quảng cáo công khai – thông tin cá nhân chủ nhà và nhà thầu gốc đã ẩn",
+  "createdAt": "2026-11-20",
+  "updatedAt": "2026-12-07",
+  "session": "T1",
+  "sources": ["HỢP ĐỒNG THI CÔNG (PDF)", "DỰ TOÁN CHI TIẾT (PNG)", "XIN PHÉP XÂY DỰNG (PDF)", "KIẾN TRÚC / KẾT CẤU / MEP (PDF)"],
+  "changelog": [
+   {"session": "A1", "date": "2026-11-20", "text": "Nhập 56 dòng dự toán, hợp đồng, 9 đợt thanh toán, bảo hành, vật tư"},
+   {
+    "session": "A2",
+    "date": "2026-11-24",
+    "text": "Đổi thương hiệu NEW HOUSE TR; thêm tham số VAT, cờ dự toán định mức, 6 hạng mục A/B; E.2 = 0 không tính; cộng B.II.6 vào B.II; tổng 2.073.387.750; HĐ 2.073.400.000; tính lại 9 đợt"
+   },
+   {
+    "session": "A2",
+    "date": "2026-11-24",
+    "text": "v1.2: thương hiệu NEW HOUSE (bỏ TR); địa chỉ công trình đường Phạm Như Hiền; 6 hạng mục A/B theo kế hoạch (gạch 800, cửa nhôm, TBVS, sơn, lan can, chống thấm); thêm cao độ, lưới trục"
+   },
+   {
+    "session": "A3",
+    "date": "2026-11-25",
+    "text": "v1.3: lưới trục theo bản vẽ kiến trúc 1200/3800/4500/4500/5200/800 (lô 20 m) + trục phụ 1' (T2, Tum); VAT theo lịch: 8% đến 31/12/2026, 10% từ 01/01/2027; thêm building.rooms (tên, tầng, khung, diện tích) cho Mô hình 3D"
+   },
+   {
+    "session": "A3b",
+    "date": "2026-11-25",
+    "text": "v1.4: chốt tính cả hai — giữ B.II.6 (6.960.000) và bổ sung chậu + vòi bếp (4.500.000) + 03 bình nước nóng Rossi 20 L (7.500.000) vào D.W; tổng 2.085.387.750; HĐ 2.085.400.000; tính lại 9 đợt"
+   },
+   {
+    "session": "A3c",
+    "date": "2026-11-25",
+    "text": "Đối chiếu 4 hợp đồng P1 đã cập nhật: số liệu khớp; sửa scope (không có bể nước ngầm), điều khoản chậm thanh toán (tạm dừng 10 ngày → chấm dứt sau 07 ngày báo trước), phạt chậm tiến độ tính trên giá trước VAT"
+   },
+   {"session": "A3d", "date": "2026-11-26", "text": "Chốt tường bao mái 0,8 m (ghi chú B.II.3); 4 hợp đồng đã sửa theo chủ nhà"},
+   {
+    "session": "A4",
+    "date": "2026-12-01",
+    "text": "v1.5: E.2 mái che sân thượng trước 25 m² × 1.500.000 = 37.500.000 vào giá (chốt 26/11, HĐ P1); E 96.092.000; tổng 2.122.887.750; HĐ 2.122.900.000; tính lại 9 đợt; địa chỉ văn phòng Bên B; cấp IV; giá trị thiết kế theo định mức ≈ 62,0 tr; estimate.zones3d (dòng dự toán ↔ vùng trên mô hình 3D)"
+   },
+   {
+    "session": "A5",
+    "date": "2026-12-02",
+    "text": "v1.6: schedule — tiến độ 135 ngày / 20 tuần, 26 công việc, 9 mốc thanh toán, ngày khởi công giả định 15/12/2026 (đổi được trên web), vùng tô 3D theo đợt; settings.vat.showOnWeb = true (VAT theo ngày hóa đơn từng đợt)"
+   },
+   {
+    "session": "A5",
+    "date": "2026-12-02",
+    "text": "Anh chốt: ngày khởi công dự kiến 15/12/2026; 26 công việc + 9 mốc như đề xuất; đợt 1 (tạm ứng) xuất hóa đơn khi nhận tiền; giữ lại 2% xuất hóa đơn cùng đợt 9"
+   },
+   {
+    "session": "A6",
+    "date": "2026-12-02",
+    "text": "v1.7: estimate.choiceItems theo D2_phuong_an_B.json — 6 hạng mục, mỗi hạng mục 3 báo giá (quotes), mặc định báo giá 1 (chốt 02/12/2026): ΣA 411.955.000, ΣB 264.033.750, chênh −147.921.250; thêm qty/unit, ghi chú A/B, auxRule (tùy chọn tính lại vật liệu phụ C.14, D.W.11), view3d (vùng + vật liệu minh họa trên 3D). Trang Phương án A/B #/phuong-an"
+   },
+   {
+    "session": "A6b",
+    "date": "2026-12-02",
+    "text": "v1.8 — anh chốt: (1) giá B quy về chưa VAT ÷ 1,08 (quotes.unitPriceGross giữ giá báo) → ΣB 244.470.910, chênh -167.484.090; (2) mặc định tính lại vật liệu phụ C.14, D.W.11 (auxRule.default = true); (3) colorSchemes — 3 phương án phối màu (kết cấu, thô chung + hoàn thiện: sơn, gạch, cửa, cơ khí) áp lên 3D; view3d bỏ màu gạch/nhôm riêng, giữ kiểu lan can"
+   },
+   {
+    "session": "A7",
+    "date": "2026-12-03",
+    "text": "v1.9: designDocs (danh mục 83 bản vẽ KT/KC/MEP + sản phẩm thiết kế PL4), permit (phải xin GPXD, 8 bước + thời hạn theo PL4 HĐ chìa khóa trao tay, giấy tờ chủ nhà chuẩn bị), contracts (4 loại HĐ: giá, VAT, đợt thanh toán, phạm vi, ai cấp vật tư, bảo hành, bản mẫu đã ẩn thông tin public/hop-dong/*.md), contact (Zalo, bản đồ, form thu yêu cầu — chưa gửi, Supabase ở T4), warranty.terms; process.href; menu 12 mục"
+   },
+   {
+    "session": "D5",
+    "date": "2026-12-07",
+    "text": "v2.0: bật dự toán định mức tham khảo (settings.showNormEstimate, normEstimate đọc D3-1.5: Gxd + dự phòng 1.979.725.899 = 93,3% giá HĐ); việc 17: KL dòng C, D theo K8 (giữ đơn giá HĐ, C.9 giữ m² sàn), thêm dòng điều chỉnh C.ĐC +28.840.990 và D.ĐC +1.145.705 → tổng 2.122.887.750, giá HĐ không đổi; A/B tính theo KL K8; phối màu PA1 (s1) đã chốt 06/12; xin phép: đã hỏi UBND phường 06/12 — phải xin GPXD; Zalo đã xác nhận 03/12"
+   },
+   {
+    "session": "T1",
+    "date": "2026-12-07",
+    "text": "v2.1: chữ theo kế hoạch mục 2 — tường 100, bao 150 gạch ống 8×8×19 (bỏ gạch 6 lỗ: materials.rough, scope, colorSchemes.common, tiến độ t10); nền cát đầm 100 + BT lót M100 dày 100 (bỏ cát nền 15 cm). Số liệu không đổi."
+   }
+  ]
+ },
+ "brand": {
+  "name": "NEW HOUSE",
+  "tagline": "Thiết kế · Xây dựng",
+  "colors": {"navy": "#1F3A5F", "brick": "#C8553D", "beige": "#F2E8DA"},
+  "font": "Be Vietnam Pro",
+  "logo": {"horizontal": "brand/newhouse-logo-ngang.svg", "icon": "brand/newhouse-icon.svg"}
+ },
+ "settings": {
+  "vat": {
+   "schedule": [
+    {
+     "ratePercent": 8,
+     "validFrom": "2025-07-01",
+     "validTo": "2026-12-31",
+     "basis": "Giảm 2% thuế GTGT theo Nghị quyết 204/2025/QH15 và Nghị định 174/2025/NĐ-CP (hiệu lực đến hết 31/12/2026)"
+    },
+    {"ratePercent": 10,"validFrom": "2027-01-01", "validTo": null,"basis": "Thuế suất GTGT thông thường 10%"}
+   ],
+   "rateBy": "invoiceDate",
+   "includedInPrice": false,
+   "showOnWeb": true,
+   "note": "Giá chưa gồm VAT. Bên B là doanh nghiệp, xuất hóa đơn GTGT; VAT tính theo ngày xuất hóa đơn từng đợt: đến 31/12/2026 là 8%, từ 01/01/2027 là 10%. Tạm tính 10%: VAT 212.290.000 → sau VAT 2.335.190.000. showOnWeb = true từ A5: web hiện VAT dự kiến theo ngày hóa đơn từng đợt (trang Tiến độ & thanh toán) và tổng sau thuế."
+  },
+  "showNormEstimate": true,
+  "showNormEstimateNote": "Bật từ D5 (07/12/2026): khung \"Dự toán định mức tham khảo\" ở trang Dự toán + Tổng quan, đọc src/data/d3_du_toan_dinh_muc.json (= Project D3/D3_du_toan_dinh_muc.json, schema D3-1.5). Cập nhật D3 thì chép đè file này rồi npm run check.",
+  "showDataIssues": false
+ },
+ "privacy": {
+  "maskedFields": [
+   "Tên chủ đầu tư",
+   "CCCD, điện thoại, địa chỉ chủ đầu tư",
+   "Số thửa, số tờ bản đồ, số lô",
+   "Tên, CCCD, điện thoại, email, tài khoản ngân hàng, địa chỉ của nhà thầu gốc",
+   "Tên công ty/thương hiệu nhà thầu gốc",
+   "Tên kiến trúc sư, kỹ sư ký bản vẽ",
+   "Số hợp đồng"
+  ],
+  "publicFields": ["Tên đường công trình (Phạm Như Hiền) — theo kế hoạch mục 3.1", "Thương hiệu, người đại diện, điện thoại, địa chỉ văn phòng của NEW HOUSE"],
+  "mask": {"name": "XXXXX", "id": "xxxxxx"}
+ },
+ "parties": {
+  "owner": {"name": "XXXXX", "idNumber": "xxxxxx", "phone": "xxxxxx", "address": "XXXXX"},
+  "contractor": {
+   "brand": "NEW HOUSE – Nhà Mới",
+   "representative": "Trần Đức",
+   "title": "KTXD",
+   "phone": "0908 652 469",
+   "phoneE164": "+84908652469",
+   "address": "Khu dân cư Tu Lễ - Lâm Sa, Phường Hội An, TP. Đà Nẵng",
+   "addressSince": "2026-12-01",
+   "email": null,
+   "bankAccount": null,
+   "invoice": "Doanh nghiệp, xuất hóa đơn GTGT"
+  }
+ },
+ "site": {
+  "address": "Đường Phạm Như Hiền, P. Ngũ Hành Sơn, TP. Đà Nẵng",
+  "parcel": {"thuaDat": "xxxx", "toBanDo": "xxx", "lo": "xx"},
+  "lotWidth_m": 5,
+  "lotDepth_m": 20,
+  "lotArea_m2": 100,
+  "frontRoad": "Đường quy hoạch 9m, vỉa hè 4m",
+  "province": "Đà Nẵng",
+  "street": "Phạm Như Hiền",
+  "priceZone": "IIa"
+ },
+ "building": {
+  "type": "Nhà ở gia đình (nhà phố)",
+  "grade": "Cấp IV",
+  "floors": ["Tầng 1", "Tầng 2", "Tầng Tum", "Mái"],
+  "floorAreas_m2": {"foundation": 77.6,"tang1": 97,"tang2": 88,"tum": 30},
+  "totalFloorArea_m2": 215,
+  "foundation": "Móng băng 2 phương (tính 80% DT sàn T1)",
+  "levels": {
+   "cot_0_m": 0,
+   "san_tang2_m": 3.9,
+   "san_tum_m": 7.5,
+   "san_mai_m": 11.1,
+   "totalHeight_m": 11.9,
+   "sanTruoc_m": -0.05,
+   "viaHe_m": -0.25,
+   "note": "Cao độ kiến trúc theo hồ sơ xin phép / mặt cắt A-A; kết cấu ghi mặt sàn +3.850 / +7.450 / +11.050 (bảng dự toán ghi sàn T2 +3,85). Mô hình 3D dùng cao độ kiến trúc."
+  },
+  "concrete": "B20 (M250), đá 1x2",
+  "rebar": "CB240-T (Ø6, Ø8), CB300-V (Ø≥10)",
+  "wc": 3,
+  "grid": {
+   "source": "Bản vẽ kiến trúc — mặt bằng công năng T1, T2, Tum và mặt cắt A-A",
+   "spansLong_mm": [1200,3800,4500,4500,5200,800],
+   "spansLongNote": "Đo từ chỉ giới mặt tiền: 1200 tới trục 1 · 3800 · 4500 · 4500 · 5200 tới trục 5 · 800 tới ranh sau. Tổng 20.000 = chiều sâu lô.",
+   "axesLong": ["1", "2", "3", "4", "5"],
+   "axisOffsets_mm": {"1": 1200,"2": 5000,"3": 9500,"4": 14000,"5": 19200},
+   "auxAxes": [{"name": "1'", "from": "1", "offset_mm": 1400,"levels": ["T2", "Tum"],"note": "Trục phụ mặt tiền tầng 2 và tum (1400 sau trục 1, 2400 trước trục 2)"}],
+   "widthShort_mm": 5000,
+   "axesShort": ["A", "B"]
+  },
+  "rooms": {
+   "note": "Khung phòng (m) đo từ mặt bằng kiến trúc: x từ mép trục A (0) sang trục B (5); y từ chỉ giới mặt tiền (0) vào trong (20). areaLabel_m2 = số ghi trên bản vẽ; null thì web tự tính từ khung (ghi ≈).",
+   "items": [
+    {"id": "t1-san-truoc", "level": "T1", "name": "Sân trước", "x": [0.2,4.8],"y": [0,5],"areaLabel_m2": null,"kind": "outdoor"},
+    {"id": "t1-khach", "level": "T1", "name": "Phòng khách", "x": [0.2,4.8],"y": [5,9.5],"areaLabel_m2": null,"kind": "room"},
+    {"id": "t1-bep", "level": "T1", "name": "Bếp ăn", "x": [0.2,3.1],"y": [9.5,14],"areaLabel_m2": null,"kind": "room"},
+    {"id": "t1-wc1", "level": "T1", "name": "WC1", "x": [0.2,2.6],"y": [14,15.3],"areaLabel_m2": null,"kind": "wet"},
+    {"id": "t1-hanh-lang", "level": "T1", "name": "Hành lang", "x": [2.6,4.8],"y": [14,17.95],"areaLabel_m2": null,"kind": "room"},
+    {"id": "t1-ngu1", "level": "T1", "name": "P.Ngủ 1", "x": [0.2,3.6],"y": [15.3,17.95],"areaLabel_m2": 9,"kind": "room"},
+    {"id": "t1-san-sau", "level": "T1", "name": "Sân sau", "x": [0.2,4.8],"y": [17.95,20],"areaLabel_m2": null,"kind": "outdoor"},
+    {"id": "t1-thang", "level": "T1", "name": "Cầu thang T1 → T2", "x": [3.1,4.8],"y": [9.5,14],"areaLabel_m2": null,"kind": "stair", "detail": "21 bậc, rộng 250, cao ~186"},
+    {"id": "t2-ban-cong", "level": "T2", "name": "Ban công", "x": [0.2,4.8],"y": [0.3,2.6],"areaLabel_m2": null,"kind": "outdoor"},
+    {"id": "t2-master", "level": "T2", "name": "P.Ngủ Master", "x": [0.2,4.8],"y": [2.6,7.95],"areaLabel_m2": 22,"kind": "room"},
+    {"id": "t2-hanh-lang", "level": "T2", "name": "Hành lang", "x": [0.2,1.8],"y": [7.95,9.5],"areaLabel_m2": null,"kind": "room"},
+    {"id": "t2-wc3", "level": "T2", "name": "WC3", "x": [1.8,4.8],"y": [7.95,9.5],"areaLabel_m2": null,"kind": "wet"},
+    {"id": "t2-shc", "level": "T2", "name": "P.Sinh hoạt chung", "x": [0.2,3.1],"y": [9.5,14],"areaLabel_m2": 16,"kind": "room"},
+    {"id": "t2-wc2", "level": "T2", "name": "WC2", "x": [1.6,4.8],"y": [14,15.5],"areaLabel_m2": null,"kind": "wet"},
+    {"id": "t2-ngu2", "level": "T2", "name": "P.Ngủ 2", "x": [0.2,4.8],"y": [15.5,19.2],"areaLabel_m2": 16.5,"kind": "room"},
+    {"id": "t2-thang", "level": "T2", "name": "Cầu thang T2 → Tum", "x": [3.1,4.8],"y": [9.5,14],"areaLabel_m2": null,"kind": "stair", "detail": "21 bậc, rộng 250, cao ~171"},
+    {"id": "tum-san-thuong", "level": "Tum", "name": "Sân thượng trước", "x": [0.2,4.8],"y": [2.6,9.5],"areaLabel_m2": null,"kind": "outdoor"},
+    {"id": "tum-tho", "level": "Tum", "name": "P.Thờ", "x": [0.2,3.1],"y": [9.5,14],"areaLabel_m2": null,"kind": "room"},
+    {"id": "tum-san-phoi", "level": "Tum", "name": "Sân phơi (mái tôn)", "x": [0.2,4.8],"y": [14,19.2],"areaLabel_m2": null,"kind": "outdoor"},
+    {"id": "mai-san", "level": "Mai", "name": "Sân mái (bồn nước, NLMT)", "x": [0.2,4.8],"y": [9.5,14],"areaLabel_m2": null,"kind": "outdoor"}
+   ]
+  }
+ },
+ "contract": {
+  "type": "Khoán gọn phần thô + hoàn thiện",
+  "value": 2122900000,
+  "valueInWords": "Hai tỷ một trăm hai mươi hai triệu chín trăm nghìn đồng",
+  "estimateTotal": 2122887750,
+  "rounding": "Làm tròn tổng dự toán tới hàng trăm nghìn",
+  "vat": "Chưa gồm VAT — lịch thuế suất tại settings.vat (8% hóa đơn đến 31/12/2026, 10% từ 01/01/2027, tính theo ngày hóa đơn từng đợt). Tạm tính 10%: VAT 212.290.000 → 2.335.190.000",
+  "excludes": ["Phí hoàn công (thuế xây dựng)", "VAT"],
+  "durationMonths": 4.5,
+  "durationDays": 135,
+  "durationNote": "Tính cả thứ 7, chủ nhật",
+  "latePenalty": "Chậm quá 10% tổng thời gian (13,5 ngày): phạt 2% giá hợp đồng trước thuế GTGT (trừ lý do được 2 bên xác nhận bằng văn bản)",
+  "changeOrders": "Phát sinh tăng/giảm ngoài hồ sơ thiết kế được 2 bên xác nhận; đơn giá bảng dự toán là cơ sở tính"
+ },
+ "estimate": {
+  "sections": [
+   {
+    "code": "A",
+    "name": "Khảo sát lên bản vẽ thiết kế thi công",
+    "subtotal": 30100000,
+    "includedInTotal": false,
+    "items": [
+     {
+      "code": "A",
+      "name": "Khảo sát, lên bản vẽ thiết kế thi công",
+      "unit": "m2",
+      "qty": 215,
+      "unitPrice": 140000,
+      "amount": 30100000,
+      "note": "Miễn phí thiết kế khi nhận thi công hoàn thiện — KHÔNG cộng vào tổng",
+      "normReference": {"label": "Giá trị thiết kế theo định mức PL VIII TT 36/2026 (công trình cấp IV)", "amount_approx": 62000000,"source": "D1/data/pl8_tu_van.json (phiên D1.9)"}
+     }
+    ]
+   },
+   {
+    "code": "B",
+    "name": "Phần thô",
+    "subtotal": 1355120000,
+    "groups": [
+     {
+      "code": "B.I",
+      "name": "XD phần thô (gồm VT XD, điện, nước phần thô và NC hoàn thiện toàn bộ)",
+      "subtotal": 1240040000,
+      "items": [
+       {"code": "B.I.1", "name": "Móng băng 2 phương (80% diện tích sàn T1)", "unit": "m2", "qty": 77.6,"unitPrice": 3900000,"amount": 302640000},
+       {"code": "B.I.2", "name": "Tầng 1 (19,4m x 5m)", "unit": "m2", "qty": 97,"unitPrice": 3900000,"amount": 378300000},
+       {"code": "B.I.3", "name": "Tầng 2 (17,6m x 5m)", "unit": "m2", "qty": 88,"unitPrice": 3900000,"amount": 343200000},
+       {"code": "B.I.4", "name": "Tầng Tum (6m x 5m)", "unit": "m2", "qty": 30,"unitPrice": 3900000,"amount": 117000000},
+       {
+        "code": "B.I.5",
+        "name": "Thi công phần thô MEP: dây điện, ống luồn PVC đi âm tường, hộp chôn, ống cấp, thoát nước âm tường; nhân công kéo dây, lắp ống, lắp thiết bị điện nước hoàn thiện cơ bản",
+        "unit": "m2",
+        "qty": 215,
+        "unitPrice": 460000,
+        "amount": 98900000
+       }
+      ]
+     },
+     {
+      "code": "B.II",
+      "name": "XD phần phát sinh ngoài diện tích sàn XD",
+      "subtotal": 115080000,
+      "items": [
+       {"code": "B.II.1", "name": "Cổng chính: đào móng, đổ trụ, xây tô, chạy chỉ (5m ngang x cao 2,8m)", "unit": "md", "qty": 5,"unitPrice": 3000000,"amount": 15000000},
+       {"code": "B.II.2", "name": "Tường rào cao 2m sân trước + sân sau (móng, xây tô hoàn thiện) 1+1+0,6+0,6+5m", "unit": "md", "qty": 8.6,"unitPrice": 1800000,"amount": 15480000},
+       {
+        "code": "B.II.3",
+        "name": "Sân thượng: cánh gà hai bên sân thượng mặt tiền, cột chờ thép trụ, giằng khóa đầu, trang trí giả khối mặt tiền, lan can cao 1m sân thượng + sàn mái (theo m2 thực tế)",
+        "unit": "m2",
+        "qty": 63.5,
+        "unitPrice": 1200000,
+        "amount": 76200000,
+        "note": "Đã chốt 26/11/2026: lan can sân thượng Tum cao 1 m; tường bao sàn mái cao 0,8 m (đỉnh +11.900)"
+       },
+       {"code": "B.II.4", "name": "Nhân công lát gạch nền sân sau tầng 1 (0,6x5m)", "unit": "m2", "qty": 3,"unitPrice": 120000,"amount": 360000},
+       {"code": "B.II.5", "name": "Nhân công lát gạch nền sân thượng tầng 2 (1,8x5m)", "unit": "m2", "qty": 9,"unitPrice": 120000,"amount": 1080000},
+       {
+        "code": "B.II.6",
+        "name": "Nhân công lát gạch nền sân thượng tầng Tum (6,8x5m)+(4,8x5m)",
+        "unit": "m2",
+        "qty": 58,
+        "unitPrice": 120000,
+        "amount": 6960000,
+        "note": "Bảng gốc bỏ sót dòng này khỏi tiểu mục II (108.120.000). Phiên A2: đã cộng vào B.II → 115.080.000"
+       },
+       {"code": "B.II.7", "name": "Nhân công ốp đá tổ ong mảng tường trang trí (theo m2 thực tế)", "unit": "m2", "qty": 0,"unitPrice": 150000,"amount": 0},
+       {"code": "B.II.8", "name": "Nhân công ốp gạch tường (theo m2 thực tế)", "unit": "m2", "qty": 0,"unitPrice": 120000,"amount": 0}
+      ]
+     }
+    ]
+   },
+   {
+    "code": "C",
+    "name": "Phần hoàn thiện",
+    "subtotal": 540733250,
+    "note": "Khối lượng theo bản vẽ (K8) – đơn giá hợp đồng – chủng loại thực tế; dòng C.ĐC giữ giá trọn gói",
+    "items": [
+     {
+      "code": "C.1",
+      "name": "Lát gạch nền tầng 1, tầng 2 800x800mm",
+      "unit": "m2",
+      "qty": 117.45,
+      "unitPrice": 320000,
+      "amount": 37584000,
+      "material": "Gạch Viglacera hoặc tương đương",
+      "choiceItem": "ab1",
+      "qtyContract": 140,
+      "amountContract": 44800000,
+      "qtySource": "K8"
+     },
+     {
+      "code": "C.2",
+      "name": "Lát gạch nền sân trước + sân sau 300x600mm (5,5x5)+(2x5)",
+      "unit": "m2",
+      "qty": 34.04,
+      "unitPrice": 280000,
+      "amount": 9531200,
+      "material": "Gạch Viglacera hoặc tương đương",
+      "qtyContract": 38,
+      "amountContract": 10640000,
+      "qtySource": "K8"
+     },
+     {
+      "code": "C.3",
+      "name": "Lát gạch nền 500x500mm sân thượng tầng 2 (3,3x5m) và sân thượng tầng Tum (7,6x5m)+(5,3x5)",
+      "unit": "m2",
+      "qty": 78.005,
+      "unitPrice": 280000,
+      "amount": 21841400,
+      "material": "Gạch Viglacera hoặc tương đương",
+      "qtyContract": 81,
+      "amountContract": 22680000,
+      "qtySource": "K8"
+     },
+     {
+      "code": "C.4",
+      "name": "Lát gạch nền WC 400x800mm: wc1-T1 (1,3x3,5m); wc2-T2 (1,5x3m); wc3-T2 (1,4x3m)",
+      "unit": "m2",
+      "qty": 12.06,
+      "unitPrice": 250000,
+      "amount": 3015000,
+      "material": "Gạch Viglacera hoặc tương đương",
+      "qtyContract": 14,
+      "amountContract": 3500000,
+      "qtySource": "K8"
+     },
+     {
+      "code": "C.5",
+      "name": "Gạch ốp tường WC 400x800mm cao 2,6m",
+      "unit": "m2",
+      "qty": 63.327,
+      "unitPrice": 280000,
+      "amount": 17731560,
+      "material": "Gạch Viglacera hoặc tương đương",
+      "qtyContract": 86,
+      "amountContract": 24080000,
+      "qtySource": "K8"
+     },
+     {
+      "code": "C.6",
+      "name": "Gạch ốp mặt tiền tầng 1 600x1200",
+      "unit": "m2",
+      "qty": 6.9,
+      "unitPrice": 480000,
+      "amount": 3312000,
+      "material": "Gạch Viglacera hoặc tương đương",
+      "qtyContract": 14,
+      "amountContract": 6720000,
+      "qtySource": "K8"
+     },
+     {
+      "code": "C.7",
+      "name": "Đá granit cầu thang, chân cửa",
+      "unit": "m2",
+      "qty": 19.9424,
+      "unitPrice": 1000000,
+      "amount": 19942400,
+      "material": "Đá đen Campuchia; đá kimsa 1,3tr/m2; đá nung kết 1,5tr/m2",
+      "qtyContract": 27,
+      "amountContract": 27000000,
+      "qtySource": "K8"
+     },
+     {
+      "code": "C.8",
+      "name": "Đóng trần thạch cao",
+      "unit": "m2",
+      "qty": 128.63,
+      "unitPrice": 160000,
+      "amount": 20580800,
+      "material": "Khung tấm Vĩnh Tường (bảo hành 5 năm)",
+      "highlighted": true,
+      "qtyContract": 160,
+      "amountContract": 25600000,
+      "qtySource": "K8"
+     },
+     {
+      "code": "C.9",
+      "name": "Phần sơn (tính theo m2 sàn XD): sơn chống thấm tường ngoài + sơn trong nhà",
+      "unit": "m2",
+      "qty": 215,
+      "unitPrice": 480000,
+      "amount": 103200000,
+      "material": "Sơn chống thấm ngoài Jotun: 2 lớp lót kiềm + 2 lớp màu; sơn + bột trét Jotun (3 lớp: 1 lót kiềm giúp bám dính, chống thấm + 2 lớp phủ màu)",
+      "choiceItem": "ab4",
+      "qtyNote": "K8: 1063,166 m² tường sơn — khác đơn vị (HĐ tính theo m² sàn) nên giữ 215 m² sàn"
+     },
+     {
+      "code": "C.10",
+      "name": "Chống thấm ban công, vệ sinh, sân thượng, sàn mái: 2 wc tầng 2 (1,5x3)x2; sân thượng tầng 2 (3,8x5); sân thượng trước tầng Tum (7,6x5); sân thượng sau tầng Tum (5,3x5); sàn tầng mái (5x6)",
+      "unit": "m2",
+      "qty": 139.395,
+      "unitPrice": 550000,
+      "amount": 76667250,
+      "material": "Mapei PU Propan cao cấp; chống thấm sàn bê tông bằng màng Bitumax (bảo hành 8 năm) 550.000/m2; Sika, Vitec hoặc Mapei K11 (bảo hành 5 năm) 280.000/m2",
+      "choiceItem": "ab6",
+      "qtyContract": 122.5,
+      "amountContract": 67375000,
+      "qtySource": "K8"
+     },
+     {
+      "code": "C.11",
+      "name": "Lan can kính tầng 2 (1,8+5+1,2m) + tầng Tum (4,6m) + tay vịn gỗ cầu thang và ô thông tầng (20m)",
+      "unit": "md",
+      "qty": 32.59,
+      "unitPrice": 1300000,
+      "amount": 42367000,
+      "material": "Kính cường lực 10mm, tay vịn gỗ tự nhiên; kính xám khói 1,9tr/md",
+      "highlighted": true,
+      "choiceItem": "ab5",
+      "qtyContract": 32.6,
+      "amountContract": 42380000,
+      "qtySource": "K8"
+     },
+     {
+      "code": "C.12",
+      "name": "Cửa đi nhôm Xingfa + cửa sổ nhôm Xingfa – T1, T2",
+      "unit": "m2",
+      "qty": 50.708,
+      "unitPrice": 2300000,
+      "amount": 116628400,
+      "material": "Nhôm Xingfa nhập tem đỏ, phụ kiện Kinglong hoặc Draho (bảo hành 5 năm)",
+      "highlighted": true,
+      "choiceItem": "ab2",
+      "qtyContract": 51,
+      "amountContract": 117300000,
+      "qtySource": "K8"
+     },
+     {
+      "code": "C.13",
+      "name": "Conwood tầng 1, tầng 2 trang trí dưới ban công",
+      "unit": "m2",
+      "qty": 28.98,
+      "unitPrice": 850000,
+      "amount": 24633000,
+      "highlighted": true,
+      "qtyContract": 36,
+      "amountContract": 30600000,
+      "qtySource": "K8"
+     },
+     {
+      "code": "C.14",
+      "name": "Vật liệu phụ (ke cân bằng, nẹp, keo dán gạch, nêm, bột chà ron)",
+      "unit": "%",
+      "qty": 0.03,
+      "unitPrice": 495275000,
+      "amount": 14858250,
+      "note": "3% × 495.275.000 = Σ thành tiền C.1–C.12 theo khối lượng hợp đồng (giá trọn gói) — giữ nguyên khi cập nhật KL theo bản vẽ; bảng gốc không gồm Conwood C.13",
+      "base": 495275000
+     },
+     {
+      "code": "C.ĐC",
+      "name": "Điều chỉnh khối lượng — giá trọn gói giữ nguyên",
+      "unit": "khoản",
+      "qty": 1,
+      "unitPrice": 28840990,
+      "amount": 28840990,
+      "kind": "adjust",
+      "note": "Khối lượng các dòng trên đã cập nhật theo bản vẽ (bóc tách K8), giữ nguyên đơn giá hợp đồng. Dòng này bù phần chênh để giá trọn gói không đổi (anh chốt 02/12 và 03/12/2026 — việc 17)."
+     }
+    ]
+   },
+   {
+    "code": "D",
+    "name": "Phần thiết bị điện, nước",
+    "subtotal": 121642500,
+    "groups": [
+     {
+      "code": "D.E",
+      "name": "Thiết bị điện",
+      "subtotal": 35523295,
+      "items": [
+       {"code": "D.E.1", "name": "Ổ cắm", "unit": "bộ", "qty": 29,"unitPrice": 80000,"amount": 2320000,"qtyContract": 40,"amountContract": 3200000,"qtySource": "K8"},
+       {"code": "D.E.2", "name": "Công tắc các loại", "unit": "bộ", "qty": 21,"unitPrice": 50000,"amount": 1050000,"qtyContract": 40,"amountContract": 2000000,"qtySource": "K8"},
+       {
+        "code": "D.E.3",
+        "name": "Đèn led ốp trần 12W",
+        "unit": "cái",
+        "qty": 34,
+        "unitPrice": 245000,
+        "amount": 8330000,
+        "material": "Rạng Đông",
+        "qtyContract": 40,
+        "amountContract": 9800000,
+        "qtySource": "K8"
+       },
+       {"code": "D.E.4", "name": "Đèn cầu thang + tường sảnh", "unit": "cái", "qty": 5,"unitPrice": 480000,"amount": 2400000,"qtyContract": 8,"amountContract": 3840000,"qtySource": "K8"},
+       {"code": "D.E.5", "name": "Đèn led ốp trần sảnh", "unit": "cái", "qty": 8,"unitPrice": 480000,"amount": 3840000,"qtyContract": 8,"amountContract": 3840000,"qtySource": "K8"},
+       {"code": "D.E.6", "name": "Tủ điện + CB tổng và tầng", "unit": "bộ", "qty": 2,"unitPrice": 1800000,"amount": 3600000,"qtyContract": 1,"amountContract": 1800000,"qtySource": "K8"},
+       {
+        "code": "D.E.7",
+        "name": "Ống đồng điều hòa",
+        "unit": "md",
+        "qty": 35.6,
+        "unitPrice": 320000,
+        "amount": 11392000,
+        "note": "Đi ngầm chờ",
+        "qtyContract": 20,
+        "amountContract": 6400000,
+        "qtySource": "K8"
+       },
+       {
+        "code": "D.E.8",
+        "name": "Dây mạng",
+        "unit": "cuộn",
+        "qty": 0.27409833333333333,
+        "unitPrice": 3000000,
+        "amount": 822295,
+        "note": "Đi ngầm chờ",
+        "qtyContract": 1.5,
+        "amountContract": 4500000,
+        "qtySource": "K8"
+       },
+       {"code": "D.E.9", "name": "Vật liệu phụ", "unit": "%", "qty": 0.05,"unitPrice": 35380000,"amount": 1769000,"note": "5% x 35.380.000", "base": 35380000}
+      ]
+     },
+     {
+      "code": "D.W",
+      "name": "Thiết bị nước",
+      "subtotal": 84973500,
+      "items": [
+       {
+        "code": "D.W.1",
+        "name": "Lavabo âm bàn + phụ kiện",
+        "unit": "cái",
+        "qty": 3,
+        "unitPrice": 2800000,
+        "amount": 8400000,
+        "material": "Caesar",
+        "choiceItem": "ab3",
+        "qtyContract": 3,
+        "amountContract": 8400000,
+        "qtySource": "K8"
+       },
+       {"code": "D.W.2", "name": "Bàn đá lavabo + khung đỡ thép hộp", "unit": "bộ", "qty": 3,"unitPrice": 2400000,"amount": 7200000},
+       {
+        "code": "D.W.3",
+        "name": "Bồn cầu khối Inax",
+        "unit": "cái",
+        "qty": 3,
+        "unitPrice": 6000000,
+        "amount": 18000000,
+        "material": "Inax",
+        "choiceItem": "ab3",
+        "qtyContract": 3,
+        "amountContract": 18000000,
+        "qtySource": "K8"
+       },
+       {"code": "D.W.4", "name": "Hand vệ sinh", "unit": "cái", "qty": 3,"unitPrice": 310000,"amount": 930000,"qtyContract": 3,"amountContract": 930000,"qtySource": "K8"},
+       {
+        "code": "D.W.5",
+        "name": "Vòi tắm hoa sen nóng lạnh",
+        "unit": "cái",
+        "qty": 3,
+        "unitPrice": 3500000,
+        "amount": 10500000,
+        "choiceItem": "ab3",
+        "qtyContract": 3,
+        "amountContract": 10500000,
+        "qtySource": "K8"
+       },
+       {
+        "code": "D.W.6",
+        "name": "Bồn nước inox 1500L + phụ kiện",
+        "unit": "cái",
+        "qty": 1,
+        "unitPrice": 5500000,
+        "amount": 5500000,
+        "material": "Tân Á",
+        "qtyContract": 1,
+        "amountContract": 5500000,
+        "qtySource": "K8"
+       },
+       {
+        "code": "D.W.7",
+        "name": "Giàn máy NLMT 180L + bình đun",
+        "unit": "bộ",
+        "qty": 1,
+        "unitPrice": 7500000,
+        "amount": 7500000,
+        "material": "Tân Á",
+        "qtyContract": 1,
+        "amountContract": 7500000,
+        "qtySource": "K8"
+       },
+       {"code": "D.W.8", "name": "Gương soi 50x70", "unit": "bộ", "qty": 2,"unitPrice": 800000,"amount": 1600000,"qtyContract": 2,"amountContract": 1600000,"qtySource": "K8"},
+       {"code": "D.W.9", "name": "Thoát sàn 15x15cm", "unit": "cái", "qty": 11,"unitPrice": 120000,"amount": 1320000,"qtyContract": 7,"amountContract": 840000,"qtySource": "K8"},
+       {"code": "D.W.10", "name": "Máy bơm tăng áp", "unit": "cái", "qty": 3,"unitPrice": 3000000,"amount": 9000000,"qtyContract": 3,"amountContract": 9000000,"qtySource": "K8"},
+       {
+        "code": "D.W.11",
+        "name": "Vật liệu phụ",
+        "unit": "%",
+        "qty": 0.05,
+        "unitPrice": 60470000,
+        "amount": 3023500,
+        "note": "5% x 60.470.000 (bảng gốc tính trên D.W.1–D.W.9, không gồm máy bơm); không tính trên các dòng bổ sung D.W.12–14",
+        "base": 60470000
+       },
+       {
+        "code": "D.W.12",
+        "name": "Chậu rửa chén inox 2 hộc Caesar KSH02H082SX",
+        "unit": "cái",
+        "qty": 1,
+        "unitPrice": 3000000,
+        "amount": 3000000,
+        "material": "Caesar",
+        "note": "Bổ sung 25/11/2026 (hợp đồng P1)",
+        "qtyContract": 1,
+        "amountContract": 3000000,
+        "qtySource": "K8"
+       },
+       {
+        "code": "D.W.13",
+        "name": "Vòi rửa chén nóng lạnh Caesar K415C",
+        "unit": "cái",
+        "qty": 1,
+        "unitPrice": 1500000,
+        "amount": 1500000,
+        "material": "Caesar",
+        "note": "Bổ sung 25/11/2026 (hợp đồng P1)"
+       },
+       {
+        "code": "D.W.14",
+        "name": "Bình nước nóng 20 L (WC1 + chậu bếp, WC2, WC3 — theo MEP-05)",
+        "unit": "cái",
+        "qty": 3,
+        "unitPrice": 2500000,
+        "amount": 7500000,
+        "material": "Rossi (Tân Á Đại Thành)",
+        "note": "Bổ sung 25/11/2026 (hợp đồng P1): bản vẽ có 03 BNN nhưng dự toán gốc thiếu",
+        "qtyContract": 3,
+        "amountContract": 7500000,
+        "qtySource": "K8"
+       }
+      ]
+     },
+     {
+      "code": "D.ĐC",
+      "name": "Điều chỉnh khối lượng",
+      "subtotal": 1145705,
+      "items": [
+       {
+        "code": "D.ĐC",
+        "name": "Điều chỉnh khối lượng — giá trọn gói giữ nguyên",
+        "unit": "khoản",
+        "qty": 1,
+        "unitPrice": 1145705,
+        "amount": 1145705,
+        "kind": "adjust",
+        "note": "Khối lượng các dòng trên đã cập nhật theo bản vẽ (bóc tách K8), giữ nguyên đơn giá hợp đồng. Dòng này bù phần chênh để giá trọn gói không đổi (anh chốt 02/12 và 03/12/2026 — việc 17)."
+       }
+      ]
+     }
+    ],
+    "note": "Số lượng theo bản vẽ điện, nước (K7/K8) – đơn giá hợp đồng; dòng D.ĐC giữ giá trọn gói"
+   },
+   {
+    "code": "E",
+    "name": "Hạng mục cơ khí",
+    "subtotal": 96092000,
+    "items": [
+     {"code": "E.1", "name": "Mái che cơ khí sân thượng phía sau lợp tôn (xà gồ sắt hộp 40x80mm, lợp tôn) 5x5m", "unit": "m2", "qty": 25,"unitPrice": 500000,"amount": 12500000},
+     {
+      "code": "E.2",
+      "name": "Mái che sân thượng trước theo thiết kế (5x5m), khung kèo sắt ốp tấm poly",
+      "unit": "m2",
+      "qty": 25,
+      "unitPrice": 1500000,
+      "amount": 37500000,
+      "note": "Đưa vào giá theo hợp đồng chốt 26/11/2026 (trước đó phiên A2 để = 0)",
+      "highlighted": true,
+      "addedAt": "2026-11-26"
+     },
+     {"code": "E.3", "name": "Tôn chống thấm sàn mái", "unit": "m2", "qty": 25,"unitPrice": 500000,"amount": 12500000},
+     {
+      "code": "E.4",
+      "name": "Lam nhôm trang trí mặt tiền màu như thiết kế (38x76mm), 14 thanh x 3,2m",
+      "unit": "md",
+      "qty": 44.8,
+      "unitPrice": 280000,
+      "amount": 12544000,
+      "highlighted": true
+     },
+     {
+      "code": "E.5",
+      "name": "Hệ mái che ô lấy sáng giếng trời (1,2m x 2,4m) + khung bảo vệ sắt hộp sơn trắng + kính cường lực 10mm",
+      "unit": "m2",
+      "qty": 2.88,
+      "unitPrice": 2100000,
+      "amount": 6048000,
+      "note": "Bảng gốc hiển thị 2,9 (làm tròn); thành tiền 6.048.000 tương ứng 2,88 m2",
+      "highlighted": true
+     },
+     {"code": "E.6", "name": "Cổng cơ khí (tùy theo thiết kế)", "unit": "gói", "qty": 1,"unitPrice": 15000000,"amount": 15000000,"material": "Sắt hộp sơn màu theo thiết kế"}
+    ]
+   },
+   {
+    "code": "F",
+    "name": "Vận chuyển giá hạ, dọn dẹp vệ sinh bàn giao",
+    "subtotal": 9300000,
+    "items": [
+     {"code": "F.1", "name": "Vận chuyển toàn bộ giá hạ đi đổ", "unit": "khoản", "qty": 1,"unitPrice": 5000000,"amount": 5000000},
+     {"code": "F.2", "name": "Vệ sinh công nghiệp bàn giao", "unit": "m2", "qty": 215,"unitPrice": 20000,"amount": 4300000}
+    ]
+   }
+  ],
+  "zones3d": {
+   "note": "Dòng dự toán → vùng tô trên mô hình 3D. room:<id> = phòng trong building.rooms; part:<tên> = nhóm cấu kiện trong src/three/spec.ts; level:<T1|T2|Tum|Mai>; all = cả nhà. Dòng không có ở đây = không có vùng riêng (thiết bị rời, vật liệu phụ, khối lượng 0).",
+   "map": {
+    "A": ["all"],
+    "B.I.1": ["part:foundation"],
+    "B.I.2": ["level:T1"],
+    "B.I.3": ["level:T2"],
+    "B.I.4": ["level:Tum"],
+    "B.I.5": ["part:walls"],
+    "B.II.1": ["part:gate"],
+    "B.II.2": ["part:fence"],
+    "B.II.3": ["part:parapet"],
+    "B.II.4": ["room:t1-san-sau"],
+    "B.II.5": ["room:t2-ban-cong"],
+    "B.II.6": ["room:tum-san-thuong", "room:tum-san-phoi"],
+    "C.1": ["room:t1-khach", "room:t1-bep", "room:t1-hanh-lang", "room:t1-ngu1", "room:t2-master", "room:t2-hanh-lang", "room:t2-shc", "room:t2-ngu2"],
+    "C.2": ["room:t1-san-truoc", "room:t1-san-sau"],
+    "C.3": ["room:t2-ban-cong", "room:tum-san-thuong", "room:tum-san-phoi"],
+    "C.4": ["room:t1-wc1", "room:t2-wc2", "room:t2-wc3"],
+    "C.5": ["room:t1-wc1", "room:t2-wc2", "room:t2-wc3"],
+    "C.6": ["part:facadeT1"],
+    "C.7": ["part:stairs"],
+    "C.8": ["part:ceilings"],
+    "C.9": ["part:walls"],
+    "C.10": ["room:t2-wc2", "room:t2-wc3", "room:t2-ban-cong", "room:tum-san-thuong", "room:tum-san-phoi", "room:mai-san"],
+    "C.11": ["part:railings"],
+    "C.12": ["part:windows"],
+    "C.13": ["part:conwood"],
+    "D.E.3": ["part:ceilings"],
+    "D.E.4": ["part:stairs"],
+    "D.E.5": ["room:t1-khach"],
+    "D.W.1": ["room:t1-wc1", "room:t2-wc2", "room:t2-wc3"],
+    "D.W.2": ["room:t1-wc1", "room:t2-wc2", "room:t2-wc3"],
+    "D.W.3": ["room:t1-wc1", "room:t2-wc2", "room:t2-wc3"],
+    "D.W.4": ["room:t1-wc1", "room:t2-wc2", "room:t2-wc3"],
+    "D.W.5": ["room:t1-wc1", "room:t2-wc2", "room:t2-wc3"],
+    "D.W.6": ["part:tank"],
+    "D.W.7": ["room:mai-san"],
+    "D.W.8": ["room:t2-wc2", "room:t2-wc3"],
+    "D.W.9": ["room:t1-wc1", "room:t2-wc2", "room:t2-wc3", "room:t2-ban-cong", "room:tum-san-thuong", "room:tum-san-phoi", "room:mai-san"],
+    "D.W.12": ["room:t1-bep"],
+    "D.W.13": ["room:t1-bep"],
+    "D.W.14": ["room:t1-wc1", "room:t1-bep", "room:t2-wc2", "room:t2-wc3"],
+    "E.1": ["part:roofBack"],
+    "E.2": ["part:roofPoly"],
+    "E.3": ["part:roofTop"],
+    "E.4": ["part:louvers"],
+    "E.5": ["part:skylight"],
+    "E.6": ["part:gate"],
+    "F.1": ["all"],
+    "F.2": ["all"]
+   }
+  },
+  "choiceItems": {
+   "description": "6 hạng mục A/B — A = đúng như dự toán (đã tính trong tổng và giá hợp đồng); B = phương án thay thế, mỗi hạng mục 3 báo giá thị trường, mặc định báo giá 1 (chốt 02/12/2026). Người xem chọn A/B và báo giá trên trang Phương án A/B → web cộng lại tổng dự toán, giá HĐ, VAT tham khảo. Giá hợp đồng ký vẫn theo A; đổi sang B lập phụ lục theo contract.changeOrders.",
+   "source": "D2/data/D2_phuong_an_B.json (phiên D2 v2.2, 02/12/2026)",
+   "priceNote": "Giá B là giá bán lẻ/thi công trọn gói trên web T11–12/2026, đã quy về chưa VAT (÷ 1,08) để so cùng mặt bằng với A; báo giá chính thức khi chủ nhà chọn.",
+   "auxRule": {
+    "default": true,
+    "text": "Tính lại vật liệu phụ theo tỷ lệ bảng gốc (anh chốt 02/12/2026 — mặc định bật): C.14 = 3% chênh lệch các dòng C.1–C.12; D.W.11 = 5% chênh lệch các dòng D.W.1–D.W.9",
+    "lines": {
+     "C.14": {"rate": 0.03,"of": ["C.1", "C.2", "C.3", "C.4", "C.5", "C.6", "C.7", "C.8", "C.9", "C.10", "C.11", "C.12"]},
+     "D.W.11": {"rate": 0.05,"of": ["D.W.1", "D.W.2", "D.W.3", "D.W.4", "D.W.5", "D.W.6", "D.W.7", "D.W.8", "D.W.9"]}
+    }
+   },
+   "totals": {"optionA": 413346650,"optionBDefault": 238575537,"delta": -174771113},
+   "items": [
+    {
+     "id": "ab1",
+     "name": "Gạch lát nền 800×800",
+     "lines": ["C.1"],
+     "qty": 117.45,
+     "unit": "m2",
+     "qtyLabel": "117,45 m² (theo bản vẽ; HĐ 140)",
+     "selected": "A",
+     "defaultQuote": 0,
+     "optionA": {"label": "Viglacera 320.000/m²", "amount": 37584000,"note": "Gạch Viglacera hoặc tương đương (giá trong dự toán khoán)", "unitPrice": 320000},
+     "optionB": {
+      "label": "Gạch 80×80 Taicera (porcelain, SX tại VN)",
+      "unitPrice": 375000,
+      "amount": 44043750,
+      "delta": 6459750,
+      "priceSource": "Báo giá 1/3 thị trường T11–12/2026 — chọn 02/12/2026 (D2)",
+      "note": null
+     },
+     "quotes": [
+      {
+       "label": "Gạch 80×80 Taicera (porcelain, SX tại VN)",
+       "unitPrice": 375000,
+       "unitPriceGross": 405000,
+       "amount": 44043750,
+       "delta": 6459750,
+       "range": "310.000–500.000",
+       "source": "Luxcasa bảng giá 05/2026",
+       "url": "https://gachluxcasa.vn/gia-gach-lat-nen/",
+       "note": "VL",
+       "default": true
+      },
+      {
+       "label": "Gạch 80×80 nhập khẩu Ấn Độ (granite men bóng, loại 1)",
+       "unitPrice": 416700,
+       "unitPriceGross": 450000,
+       "amount": 48941415,
+       "delta": 11357415,
+       "range": "355.000–650.000",
+       "source": "Tổng kho gạch ĐN Tuấn Lộc: \"Ấn Độ từ 450.000\"; Hải Linh 355–480k; Mao Trùng 380–650k",
+       "url": "https://tuanloc.vn/gach-80x80-gia-re-tong-kho-gach-op-lat-da-nang-quang-nam.html",
+       "note": "VL, chưa hao hụt",
+       "default": false
+      },
+      {
+       "label": "Gạch 80×80 nhập khẩu Tây Ban Nha (porcelain loại A)",
+       "unitPrice": 1018500,
+       "unitPriceGross": 1100000,
+       "amount": 119622825,
+       "delta": 82038825,
+       "range": "900.000–1.500.000",
+       "source": "T-Space 1,0–1,5 tr; Hải Linh 990k–1,38 tr; Tuấn Lộc ĐN từ 900k",
+       "url": "https://tspace.com.vn/gia-gach-tay-ban-nha-nhap-khau/",
+       "note": "VL",
+       "default": false
+      }
+     ],
+     "view3d": {"zones": ["room:t1-khach", "room:t1-bep", "room:t1-hanh-lang", "room:t1-ngu1", "room:t2-master", "room:t2-hanh-lang", "room:t2-shc", "room:t2-ngu2"]},
+     "qtyContract": 140
+    },
+    {
+     "id": "ab2",
+     "name": "Cửa, vách nhôm kính",
+     "lines": ["C.12"],
+     "qty": 50.708,
+     "unit": "m2",
+     "qtyLabel": "50,71 m² (theo bản vẽ; HĐ 51)",
+     "selected": "A",
+     "defaultQuote": 0,
+     "optionA": {"label": "Xingfa nhập 2.300.000/m²", "amount": 116628400,"note": "Nhôm Xingfa nhập tem đỏ, phụ kiện Kinglong/Draho, bảo hành 5 năm", "unitPrice": 2300000},
+     "optionB": {
+      "label": "Nhôm Việt Pháp hệ 4400, kính dán an toàn 6,38 mm",
+      "unitPrice": 1111100,
+      "amount": 56341659,
+      "delta": -60286741,
+      "priceSource": "Báo giá 1/3 thị trường T11–12/2026 — chọn 02/12/2026 (D2)",
+      "note": null
+     },
+     "quotes": [
+      {
+       "label": "Nhôm Việt Pháp hệ 4400, kính dán an toàn 6,38 mm",
+       "unitPrice": 1111100,
+       "unitPriceGross": 1200000,
+       "amount": 56341659,
+       "delta": -60286741,
+       "range": "1.050.000–1.250.000",
+       "source": "Minh An Window 1,19 tr; Nhôm kính Hải Tiến 1,2–1,25 tr",
+       "url": "https://minhanwindow.vn/cua-nhom-viet-phap/",
+       "note": "trọn gói, phụ kiện cơ bản; nhôm mỏng hơn Xingfa",
+       "default": true
+      },
+      {
+       "label": "Nhôm Topal Prima (Austdoor), kính cường lực 8 mm",
+       "unitPrice": 1990700,
+       "unitPriceGross": 2150000,
+       "amount": 100944416,
+       "delta": -15683984,
+       "range": "1.800.000–2.500.000",
+       "source": "Minh Huy Window 2026",
+       "url": "https://minhhuywindow.vn/nhom-topal/",
+       "note": "trọn gói",
+       "default": false
+      },
+      {
+       "label": "Nhôm PMA, cửa trượt quay 1,4–1,6 mm",
+       "unitPrice": 2268500,
+       "unitPriceGross": 2450000,
+       "amount": 115031098,
+       "delta": -1597302,
+       "range": "2.200.000–2.700.000",
+       "source": "Adoor 2026",
+       "url": "https://adoor.com.vn/bao-gia-cua-nhom-truot-quay/",
+       "note": "trọn gói, kính 8–10 mm",
+       "default": false
+      }
+     ],
+     "view3d": {"zones": ["part:windows"]},
+     "qtyContract": 51
+    },
+    {
+     "id": "ab3",
+     "name": "Thiết bị vệ sinh",
+     "lines": ["D.W.1", "D.W.3", "D.W.5"],
+     "qty": 3,
+     "unit": "bộ",
+     "qtyLabel": "3 bộ",
+     "selected": "A",
+     "defaultQuote": 0,
+     "optionA": {"label": "Inax / Caesar", "amount": 36900000,"note": "Lavabo Caesar 2.800.000 + bồn cầu khối Inax 6.000.000 + sen nóng lạnh 3.500.000 = 12.300.000/bộ"},
+     "optionB": {
+      "label": "Toto gói 1: bồn cầu 1 khối MS885DT8 + lavabo âm bàn + sen nóng lạnh TBS04302V + vòi lavabo nóng lạnh TLS04301V",
+      "unitPrice": 14365700,
+      "amount": 43097100,
+      "delta": 6197100,
+      "priceSource": "Báo giá 1/3 thị trường T11–12/2026 — chọn 02/12/2026 (D2)",
+      "note": "Giá thiết bị bán lẻ; vòi lavabo tính riêng đã cộng vào giá bộ; chưa gồm phụ kiện (xi phông, dây cấp), công lắp đã có trong B.I.5"
+     },
+     "quotes": [
+      {
+       "label": "Toto gói 1: bồn cầu 1 khối MS885DT8 + lavabo âm bàn + sen nóng lạnh TBS04302V + vòi lavabo nóng lạnh TLS04301V",
+       "unitPrice": 14365700,
+       "unitPriceGross": 15515000,
+       "amount": 43097100,
+       "delta": 6197100,
+       "range": "≈15,5 tr/bộ (vòi 1,9 tr)",
+       "source": "totovietnam.vn (MS885DT8 9.065k KM); tototuantu (chậu âm bàn 1,3–4,6 tr → lấy 2,5 tr); totobm (TBS04302V 2.050k; vòi TLS04301V 1.900k)",
+       "url": "https://totobm.com/bang-gia-thiet-bi-ve-sinh-toto-moi-nhat-2026-cap-nhat-lien-tuc-tai-bm8-vn",
+       "note": "bộ = bồn cầu 9.065.000 + lavabo 2.500.000 + sen 2.050.000 + VÒI LAVABO tính riêng 1.900.000; chưa gồm phụ kiện (xi phông, dây cấp), lắp đặt",
+       "default": true
+      },
+      {
+       "label": "Toto gói 2: MS889DRT8 (men Cefiontect) + lavabo + bộ sen TBG11302VA/TBW01008V + vòi lavabo TLS113C0V",
+       "unitPrice": 22369400,
+       "unitPriceGross": 24159000,
+       "amount": 67108200,
+       "delta": 30208200,
+       "range": "≈24,2 tr/bộ (vòi 2,36 tr)",
+       "source": "totovietnam.vn (MS889DRT8 9.999k); totobm (bộ sen 8.800k); Nội thất Đức Toàn (vòi TLS113C0V 2.360k)",
+       "url": "https://noithatductoan.vn/voi-lavabo-toto/",
+       "note": "bộ = bồn cầu 9.999.000 + lavabo 3.000.000 + sen 8.800.000 + VÒI LAVABO tính riêng 2.360.000; chưa gồm phụ kiện, lắp đặt",
+       "default": false
+      },
+      {
+       "label": "Toto gói 3: MS625DT8 + lavabo bán âm + bộ sen đa chế độ TBG01302VA/TBW01035V + vòi lavabo TLG04301V",
+       "unitPrice": 30592200,
+       "unitPriceGross": 33039600,
+       "amount": 91776600,
+       "delta": 54876600,
+       "range": "≈33,0 tr/bộ (vòi 3,37 tr)",
+       "source": "totovietnam.vn (MS625DT8 15.780k); totobm (bộ sen 10.390k); Hita (vòi TLG04301V 3.369.600)",
+       "url": "https://hita.com.vn/voi-chau-toto-141.html",
+       "note": "bộ = bồn cầu 15.780.000 + lavabo 3.500.000 + sen 10.390.000 + VÒI LAVABO tính riêng 3.369.600; chưa gồm phụ kiện, lắp đặt",
+       "default": false
+      }
+     ],
+     "view3d": {"zones": ["room:t1-wc1", "room:t2-wc2", "room:t2-wc3"]}
+    },
+    {
+     "id": "ab4",
+     "name": "Sơn nước",
+     "lines": ["C.9"],
+     "qty": 215,
+     "unit": "m2",
+     "qtyLabel": "215 m² sàn",
+     "selected": "A",
+     "defaultQuote": 0,
+     "optionA": {"label": "Jotun", "amount": 103200000,"note": "Jotun: chống thấm ngoài 2 lót kiềm + 2 màu; trong 1 lót + 2 phủ, có bột trét", "unitPrice": 480000},
+     "optionB": {
+      "label": "Dulux EasyClean (trong) 1 lót + 2 phủ, KHÔNG bả + Weathershield ngoài",
+      "unitPrice": 197900,
+      "amount": 42548500,
+      "delta": -60651500,
+      "priceSource": "Báo giá 1/3 thị trường T11–12/2026 — chọn 02/12/2026 (D2)",
+      "note": "Quy đổi giá thi công theo m² sơn sang m² sàn: 75% trong + 25% ngoài, 3,0 m² sơn/m² sàn"
+     },
+     "quotes": [
+      {
+       "label": "Dulux EasyClean (trong) 1 lót + 2 phủ, KHÔNG bả + Weathershield ngoài",
+       "unitPrice": 197900,
+       "unitPriceGross": 213750,
+       "amount": 42548500,
+       "delta": -60651500,
+       "range": "60.000–65.000 / 95.000–100.000",
+       "source": "Tavaco (nội thất); Dulux Thủ Đô (ngoại thất)",
+       "url": "https://tavaco.vn/bao-gia-thi-cong-son-dulux-tron-goi.html",
+       "note": "gói rẻ nhất (bỏ bả); × 3.0",
+       "default": true
+      },
+      {
+       "label": "Dulux EasyClean (trong) + Weathershield (ngoài), 2 bả + 1 lót + 2 phủ",
+       "unitPrice": 256900,
+       "unitPriceGross": 277500,
+       "amount": 55233500,
+       "delta": -47966500,
+       "range": "85.000 / 115.000 đ/m² sơn",
+       "source": "Xây dựng Nhân Thủy 2026 (trọn gói)",
+       "url": "https://xaydungnhanthuy.com/son-nha/bao-gia/",
+       "note": "quy đổi: 75% trong + 25% ngoài, × 3.0 m² sơn/m² sàn",
+       "default": false
+      },
+      {
+       "label": "Dulux EasyClean bóng (trong) + Weathershield bóng (ngoài), có bả",
+       "unitPrice": 272600,
+       "unitPriceGross": 294375,
+       "amount": 58609000,
+       "delta": -44591000,
+       "range": "90.000 / 97.500+bả đ/m² sơn",
+       "source": "Dulux Thủ Đô (trọn gói)",
+       "url": "https://duluxthudo.com/son-nha/",
+       "note": "ngoài = 95–100k (1 lót + 2 màu) + 25k bả; × 3.0",
+       "default": false
+      }
+     ],
+     "view3d": {"zones": ["part:walls"]}
+    },
+    {
+     "id": "ab5",
+     "name": "Lan can",
+     "lines": ["C.11"],
+     "qty": 32.59,
+     "unit": "md",
+     "qtyLabel": "32,59 m (theo bản vẽ; HĐ 32,6)",
+     "selected": "A",
+     "defaultQuote": 0,
+     "optionA": {"label": "Kính cường lực 10 mm, tay vịn gỗ", "amount": 42367000,"note": "Kính cường lực 10 mm, tay vịn gỗ tự nhiên", "unitPrice": 1300000},
+     "optionB": {
+      "label": "Lan can sắt hộp 40×80 dày 1,4 ly, sơn tĩnh điện",
+      "unitPrice": 879600,
+      "amount": 28666164,
+      "delta": -13700836,
+      "priceSource": "Báo giá 1/3 thị trường T11–12/2026 — chọn 02/12/2026 (D2)",
+      "note": null
+     },
+     "quotes": [
+      {
+       "label": "Lan can sắt hộp 40×80 dày 1,4 ly, sơn tĩnh điện",
+       "unitPrice": 879600,
+       "unitPriceGross": 950000,
+       "amount": 28666164,
+       "delta": -13700836,
+       "range": "850.000–1.050.000",
+       "source": "VMSTEEL 2026",
+       "url": "https://vietmysteel.com/bao-gia-lan-can-cau-thang-sat/",
+       "note": "mẫu đơn giản",
+       "default": true
+      },
+      {
+       "label": "Lan can sắt mỹ thuật sơn tĩnh điện HOA-2041 (giao ĐN)",
+       "unitPrice": 1250000,
+       "unitPriceGross": 1350000,
+       "amount": 40737500,
+       "delta": -1629500,
+       "range": "1.350.000",
+       "source": "Vật Liệu Số 07/09/2026",
+       "url": "https://vatlieuso.com/vat-lieu/ket-cau-bao-che/lan-can-cau-thang/",
+       "note": null,
+       "default": false
+      },
+      {
+       "label": "Lan can sắt hộp nghệ thuật hoa văn CNC 1,6 ly, sơn tĩnh điện",
+       "unitPrice": 1527800,
+       "unitPriceGross": 1650000,
+       "amount": 49791002,
+       "delta": 7424002,
+       "range": "1.500.000–1.800.000",
+       "source": "VMSTEEL 2026",
+       "url": "https://vietmysteel.com/bao-gia-lan-can-cau-thang-sat/",
+       "note": "mẫu uốn/rèn cầu kỳ: 1,6–2,0 tr",
+       "default": false
+      }
+     ],
+     "view3d": {
+      "zones": ["part:railings"],
+      "A": {"railing": "glass"},
+      "quotes": [{"railing": "steel", "spacing": 0.11}, {"railing": "steel", "spacing": 0.09}, {"railing": "steel", "spacing": 0.07}],
+      "note": "B: song đứng sắt hộp sơn tĩnh điện (minh họa); màu sắt theo phương án phối màu"
+     },
+     "qtyContract": 32.6
+    },
+    {
+     "id": "ab6",
+     "name": "Chống thấm",
+     "lines": ["C.10"],
+     "qty": 139.395,
+     "unit": "m2",
+     "qtyLabel": "139,4 m² (theo bản vẽ; HĐ 122,5)",
+     "selected": "A",
+     "defaultQuote": 0,
+     "optionA": {"label": "Mapei / Sika", "amount": 76667250,"note": "Mapei PU / màng Bitumax (bảo hành vật liệu 8 năm)", "unitPrice": 550000},
+     "optionB": {
+      "label": "Kova CT-11A Plus Sàn, thi công trọn gói (sân thượng)",
+      "unitPrice": 171300,
+      "amount": 23878364,
+      "delta": -52788886,
+      "priceSource": "Báo giá 1/3 thị trường T11–12/2026 — chọn 02/12/2026 (D2)",
+      "note": "Sơn chống thấm gốc xi măng-polymer, thi công trọn gói"
+     },
+     "quotes": [
+      {
+       "label": "Kova CT-11A Plus Sàn, thi công trọn gói (sân thượng)",
+       "unitPrice": 171300,
+       "unitPriceGross": 185000,
+       "amount": 23878364,
+       "delta": -52788886,
+       "range": "120.000–250.000",
+       "source": "Taiko Paint 2026",
+       "url": "https://taikopaint.com/bang-gia-son-chong-tham-kova-ct11a-moi-nhat",
+       "note": "VL riêng ≈ 48.000 đ/m² (22 kg 2,39 tr ÷ ~50 m² 2 lớp)",
+       "default": true
+      },
+      {
+       "label": "Kova CT-11A + xi măng (ban công, sàn mái)",
+       "unitPrice": 185200,
+       "unitPriceGross": 200000,
+       "amount": 25815954,
+       "delta": -50851296,
+       "range": "150.000–250.000",
+       "source": "Dịch vụ chống thấm 2026",
+       "url": "https://dichvuchongtham.net/dich-vu/dich-vu-chong-tham-ban-cong/",
+       "note": null,
+       "default": false
+      },
+      {
+       "label": "Kova CT-11A Plus Sàn, bề mặt mới (1Fix)",
+       "unitPrice": 199100,
+       "unitPriceGross": 215000,
+       "amount": 27753545,
+       "delta": -48913705,
+       "range": "180.000–250.000",
+       "source": "1Fix 03/2026 (TP.HCM)",
+       "url": "https://1fix.vn/chong-tham-san-thuong-bang-kova",
+       "note": null,
+       "default": false
+      }
+     ],
+     "view3d": {"zones": ["room:t2-wc2", "room:t2-wc3", "room:t2-ban-cong", "room:tum-san-thuong", "room:tum-san-phoi", "room:mai-san"]},
+     "qtyContract": 122.5
+    }
+   ],
+   "priceVat": {
+    "ratePercent": 8,
+    "rule": "Giá báo B (web, đã gồm VAT) quy về chưa VAT: unitPrice = unitPriceGross ÷ 1,08, làm tròn 100 đ (anh chốt 02/12/2026)",
+    "basis": "Hàng hóa, dịch vụ của 6 hạng mục (gạch ốp lát, nhôm kính, thiết bị vệ sinh, sơn, lan can sắt, chống thấm) thuộc diện giảm thuế GTGT còn 8% theo NĐ 174/2025/NĐ-CP (sản phẩm từ kim loại đúc sẵn không còn trong Phụ lục I) — báo giá T11–12/2026 tính VAT 8%"
+   },
+   "qtyNote": "Từ D5: chênh A/B tính theo khối lượng bản vẽ (K8) của dòng dự toán; vật liệu phụ C.14, D.W.11 tính theo chênh lệch dòng."
+  },
+  "total": 2122887750,
+  "totalFormula": "B+C+D+E+F (A miễn phí)",
+  "contractValueRounded": 2122900000,
+  "originalSheet": {"total": 2066427750,"contractValue": 2066427750,"contractValueA1": 2066400000},
+  "adjustments": [
+   {"code": "B.II.6", "delta": 6960000,"text": "Cộng dòng B.II.6 bị bỏ sót vào tiểu mục B.II (108.120.000 → 115.080.000)"},
+   {"code": "D.W.12–14", "delta": 12000000,"text": "Bổ sung thiết bị bếp (4.500.000) + 03 bình nước nóng (7.500.000) theo hợp đồng P1"},
+   {"code": "E.2", "delta": 37500000,"text": "Mái che poly sân thượng trước 25 m² × 1.500.000 đưa vào giá (chốt 26/11/2026; phiên A2 từng để = 0)"},
+   {"code": "Việc 17", "delta": 0,"text": "KL dòng C, D theo bản vẽ (K8), giữ đơn giá HĐ; C.ĐC +28.840.990 và D.ĐC +1.145.705 giữ nguyên tổng (D5, 07/12/2026)"}
+  ],
+  "dataIssues": [
+   {"id": 1,"status": "resolved", "text": "Bảng gốc ghi 'Tổng A+B+C+D+E+F' nhưng thực tế tổng = B+C+D+E+F vì A miễn phí"},
+   {"id": 2,"status": "resolved", "text": "B.II.6 (6.960.000) không được cộng vào B.II — đã cộng ở phiên A2"},
+   {"id": 3,"status": "resolved", "text": "E.2 để trống thành tiền — A2 tạm để 0; chốt 26/11/2026 tính 25 m² × 1.500.000 = 37.500.000 (A4)"},
+   {"id": 4,"status": "note", "text": "E.5 khối lượng hiển thị 2,9 nhưng thành tiền ứng với 2,88 m2"},
+   {"id": 5,"status": "note", "text": "C.14 vật liệu phụ tính 3% trên 495.275.000 (không gồm Conwood 30.600.000)"},
+   {"id": 6,"status": "note", "text": "D.W.11 vật liệu phụ tính 5% trên 60.470.000 (không gồm máy bơm 9.000.000)"},
+   {"id": 7,"status": "resolved", "text": "Bản vẽ MEP có 03 bình nước nóng và chậu bếp nhưng dự toán gốc thiếu — đã bổ sung D.W.12–14 (12.000.000)"}
+  ],
+  "quantityUpdate": {
+   "session": "D5",
+   "date": "2026-12-07",
+   "source": "K8/KL_K8.json → doi_chieu (K8 v1.1); D3/D3_du_toan_dinh_muc.json → viec17",
+   "rule": "Giữ đơn giá HĐ, KL theo K8, thêm dòng \"Điều chỉnh trọn gói\" mỗi mục để tổng mục và giá HĐ không đổi",
+   "adjustments": {"C.ĐC": 28840990,"D.ĐC": 1145705},
+   "keep": "C.9 sơn giữ 215 m² sàn (K8 tính m² tường, khác đơn vị); C.14 vật liệu phụ giữ 3% × 495.275.000 (KL HĐ); dòng có qtyContract/amountContract = KL, thành tiền theo HĐ gốc",
+   "why": "Không đổi đơn giá vì có dòng sẽ vô lý (D.E.8 0,27 cuộn → 16,4 tr/cuộn)."
+  }
+ },
+ "colorSchemes": {
+  "note": "3 phương án phối màu đề xuất của NEW HOUSE — chủ nhà chọn. Mã hex là màu minh họa trên web/3D; khi đặt sơn, gạch thì so quạt màu/mẫu thật của hãng (Jotun/Dulux, gạch theo phương án A/B) và chọn mã gần nhất. Không đổi giá: sơn, gạch cùng dòng sản phẩm, khác màu. mat = vật liệu trên mô hình 3D; rooms = màu sàn phòng trên 3D.",
+  "default": "s1",
+  "common": [
+   {
+    "group": "Kết cấu",
+    "part": "Bê tông cột, dầm, sàn B20",
+    "color": "Xám xi măng",
+    "hex": "#B9B6B0",
+    "where": "Bề mặt BT sau tháo ván khuôn (bị trát/sơn che khi hoàn thiện)",
+    "mat": ["concrete", "beam"],
+    "rooms": []
+   },
+   {
+    "group": "Kết cấu",
+    "part": "Móng băng, đà kiềng, BT lót",
+    "color": "Xám đậm",
+    "hex": "#8F8B84",
+    "where": "Phần ngầm, quét chống thấm gốc bitum đen mặt ngoài đà kiềng",
+    "mat": ["footing"],
+    "rooms": []
+   },
+   {"group": "Kết cấu", "part": "Cốt thép CB240/CB300", "color": "Nâu gỉ thép", "hex": "#7A5A44", "where": "Chỉ thấy khi gia công, lắp dựng", "mat": [],"rooms": []},
+   {"group": "Thô", "part": "Tường gạch ống 8×8×19 (tường 200, 100, bao 150)", "color": "Đỏ gạch nung", "hex": "#B5654A", "where": "Tường thô trước khi trát", "mat": [],"rooms": []},
+   {"group": "Thô", "part": "Tường móng gạch block bê tông", "color": "Xám block", "hex": "#9C9A95", "where": "Dưới cốt ±0,000", "mat": [],"rooms": []},
+   {"group": "Thô", "part": "Vữa trát, cán nền", "color": "Xám vữa", "hex": "#C9C5BD", "where": "Lớp trát 15 mm trước bả, sơn", "mat": [],"rooms": []},
+   {
+    "group": "Thô",
+    "part": "Chống thấm WC, ban công, sân thượng, sàn mái",
+    "color": "Xám xanh màng chống thấm",
+    "hex": "#8E9A9B",
+    "where": "Sàn mái để lộ (láng bảo vệ); các chỗ khác bị gạch che",
+    "mat": [],
+    "rooms": ["mai-san"]
+   },
+   {"group": "Thô", "part": "Bể tự hoại, hố ga", "color": "Xám xi măng", "hex": "#A8A49C", "where": "Ngầm dưới sân sau", "mat": [],"rooms": []}
+  ],
+  "items": [
+   {
+    "id": "s1",
+    "name": "Hiện đại trắng – ghi",
+    "mood": "Tối giản, sáng, dễ giữ giá trị lâu; mảng ghi than làm khối mặt tiền nổi bật",
+    "items": [
+     {"group": "Sơn ngoài", "part": "Tường ngoài chính", "color": "Trắng ngà", "hex": "#F2EFE8", "where": "Mặt tiền, hông nhà, tường biên A/B", "mat": ["wallExt"],"rooms": []},
+     {
+      "group": "Sơn ngoài",
+      "part": "Mảng nhấn: cánh gà, tường bao sân thượng, tường bao mái, trụ cổng",
+      "color": "Ghi than",
+      "hex": "#4A4E54",
+      "where": "Khối khung mặt tiền T2–Tum",
+      "mat": ["accent"],
+      "rooms": []
+     },
+     {"group": "Sơn ngoài", "part": "Chỉ, phào, lanh tô", "color": "Trắng", "hex": "#FFFFFF", "where": "Viền cửa, gờ sàn", "mat": [],"rooms": []},
+     {"group": "Gạch", "part": "Ốp mặt tiền T1 600×1200", "color": "Vân đá xám đậm, men mờ", "hex": "#6E6B68", "where": "Hai bên cửa chính + lanh tô T1", "mat": ["facade"],"rooms": []},
+     {
+      "group": "Gạch",
+      "part": "Lát nền T1, T2, P.thờ 800×800",
+      "color": "Vân đá trắng xám (Carrara), men bóng mờ",
+      "hex": "#E4E2DE",
+      "where": "Phòng khách, bếp, hành lang, các phòng ngủ, SHC, P.thờ",
+      "mat": ["floor"],
+      "rooms": ["t1-khach", "t1-bep", "t1-hanh-lang", "t1-ngu1", "t2-master", "t2-hanh-lang", "t2-shc", "t2-ngu2", "tum-tho"]
+     },
+     {
+      "group": "Gạch",
+      "part": "Sân trước, sân sau, ban công 400×400",
+      "color": "Xám bê tông, nhám chống trượt",
+      "hex": "#A9A6A0",
+      "where": "R11 chống trượt",
+      "mat": ["tile"],
+      "rooms": ["t1-san-truoc", "t1-san-sau", "t2-ban-cong"]
+     },
+     {"group": "Gạch", "part": "Sân thượng, sân phơi 500×500", "color": "Xám ghi, nhám", "hex": "#9D9A95", "where": "", "mat": [],"rooms": ["tum-san-thuong", "tum-san-phoi"]},
+     {"group": "Gạch", "part": "WC lát nền 300×600", "color": "Xám đậm vân xi măng", "hex": "#7C7B79", "where": "Chống trượt", "mat": [],"rooms": ["t1-wc1", "t2-wc2", "t2-wc3"]},
+     {"group": "Gạch", "part": "WC ốp tường tới trần 300×600", "color": "Xám nhạt + 1 mảng vân đá trắng sau lavabo", "hex": "#D9D8D4", "where": "", "mat": [],"rooms": []},
+     {"group": "Gạch", "part": "Len chân tường", "color": "Theo màu gạch nền 800", "hex": "#E4E2DE", "where": "Cao 100", "mat": [],"rooms": []},
+     {"group": "Sơn trong", "part": "Phòng khách, bếp, hành lang", "color": "Trắng sứ", "hex": "#F4F2EE", "where": "", "mat": ["wall"],"rooms": []},
+     {"group": "Sơn trong", "part": "Phòng ngủ 1, 2", "color": "Xám tro nhạt", "hex": "#E3E1DC", "where": "", "mat": [],"rooms": []},
+     {"group": "Sơn trong", "part": "P.Ngủ Master", "color": "Be xám + mảng đầu giường xanh than", "hex": "#DDD5C9", "where": "Mảng nhấn #3E4A57", "mat": [],"rooms": []},
+     {"group": "Sơn trong", "part": "P.Thờ", "color": "Kem ấm", "hex": "#EFE6D2", "where": "", "mat": [],"rooms": []},
+     {"group": "Sơn trong", "part": "Trần thạch cao", "color": "Trắng trần", "hex": "#FAFAF8", "where": "", "mat": [],"rooms": []},
+     {"group": "Cửa, lan can", "part": "Khung nhôm cửa đi, cửa sổ", "color": "Ghi đen sơn tĩnh điện", "hex": "#3A3D41", "where": "", "mat": ["frame"],"rooms": []},
+     {"group": "Cửa, lan can", "part": "Cửa gỗ phòng, tay vịn gỗ", "color": "Sồi xám", "hex": "#8C7B6A", "where": "", "mat": ["wood"],"rooms": []},
+     {"group": "Cửa, lan can", "part": "Đá cầu thang, chân cửa", "color": "Granit đen Campuchia (theo HĐ)", "hex": "#26262A", "where": "", "mat": ["granite"],"rooms": []},
+     {"group": "Cơ khí", "part": "Cổng sắt, khung mái poly, lan can sắt (nếu chọn B)", "color": "Đen mờ", "hex": "#2B2D30", "where": "Sơn tĩnh điện", "mat": ["steel"],"rooms": []},
+     {"group": "Cơ khí", "part": "Lam nhôm mặt tiền 38×76", "color": "Vân gỗ óc chó", "hex": "#6B4A33", "where": "14 thanh", "mat": ["alu"],"rooms": []},
+     {"group": "Cơ khí", "part": "Conwood dưới ban công", "color": "Vân gỗ teak", "hex": "#A8774F", "where": "", "mat": ["conwood"],"rooms": []},
+     {"group": "Cơ khí", "part": "Mái tôn sân phơi, sàn mái", "color": "Ghi xám", "hex": "#6E7781", "where": "", "mat": ["ton"],"rooms": []}
+    ]
+   },
+   {
+    "id": "s2",
+    "name": "Ấm áp be – gỗ",
+    "mood": "Ấm cúng, gần gũi; tông be, nâu đất, gỗ sáng — hợp nhà có người lớn tuổi, phòng thờ",
+    "items": [
+     {"group": "Sơn ngoài", "part": "Tường ngoài chính", "color": "Be kem", "hex": "#EDE3D1", "where": "Mặt tiền, hông nhà, tường biên A/B", "mat": ["wallExt"],"rooms": []},
+     {
+      "group": "Sơn ngoài",
+      "part": "Mảng nhấn: cánh gà, tường bao sân thượng, tường bao mái, trụ cổng",
+      "color": "Nâu đất",
+      "hex": "#8A6A4F",
+      "where": "",
+      "mat": ["accent"],
+      "rooms": []
+     },
+     {"group": "Sơn ngoài", "part": "Chỉ, phào, lanh tô", "color": "Kem nhạt", "hex": "#F7F1E6", "where": "", "mat": [],"rooms": []},
+     {"group": "Gạch", "part": "Ốp mặt tiền T1 600×1200", "color": "Vân đá travertine be", "hex": "#CDB89A", "where": "", "mat": ["facade"],"rooms": []},
+     {
+      "group": "Gạch",
+      "part": "Lát nền T1, T2, P.thờ 800×800",
+      "color": "Kem ấm vân đá nhẹ, men mờ",
+      "hex": "#E6D8C1",
+      "where": "",
+      "mat": ["floor"],
+      "rooms": ["t1-khach", "t1-bep", "t1-hanh-lang", "t1-ngu1", "t2-master", "t2-hanh-lang", "t2-shc", "t2-ngu2", "tum-tho"]
+     },
+     {
+      "group": "Gạch",
+      "part": "Sân trước, sân sau, ban công 400×400",
+      "color": "Đỏ gốm terracotta, nhám",
+      "hex": "#B4694B",
+      "where": "R11 chống trượt",
+      "mat": ["tile"],
+      "rooms": ["t1-san-truoc", "t1-san-sau", "t2-ban-cong"]
+     },
+     {"group": "Gạch", "part": "Sân thượng, sân phơi 500×500", "color": "Nâu đất nhạt, nhám", "hex": "#A88B6E", "where": "", "mat": [],"rooms": ["tum-san-thuong", "tum-san-phoi"]},
+     {"group": "Gạch", "part": "WC lát nền 300×600", "color": "Be đậm vân gỗ", "hex": "#BFA88A", "where": "Chống trượt", "mat": [],"rooms": ["t1-wc1", "t2-wc2", "t2-wc3"]},
+     {"group": "Gạch", "part": "WC ốp tường tới trần 300×600", "color": "Kem + viền gạch thẻ nâu", "hex": "#E9DFCF", "where": "", "mat": [],"rooms": []},
+     {"group": "Gạch", "part": "Len chân tường", "color": "Gỗ nhựa vân sồi hoặc theo gạch nền", "hex": "#E6D8C1", "where": "", "mat": [],"rooms": []},
+     {"group": "Sơn trong", "part": "Phòng khách, bếp, hành lang", "color": "Trắng kem", "hex": "#F3ECE0", "where": "", "mat": ["wall"],"rooms": []},
+     {"group": "Sơn trong", "part": "Phòng ngủ 1, 2", "color": "Be hồng nhạt", "hex": "#EADDCB", "where": "", "mat": [],"rooms": []},
+     {"group": "Sơn trong", "part": "P.Ngủ Master", "color": "Xanh rêu nhạt (mảng đầu giường)", "hex": "#C9CDB6", "where": "Tường còn lại trắng kem", "mat": [],"rooms": []},
+     {"group": "Sơn trong", "part": "P.Thờ", "color": "Vàng kem + mảng sau bàn thờ đỏ son nhạt", "hex": "#F1E2C0", "where": "Mảng nhấn #A8463A", "mat": [],"rooms": []},
+     {"group": "Sơn trong", "part": "Trần thạch cao", "color": "Trắng kem", "hex": "#F8F4EC", "where": "", "mat": [],"rooms": []},
+     {"group": "Cửa, lan can", "part": "Khung nhôm cửa đi, cửa sổ", "color": "Nâu cà phê", "hex": "#5A4636", "where": "", "mat": ["frame"],"rooms": []},
+     {"group": "Cửa, lan can", "part": "Cửa gỗ phòng, tay vịn gỗ", "color": "Óc chó", "hex": "#6B4A33", "where": "", "mat": ["wood"],"rooms": []},
+     {
+      "group": "Cửa, lan can",
+      "part": "Đá cầu thang, chân cửa",
+      "color": "Granit đen Campuchia (theo HĐ)",
+      "hex": "#2A2522",
+      "where": "Có thể đổi kim sa nâu (C.7 ghi 1,3 tr/m²)",
+      "mat": ["granite"],
+      "rooms": []
+     },
+     {"group": "Cơ khí", "part": "Cổng sắt, khung mái poly, lan can sắt (nếu chọn B)", "color": "Nâu đen", "hex": "#3B2F28", "where": "", "mat": ["steel"],"rooms": []},
+     {"group": "Cơ khí", "part": "Lam nhôm mặt tiền 38×76", "color": "Vân gỗ sồi sáng", "hex": "#B88A5C", "where": "", "mat": ["alu"],"rooms": []},
+     {"group": "Cơ khí", "part": "Conwood dưới ban công", "color": "Vân gỗ sồi", "hex": "#B98A5E", "where": "", "mat": ["conwood"],"rooms": []},
+     {"group": "Cơ khí", "part": "Mái tôn sân phơi, sàn mái", "color": "Nâu đỏ", "hex": "#7A4B3A", "where": "", "mat": ["ton"],"rooms": []}
+    ]
+   },
+   {
+    "id": "s3",
+    "name": "Navy – đỏ gạch (nhận diện NEW HOUSE)",
+    "mood": "Cá tính, tương phản mạnh; dùng đúng màu thương hiệu navy #1F3A5F và đỏ gạch #C8553D",
+    "items": [
+     {"group": "Sơn ngoài", "part": "Tường ngoài chính", "color": "Trắng", "hex": "#F5F4F0", "where": "", "mat": ["wallExt"],"rooms": []},
+     {
+      "group": "Sơn ngoài",
+      "part": "Mảng nhấn: cánh gà, tường bao sân thượng, tường bao mái, trụ cổng",
+      "color": "Xanh navy",
+      "hex": "#1F3A5F",
+      "where": "",
+      "mat": ["accent"],
+      "rooms": []
+     },
+     {"group": "Sơn ngoài", "part": "Chỉ, phào, lanh tô", "color": "Trắng", "hex": "#FFFFFF", "where": "", "mat": [],"rooms": []},
+     {"group": "Gạch", "part": "Ốp mặt tiền T1 600×1200", "color": "Đỏ gạch men mờ (terracotta)", "hex": "#C8553D", "where": "", "mat": ["facade"],"rooms": []},
+     {
+      "group": "Gạch",
+      "part": "Lát nền T1, T2, P.thờ 800×800",
+      "color": "Xám bê tông mờ",
+      "hex": "#CFCCC6",
+      "where": "",
+      "mat": ["floor"],
+      "rooms": ["t1-khach", "t1-bep", "t1-hanh-lang", "t1-ngu1", "t2-master", "t2-hanh-lang", "t2-shc", "t2-ngu2", "tum-tho"]
+     },
+     {
+      "group": "Gạch",
+      "part": "Sân trước, sân sau, ban công 400×400",
+      "color": "Xám đá, nhám",
+      "hex": "#8F8C87",
+      "where": "R11 chống trượt",
+      "mat": ["tile"],
+      "rooms": ["t1-san-truoc", "t1-san-sau", "t2-ban-cong"]
+     },
+     {"group": "Gạch", "part": "Sân thượng, sân phơi 500×500", "color": "Xám nhạt, nhám", "hex": "#A3A09A", "where": "", "mat": [],"rooms": ["tum-san-thuong", "tum-san-phoi"]},
+     {"group": "Gạch", "part": "WC lát nền 300×600", "color": "Terrazzo đen", "hex": "#3F4043", "where": "Chống trượt", "mat": [],"rooms": ["t1-wc1", "t2-wc2", "t2-wc3"]},
+     {"group": "Gạch", "part": "WC ốp tường tới trần 300×600", "color": "Terrazzo trắng", "hex": "#ECEBE7", "where": "", "mat": [],"rooms": []},
+     {"group": "Gạch", "part": "Len chân tường", "color": "Theo gạch nền", "hex": "#CFCCC6", "where": "", "mat": [],"rooms": []},
+     {"group": "Sơn trong", "part": "Phòng khách, bếp, hành lang", "color": "Trắng xám", "hex": "#F1F0EC", "where": "", "mat": ["wall"],"rooms": []},
+     {"group": "Sơn trong", "part": "Phòng ngủ 1, 2", "color": "Xanh xám nhạt", "hex": "#D9E0E6", "where": "", "mat": [],"rooms": []},
+     {"group": "Sơn trong", "part": "P.Ngủ Master", "color": "Mảng đầu giường xanh navy", "hex": "#1F3A5F", "where": "Tường còn lại trắng xám", "mat": [],"rooms": []},
+     {"group": "Sơn trong", "part": "P.Thờ", "color": "Kem", "hex": "#EFE6D2", "where": "", "mat": [],"rooms": []},
+     {"group": "Sơn trong", "part": "Trần thạch cao", "color": "Trắng", "hex": "#FAFAF8", "where": "", "mat": [],"rooms": []},
+     {"group": "Cửa, lan can", "part": "Khung nhôm cửa đi, cửa sổ", "color": "Đen", "hex": "#24272B", "where": "", "mat": ["frame"],"rooms": []},
+     {"group": "Cửa, lan can", "part": "Cửa gỗ phòng, tay vịn gỗ", "color": "Teak", "hex": "#9A6A43", "where": "", "mat": ["wood"],"rooms": []},
+     {"group": "Cửa, lan can", "part": "Đá cầu thang, chân cửa", "color": "Granit đen Campuchia (theo HĐ)", "hex": "#26262A", "where": "", "mat": ["granite"],"rooms": []},
+     {"group": "Cơ khí", "part": "Cổng sắt, khung mái poly, lan can sắt (nếu chọn B)", "color": "Navy đậm", "hex": "#1B2A3D", "where": "", "mat": ["steel"],"rooms": []},
+     {"group": "Cơ khí", "part": "Lam nhôm mặt tiền 38×76", "color": "Vân gỗ teak", "hex": "#9A6A43", "where": "", "mat": ["alu"],"rooms": []},
+     {"group": "Cơ khí", "part": "Conwood dưới ban công", "color": "Vân gỗ teak", "hex": "#9A6A43", "where": "", "mat": ["conwood"],"rooms": []},
+     {"group": "Cơ khí", "part": "Mái tôn sân phơi, sàn mái", "color": "Xanh navy", "hex": "#2C4560", "where": "", "mat": ["ton"],"rooms": []}
+    ]
+   }
+  ],
+  "chosen": "s1",
+  "chosenAt": "2026-12-06",
+  "chosenNote": "NEW HOUSE chốt phương án 1 (Hiện đại trắng – ghi) cho công trình này ngày 06/12/2026; chủ nhà vẫn xem được cả 3 phương án."
+ },
+ "schedule": {
+  "note": "Tiến độ dự kiến 135 ngày (gồm thứ Bảy, Chủ nhật) chia 20 tuần, 9 mốc thanh toán theo paymentSchedule. day = ngày thứ n kể từ ngày khởi công (ngày khởi công = ngày 1). Công việc thuộc đợt có mốc đầu tiên ≥ ngày kết thúc. zones = vùng tô trên 3D (cú pháp như estimate.zones3d, thêm part:<tên>@<tầng>); builds = cấu kiện mô hình 3D xuất hiện khi công việc xong (<part>@<tầng>).",
+  "startDateDefault": "2026-12-15",
+  "startDateNote": "Ngày khởi công dự kiến (chốt 02/12/2026). Ngày chính thức: sau khi có giấy phép xây dựng, theo ngày tốt mở móng do chủ nhà chốt — người xem đổi được để xem lại ngày hóa đơn và VAT.",
+  "startDateStatus": "Dự kiến — chốt 02/12/2026",
+  "tasksStatus": "26 công việc + 9 mốc (ngày 2 · 20 · 38 · 55 · 70 · 88 · 105 · 122 · 135) chốt 02/12/2026",
+  "durationDays": 135,
+  "weeks": 20,
+  "invoiceRule": "Ngày hóa đơn dự kiến = ngày đạt mốc của từng đợt. Đợt 1 (tạm ứng) xuất hóa đơn khi nhận tiền, ngày triển khai trên công trường. Phần giữ lại 2% xuất hóa đơn cùng đợt 9 khi nghiệm thu bàn giao, thanh toán sau 12 tháng. Ngày hóa đơn thực tế theo hóa đơn Bên B xuất.",
+  "invoiceRuleStatus": "Chốt 02/12/2026",
+  "milestones": [
+   {"stage": 1,"day": 2},
+   {"stage": 2,"day": 20},
+   {"stage": 3,"day": 38},
+   {"stage": 4,"day": 55},
+   {"stage": 5,"day": 70},
+   {"stage": 6,"day": 88},
+   {"stage": 7,"day": 105},
+   {"stage": 8,"day": 122},
+   {"stage": 9,"day": 135}
+  ],
+  "tasks": [
+   {"id": "t1", "name": "Bàn giao mặt bằng, định vị tim trục, lán trại, tập kết vật tư, thiết bị", "start": 1,"end": 2,"zones": [],"builds": []},
+   {"id": "t2", "name": "Đào đất móng (máy 90% / thủ công 10%), đổ BT lót móng", "start": 3,"end": 6,"zones": ["part:foundation"],"builds": []},
+   {"id": "t3", "name": "Cốt thép, ván khuôn, đổ BT móng băng 2 phương", "start": 6,"end": 12,"zones": ["part:foundation"],"builds": ["foundation@T1"]},
+   {"id": "t4", "name": "Cổ cột, đà kiềng (mặt +0,05), tường móng gạch block", "start": 11,"end": 16,"zones": ["part:foundation"],"builds": []},
+   {"id": "t5", "name": "Bể tự hoại, hố ga, ống thoát âm nền; lấp đất, cát nền, BT lót nền M100", "start": 15,"end": 20,"zones": ["part:floorT1@T1"],"builds": ["floorT1@T1"]},
+   {"id": "t6", "name": "Cốt thép, ván khuôn, đổ BT cột tầng 1", "start": 21,"end": 27,"zones": ["part:columns@T1"],"builds": ["columns@T1"]},
+   {
+    "id": "t7",
+    "name": "Dầm, sàn tầng 2 + cầu thang T1: ván khuôn, cốt thép, đổ BT, bảo dưỡng",
+    "start": 26,
+    "end": 38,
+    "zones": ["part:beams@T2", "part:slab@T2", "part:stairs@T1"],
+    "builds": ["beams@T2", "slab@T2", "stairs@T1"]
+   },
+   {"id": "t8", "name": "Cốt thép, ván khuôn, đổ BT cột tầng 2", "start": 39,"end": 44,"zones": ["part:columns@T2"],"builds": ["columns@T2"]},
+   {
+    "id": "t9",
+    "name": "Dầm, sàn tầng Tum + cầu thang T2: ván khuôn, cốt thép, đổ BT",
+    "start": 43,
+    "end": 55,
+    "zones": ["part:beams@Tum", "part:slab@Tum", "part:stairs@T2"],
+    "builds": ["beams@Tum", "slab@Tum", "stairs@T2"]
+   },
+   {"id": "t10", "name": "Xây tường tầng 1 (gạch ống 8×8×19: tường 200, 100), lanh tô, gờ BT chân tường WC", "start": 45,"end": 68,"zones": ["part:walls@T1"],"builds": ["walls@T1"]},
+   {
+    "id": "t11",
+    "name": "Cột tum, dầm, sàn mái (+11,05), mái che bồn nước",
+    "start": 56,
+    "end": 70,
+    "zones": ["part:columns@Tum", "part:beams@Mai", "part:slab@Mai"],
+    "builds": ["columns@Tum", "beams@Mai", "slab@Mai"]
+   },
+   {
+    "id": "t12",
+    "name": "Xây tường tầng 2, tum; tường bao sân thượng 1 m, tường bao mái 0,8 m",
+    "start": 60,
+    "end": 78,
+    "zones": ["part:walls@T2", "part:walls@Tum", "part:parapet"],
+    "builds": ["walls@T2", "walls@Tum", "parapet@Tum", "parapet@Mai"]
+   },
+   {"id": "t13", "name": "Đi ống, dây điện, ống cấp thoát nước âm tường, âm sàn", "start": 66,"end": 84,"zones": ["part:walls@T1", "part:walls@T2"],"builds": []},
+   {"id": "t14", "name": "Tô trát trong, ngoài tầng 1, tầng 2; đắp phào mặt tiền", "start": 72,"end": 88,"zones": ["part:walls@T1", "part:walls@T2"],"builds": []},
+   {"id": "t15", "name": "Tô tường tum, sân thượng, tường bao mái", "start": 89,"end": 98,"zones": ["part:walls@Tum", "part:parapet"],"builds": []},
+   {
+    "id": "t16",
+    "name": "Chống thấm WC, ban công, sân thượng, sàn mái (ngâm thử 24 giờ)",
+    "start": 86,
+    "end": 95,
+    "zones": ["room:t2-wc2", "room:t2-wc3", "room:t2-ban-cong", "room:tum-san-thuong", "room:tum-san-phoi", "room:mai-san"],
+    "builds": []
+   },
+   {
+    "id": "t17",
+    "name": "Cán nền, lát gạch tầng 1, tầng 2, sân thượng; ốp tường WC",
+    "start": 92,
+    "end": 105,
+    "zones": [
+     "room:t1-khach",
+     "room:t1-bep",
+     "room:t1-hanh-lang",
+     "room:t1-ngu1",
+     "room:t1-wc1",
+     "room:t2-master",
+     "room:t2-hanh-lang",
+     "room:t2-shc",
+     "room:t2-ngu2",
+     "room:t2-wc2",
+     "room:t2-wc3"
+    ],
+    "builds": []
+   },
+   {"id": "t18", "name": "Ốp gạch mặt tiền T1 600×1200, đá granit cầu thang, chân cửa", "start": 96,"end": 105,"zones": ["part:facadeT1", "part:stairs"],"builds": ["facadeT1@T1"]},
+   {
+    "id": "t19",
+    "name": "Mái tôn sân phơi, mái poly sân thượng trước, tôn sàn mái, kính giếng trời",
+    "start": 98,
+    "end": 112,
+    "zones": ["part:roofBack", "part:roofPoly", "part:roofTop", "part:skylight"],
+    "builds": ["roofBack@Tum", "roofPoly@Tum", "roofTop@Mai", "skylight@Mai"]
+   },
+   {"id": "t20", "name": "Trần thạch cao, Conwood dưới ban công", "start": 104,"end": 116,"zones": ["part:ceilings", "part:conwood"],"builds": ["conwood@T2"]},
+   {"id": "t21", "name": "Bả, sơn chống thấm tường ngoài, sơn trong nhà (70%)", "start": 106,"end": 122,"zones": ["part:walls"],"builds": []},
+   {
+    "id": "t22",
+    "name": "Lắp cửa nhôm Xingfa, cửa gỗ, lan can kính, tay vịn, lam nhôm mặt tiền",
+    "start": 108,
+    "end": 122,
+    "zones": ["part:windows", "part:doors", "part:railings", "part:louvers"],
+    "builds": ["windows@T1", "windows@T2", "windows@Tum", "doors@T1", "doors@T2", "doors@Tum", "railings@T1", "railings@T2", "railings@Tum", "louvers@T2"]
+   },
+   {
+    "id": "t23",
+    "name": "Lắp thiết bị điện, nước: TBVS, bồn inox, NLMT, bơm, bình nước nóng",
+    "start": 112,
+    "end": 122,
+    "zones": ["room:t1-wc1", "room:t2-wc2", "room:t2-wc3", "room:t1-bep", "part:tank"],
+    "builds": ["tank@Mai"]
+   },
+   {
+    "id": "t24",
+    "name": "Cổng, trụ cổng, tường rào, cổng cơ khí, lát sân trước + sân sau",
+    "start": 110,
+    "end": 128,
+    "zones": ["part:gate", "part:fence", "room:t1-san-truoc", "room:t1-san-sau"],
+    "builds": ["gate@T1", "fence@T1"]
+   },
+   {"id": "t25", "name": "Sơn hoàn thiện 100%, vận chuyển giá hạ, vệ sinh công nghiệp", "start": 123,"end": 132,"zones": ["part:walls"],"builds": []},
+   {
+    "id": "t26",
+    "name": "Vận hành thử điện, nước, bơm, bình nóng; nghiệm thu, bàn giao",
+    "start": 133,
+    "end": 135,
+    "zones": ["all"],
+    "builds": ["furniture@T1", "furniture@T2", "furniture@Tum"]
+   }
+  ]
+ },
+ "paymentSchedule": {
+  "method": "Tiền mặt hoặc chuyển khoản, VND",
+  "base": 2122900000,
+  "stages": [
+   {"stage": 1,"percent": 15,"amount": 318435000,"milestone": "Sau khi ký hợp đồng và bên B triển khai nhân lực, vật tư, thiết bị thi công trên công trường"},
+   {"stage": 2,"percent": 10,"amount": 212290000,"milestone": "Thi công xong phần móng"},
+   {"stage": 3,"percent": 15,"amount": 318435000,"milestone": "Đổ mê (sàn) xong tầng 1"},
+   {"stage": 4,"percent": 10,"amount": 212290000,"milestone": "Đổ mê (sàn) xong tầng 2"},
+   {"stage": 5,"percent": 10,"amount": 212290000,"milestone": "Đổ mê xong tầng Tum, xây tường xong tầng 1"},
+   {"stage": 6,"percent": 10,"amount": 212290000,"milestone": "Thi công đường điện âm tường, tô tường xong tầng 1, tầng 2"},
+   {"stage": 7,"percent": 10,"amount": 212290000,"milestone": "Chống thấm WC, ban công; ốp lát xong tầng 1, tầng 2"},
+   {
+    "stage": 8,
+    "percent": 10,
+    "amount": 212290000,
+    "milestone": "Chống thấm tường ngoài, trần thạch cao, sơn trít hoàn thiện được 70%, lắp dựng hệ cửa (gia công tại xưởng), lan can, lắp đặt thiết bị điện nước hoàn thiện"
+   },
+   {"stage": 9,"percent": 8,"amount": 169832000,"milestone": "Thi công xong tất cả hạng mục theo bảng hạng mục hoàn thiện, bàn giao nghiệm thu"}
+  ],
+  "retention": {"percent": 2,"amount": 42458000,"releaseAfterMonths": 12,"note": "Giữ lại bảo hành, thanh toán sau 12 tháng kể từ bàn giao"},
+  "terms": [
+   "Thanh toán trong 03 ngày làm việc kể từ khi hoàn thành công đoạn hoặc nhận yêu cầu thanh toán",
+   "Chậm thanh toán quá 10 ngày: bên B được tạm dừng thi công; sau 07 ngày kể từ thông báo bằng văn bản mà vẫn chưa thanh toán thì bên B được đơn phương chấm dứt hợp đồng",
+   "Quyết toán khi bàn giao/đưa vào sử dụng, thanh toán dứt điểm kể cả phát sinh (trừ 2% bảo hành)",
+   "Đợt 1 là tạm ứng không lãi suất, thu hồi bằng cách khấu trừ vào các đợt sau (Điều 12 NĐ 210/2026/NĐ-CP)"
+  ]
+ },
+ "warranty": {
+  "contract": [
+   {"item": "Kết cấu công trình", "years": 3},
+   {"item": "Chống thấm (kể cả sơn, gạch nền bị ảnh hưởng do thấm)", "years": 5},
+   {"item": "Nứt tường", "years": 2},
+   {"item": "Thiết bị (thay thế nếu lỗi/hỏng do nhà sản xuất; không gồm hư hỏng do người dùng)", "years": 1}
+  ],
+  "materials": [
+   {"item": "Trần thạch cao Vĩnh Tường", "years": 5},
+   {"item": "Màng chống thấm Bitumax", "years": 8},
+   {"item": "Chống thấm Sika / Vitec / Mapei K11", "years": 5},
+   {"item": "Cửa nhôm Xingfa", "years": 5}
+  ],
+  "process": ["Bên A gửi yêu cầu → bên B cử kỹ thuật khảo sát cùng bên A", "Lập tiến độ sửa chữa trình bên A duyệt", "Sửa xong mời bên A nghiệm thu", "Bồi thường thiệt hại do lỗi bên B"],
+  "terms": [
+   "Thời hạn tính từ ngày bàn giao công trình",
+   "Bên B bắt đầu bảo hành trong 07 ngày kể từ khi nhận yêu cầu bằng văn bản; quá hạn hoặc sửa không đạt, chủ nhà được dùng khoản giữ lại 2% để thuê đơn vị khác sửa",
+   "Các thời hạn dài hơn 12 tháng vẫn có hiệu lực sau khi khoản giữ lại đã được trả",
+   "Không bảo hành thiết bị bị làm hỏng, dùng quá công suất, do tác động vật lý hoặc yếu tố bên ngoài",
+   "Thời hạn bảo hành của nhà sản xuất áp dụng cùng thời hạn bảo hành của hợp đồng"
+  ],
+  "responseDays": 7,
+  "insurance": "Bên B mua bảo hiểm người lao động và bảo hiểm trách nhiệm dân sự với bên thứ ba; bảo hiểm công trình trong thời gian xây dựng không bắt buộc (chủ nhà muốn mua thì chịu phí)"
+ },
+ "materials": {
+  "rough": [
+   {"item": "Bê tông thương phẩm (hoặc trộn thủ công)", "spec": "Mác 250", "brand": "Đăng Hải hoặc theo yêu cầu CĐT"},
+   {"item": "Cát xây, tô, cát đúc", "spec": "Cát sông", "brand": "Đại Lộc, Túy Loan, Quảng Ngãi, Kon Tum"},
+   {"item": "Đá 1x2, đá 4x6", "spec": "", "brand": "Mỏ đá Phước Tường / Hòa Nhơn, Đà Nẵng"},
+   {"item": "Thép xây dựng", "spec": "CB300 theo bản vẽ kết cấu, kiểm tra thực tế trước khi gia công", "brand": "Hòa Phát"},
+   {"item": "Xi măng", "spec": "", "brand": "Sông Gianh hoặc Kim Đỉnh"},
+   {"item": "Gạch ống, gạch thẻ", "spec": "Gạch ống 8×8×19 (tường 200, 100, bao 150), gạch thẻ 5×10×20 (bậc thang), gạch đặc (bể tự hoại), gạch block BT (tường móng)", "brand": "Đại Hiệp Trung, Điện Ngọc, Đại Hiệp (Quảng Nam)"}
+  ],
+  "mep": [
+   {"item": "Ống cứng, ống mềm đi âm, phụ kiện; hộp chôn, hộp đấu", "brand": "SP – Sino"},
+   {"item": "Ống nhựa thoát nước + phụ kiện", "brand": "Bình Minh loại 1"},
+   {"item": "Ống nhiệt PPR cấp nước nóng lạnh", "brand": "Bình Minh hoặc Dekko"},
+   {"item": "Dây điện CV 4.0 / 2.5 / 1.5", "brand": "Cadivi loại 1 + ruột gà chống cháy"},
+   {"item": "Vật tư phụ (keo dán ống, tê, cút…)", "brand": "Nhà thầu"}
+  ],
+  "finishing": "Xem trường material trong từng dòng mục C, D, E"
+ },
+ "scope": {
+  "included": [
+   "Định vị, đào móng, xử lý hố móng; bể tự hoại, hố ga ngăn mùi (không có bể nước ngầm — cấp nước thủy cục qua bơm lên bồn mái)",
+   "Đắp đất móng, cát nền đầm chặt dày 100 + bê tông lót nền đá 4×6 M100 dày 100, vận chuyển đất thừa",
+   "Toàn bộ bê tông, ván khuôn, cốt thép (kết hợp bê tông thương phẩm)",
+   "Xây tường 200 gạch ống (giằng chống nứt giữa tường), tường 100 gạch ống 8×8×19; gờ BT 15cm chân tường WC, ban công",
+   "Khoan cấy thép râu D6 a500 tại tường giao trụ; lưới thép chỗ tường giao cột, dầm trước khi tô; tô chỉ nước",
+   "Tô trát trong ngoài; mặt tiền đắp phào đơn/kép, ốp gạch, đắp vẩy cá mái xiên theo phối cảnh",
+   "Cán nền, ốp lát nền, chân tường, WC, ban công, hành lang",
+   "Điện nước âm tường/sàn; lắp tủ điện, công tắc, ổ cắm, thiết bị vệ sinh, bồn nước, máy bơm",
+   "Mái tôn, mái che bồn nước cao 1,8m; tường bao sân thượng 15cm có giằng đầu tường",
+   "Mái che sân thượng trước khung kèo sắt ốp tấm poly 5×5 m (E.2) và mái tôn sân thượng sau (E.1)"
+  ],
+  "excluded": [
+   "Biện pháp chống sạt lở, hạ nước ngầm, cọc (nếu có)",
+   "Cáp dự ứng lực, kèo thép tiền chế",
+   "Đá granite/marble/đá mài ngoài các vị trí đã nêu; phù điêu, họa tiết trang trí trong nhà",
+   "Chi tiết cơ khí đúc sẵn, mạ vàng, ốp đá mặt tiền, lan can mặt tiền (CĐT thi công)",
+   "Hệ thống năng lượng mặt trời, điện thông minh, tưới cây tự động (kể cả phần ngầm)",
+   "Đấu nối điện nhẹ: mạng, điện thoại, TV, camera (nhà thầu chỉ đi dây chờ)",
+   "Điều hòa, thông gió (nhà thầu chỉ cấp nguồn, ống nước ngưng, ống đồng chờ)",
+   "PCCC, chống sét, báo cháy, đèn thoát hiểm/sự cố",
+   "Thiết bị giá trị lớn: đèn chùm, quạt trần (nhà cung cấp lắp)",
+   "Dây nguồn chính từ lưới điện vào tủ tổng, máy phát, thang máy",
+   "Phí hoàn công, thuế xây dựng; VAT"
+  ]
+ },
+ "process": [
+  {"step": 1,"name": "Xin phép xây dựng", "doc": "XIN PHÉP XÂY DỰNG.pdf", "note": "Nhà nội thành Đà Nẵng phải xin giấy phép xây dựng (chốt 01/12/2026)", "href": "xin-phep"},
+  {"step": 2,"name": "Thiết kế kiến trúc, kết cấu, MEP", "doc": "KIẾN TRÚC.pdf, KẾT CẤU.pdf, MEP - ĐIỆN - NƯỚC - WIFI.pdf", "href": "ho-so"},
+  {"step": 3,"name": "Báo giá dự toán chi tiết", "doc": "DỰ TOÁN CHI TIẾT .png", "href": "du-toan"},
+  {"step": 4,"name": "Ký hợp đồng thi công", "doc": "4 mẫu hợp đồng (bản đã ẩn thông tin)", "href": "hop-dong"},
+  {"step": 5,"name": "Thi công 9 đợt & thanh toán theo tiến độ", "href": "tien-do"},
+  {"step": 6,"name": "Nghiệm thu, bàn giao, bảo hành", "href": "bao-hanh"}
+ ],
+ "designDocs": {
+  "note": "Hồ sơ thiết kế bản vẽ thi công của công trình mẫu (3 bộ, 83 bản vẽ + 3 bìa). Bản vẽ gốc đã che khung tên, chữ ký, tên đơn vị thiết kế trước khi đăng; web chỉ hiện danh mục. Số KT, MEP đánh tạm theo thứ tự trang (khung tên để trống).",
+  "free": {"amount": 30100000,"unit": "m2", "qty": 215,"unitPrice": 140000,"text": "Miễn phí khi NEW HOUSE nhận thi công (mục A dự toán)"},
+  "normValue": {"amount": 62000000,"text": "Giá trị thiết kế BVTC theo định mức PL VIII TT 36/2026, công trình cấp IV (tham khảo)"},
+  "deliverables": [
+   {
+    "id": "d1",
+    "name": "Phương án kiến trúc sơ bộ: mặt bằng công năng các tầng, phối cảnh 3D mặt tiền",
+    "days": 10,
+    "from": "ký HĐ và nhận đủ giấy tờ",
+    "note": "Chỉnh sửa tối đa 03 lần không tính phí"
+   },
+   {
+    "id": "d2",
+    "name": "Hồ sơ thiết kế xin phép: mặt bằng, mặt đứng, mặt cắt, mặt bằng móng, sơ đồ vị trí, đấu nối hạ tầng",
+    "days": 5,
+    "from": "ngày chủ nhà duyệt phương án",
+    "note": "Theo hồ sơ quy định tại NĐ 217/2026/NĐ-CP"
+   },
+   {"id": "d3", "name": "Bản vẽ thi công kiến trúc: mặt bằng, mặt đứng, mặt cắt, lát sàn, trần, cửa, cầu thang, WC", "days": 20,"from": "ngày chủ nhà duyệt phương án", "note": null},
+   {"id": "d4", "name": "Kết cấu: móng, cột, dầm, sàn, cầu thang, bảng thống kê thép", "days": 20,"from": "ngày chủ nhà duyệt phương án", "note": "Cùng thời hạn bản vẽ kiến trúc"},
+   {
+    "id": "d5",
+    "name": "Điện, cấp thoát nước, điều hòa – thông gió, tín hiệu (wifi, TV, camera); bể tự hoại, hố ga",
+    "days": 20,
+    "from": "ngày chủ nhà duyệt phương án",
+    "note": "Cùng thời hạn bản vẽ kiến trúc"
+   },
+   {"id": "d6", "name": "Bảng tính dự toán xây dựng chi tiết", "days": 20,"from": "ngày chủ nhà duyệt phương án", "note": "Làm cơ sở các phụ lục vật tư, hạng mục của hợp đồng"}
+  ],
+  "handover": [
+   "Bản vẽ hoàn công kiến trúc, kết cấu, tuyến điện nước âm thực tế — 02 bộ giấy + 01 bản điện tử",
+   "Biên bản nghiệm thu các giai đoạn, nhật ký thi công",
+   "Phiếu bảo hành thiết bị, hướng dẫn sử dụng, hướng dẫn bảo trì",
+   "Chìa khóa các cửa, mật khẩu thiết bị (nếu có)"
+  ],
+  "copyright": "Chủ nhà được sử dụng hồ sơ thiết kế cho công trình này; NEW HOUSE giữ quyền tác giả đối với thiết kế.",
+  "sets": [
+   {
+    "code": "KT",
+    "name": "Kiến trúc",
+    "file": "KIẾN TRÚC.pdf",
+    "sheets": [
+     {"no": "KT-01", "name": "Mặt bằng tổng thể / vị trí lô đất (20×5 m)", "scale": null,"kind": "mat_bang"},
+     {"no": "KT-02", "name": "Mặt bằng bố trí công năng tầng 1", "scale": "1/100", "kind": "mat_bang"},
+     {"no": "KT-03", "name": "Mặt bằng xây tường tầng 1", "scale": "1/100", "kind": "mat_bang"},
+     {"no": "KT-04", "name": "Mặt bằng bố trí công năng tầng 2", "scale": "1/100", "kind": "mat_bang"},
+     {"no": "KT-05", "name": "Mặt bằng xây tường tầng 2", "scale": "1/100", "kind": "mat_bang"},
+     {"no": "KT-06", "name": "Mặt bằng bố trí công năng tầng tum", "scale": "1/100", "kind": "mat_bang"},
+     {"no": "KT-07", "name": "Mặt bằng xây tường tầng tum", "scale": "1/100", "kind": "mat_bang"},
+     {"no": "KT-08", "name": "Mặt bằng bố trí công năng tầng mái", "scale": "1/100", "kind": "mat_bang"},
+     {"no": "KT-09", "name": "Mặt bằng kích thước tầng mái", "scale": "1/100", "kind": "mat_bang"},
+     {"no": "KT-10", "name": "Mặt cắt A-A", "scale": "1/100", "kind": "mat_cat"},
+     {"no": "KT-11", "name": "Mặt đứng trục A-B", "scale": "1/100", "kind": "mat_dung"},
+     {"no": "KT-12", "name": "Mặt đứng trục 5-1", "scale": "1/100", "kind": "mat_dung"},
+     {"no": "KT-13", "name": "Mặt bằng thang tầng 1-2 và tầng 2-tum", "scale": "1/50", "kind": "mat_bang"},
+     {"no": "KT-14", "name": "Mặt cắt cầu thang + chi tiết bậc thang", "scale": "1/20", "kind": "chi_tiet"},
+     {"no": "KT-15", "name": "Mặt bằng & mặt cắt WC1", "scale": "1/50", "kind": "chi_tiet"},
+     {"no": "KT-16", "name": "Mặt bằng & mặt cắt WC2", "scale": "1/50", "kind": "chi_tiet"},
+     {"no": "KT-17", "name": "Mặt bằng & mặt cắt WC3", "scale": "1/50", "kind": "chi_tiet"},
+     {"no": "KT-18", "name": "Mặt bằng lát sàn tầng 1", "scale": "1/100", "kind": "mat_bang"},
+     {"no": "KT-19", "name": "Mặt bằng lát sàn tầng 2", "scale": "1/100", "kind": "mat_bang"},
+     {"no": "KT-20", "name": "Mặt bằng lát sàn tầng tum", "scale": "1/100", "kind": "mat_bang"},
+     {"no": "KT-21", "name": "Mặt bằng trần tầng 1", "scale": "1/100", "kind": "mat_bang"},
+     {"no": "KT-22", "name": "Mặt bằng trần tầng 2", "scale": "1/100", "kind": "mat_bang"},
+     {"no": "KT-23", "name": "Mặt bằng trần tầng tum", "scale": "1/100", "kind": "mat_bang"},
+     {"no": "KT-24", "name": "Mặt bằng cửa tầng 1", "scale": "1/100", "kind": "mat_bang"},
+     {"no": "KT-25", "name": "Mặt bằng cửa tầng 2", "scale": "1/100", "kind": "mat_bang"},
+     {"no": "KT-26", "name": "Mặt bằng cửa tầng tum", "scale": "1/100", "kind": "mat_bang"},
+     {"no": "KT-27", "name": "Chi tiết cửa D1, D2, D3, D4", "scale": null,"kind": "chi_tiet"},
+     {"no": "KT-28", "name": "Chi tiết cửa D5, D6, D7 + bảng thống kê cửa đi", "scale": null,"kind": "bang_thong_ke"},
+     {"no": "KT-29", "name": "Chi tiết cửa sổ S1, S2 + bảng thống kê cửa sổ", "scale": null,"kind": "bang_thong_ke"}
+    ]
+   },
+   {
+    "code": "KC",
+    "name": "Kết cấu",
+    "file": "KẾT CẤU.pdf",
+    "sheets": [
+     {"no": "KC-01", "name": "Mặt bằng móng + ghi chú vật liệu", "scale": null,"kind": "mat_bang"},
+     {"no": "KC-02", "name": "Móng băng M1 (3CK) – mặt cắt 1-1, 2-2, 3-3", "scale": null,"kind": "chi_tiet"},
+     {"no": "KC-03", "name": "Móng băng M2 (1CK) – mặt cắt 1-1, 2-2, 3-3", "scale": null,"kind": "chi_tiet"},
+     {"no": "KC-04", "name": "Móng băng M3 (1CK) & M3 (2CK) L=18,2 m – mặt cắt", "scale": null,"kind": "chi_tiet"},
+     {"no": "KC-05", "name": "Mặt bằng định vị trụ (C1, C2, C3)", "scale": null,"kind": "mat_bang"},
+     {"no": "KC-06", "name": "Mặt bằng đà kiềng + mặt cắt DK1, DK2, DT1–DT5", "scale": null,"kind": "mat_bang"},
+     {"no": "KC-07", "name": "Chi tiết cột C1, C2, C3, bổ trụ", "scale": null,"kind": "chi_tiet"},
+     {"no": "KC-08", "name": "Mặt bằng bố trí dầm tầng 2 cốt +3,85", "scale": null,"kind": "mat_bang"},
+     {"no": "KC-09", "name": "Chi tiết dầm D1 (2CK) tầng 2", "scale": null,"kind": "chi_tiet"},
+     {"no": "KC-10", "name": "Chi tiết dầm D2 (5CK), D3 (1CK), D4 (1CK) tầng 2", "scale": null,"kind": "chi_tiet"},
+     {"no": "KC-11", "name": "Mặt bằng bố trí thép sàn tầng 2 cốt +3,85", "scale": null,"kind": "mat_bang"},
+     {"no": "KC-12", "name": "Mặt bằng bố trí dầm tầng 3 cốt +7,45", "scale": null,"kind": "mat_bang"},
+     {"no": "KC-13", "name": "Chi tiết dầm D1 (2CK) tầng 3", "scale": null,"kind": "chi_tiet"},
+     {"no": "KC-14", "name": "Chi tiết dầm D2 (5CK), D3, D4, D5 tầng 3", "scale": null,"kind": "chi_tiet"},
+     {"no": "KC-15", "name": "Mặt bằng bố trí thép sàn tầng 3 cốt +7,45", "scale": null,"kind": "mat_bang"},
+     {"no": "KC-16", "name": "Mặt bằng bố trí dầm tầng tum cốt +11,05", "scale": null,"kind": "mat_bang"},
+     {"no": "KC-17", "name": "Chi tiết dầm D1, D2, D3 (2CK) tầng tum", "scale": null,"kind": "chi_tiet"},
+     {"no": "KC-18", "name": "Mặt bằng bố trí thép sàn tầng tum cốt +11,05", "scale": null,"kind": "mat_bang"},
+     {"no": "KC-19", "name": "Bố trí thép cầu thang T1→T2 và T2→T3 + mặt cắt A-A, B-B, C-C", "scale": null,"kind": "chi_tiet"},
+     {"no": "KC-20", "name": "Thống kê thép móng + tổng hợp thép móng", "scale": null,"kind": "bang_thong_ke"},
+     {"no": "KC-21", "name": "Thống kê thép đà kiềng + thép cột + tổng hợp", "scale": null,"kind": "bang_thong_ke"},
+     {"no": "KC-22", "name": "Thống kê thép dầm & sàn tầng 2", "scale": null,"kind": "bang_thong_ke"},
+     {"no": "KC-23", "name": "Thống kê thép dầm & sàn tầng 3", "scale": null,"kind": "bang_thong_ke"},
+     {"no": "KC-24", "name": "Thống kê thép dầm, sàn tầng tum + cầu thang", "scale": null,"kind": "bang_thong_ke"}
+    ]
+   },
+   {
+    "code": "MEP",
+    "name": "Điện · nước · điều hòa · tín hiệu",
+    "file": "MEP - ĐIỆN - NƯỚC - WIFI.pdf",
+    "sheets": [
+     {"no": "MEP-01", "name": "Mặt bằng cấp nước tầng 1", "scale": "1/100", "kind": "mat_bang"},
+     {"no": "MEP-02", "name": "Mặt bằng cấp nước tầng 2", "scale": "1/100", "kind": "mat_bang"},
+     {"no": "MEP-03", "name": "Mặt bằng cấp nước tầng tum", "scale": "1/100", "kind": "mat_bang"},
+     {"no": "MEP-04", "name": "Mặt bằng cấp nước tầng mái (bồn 1500L, bơm tăng áp)", "scale": "1/100", "kind": "mat_bang"},
+     {"no": "MEP-05", "name": "Sơ đồ nguyên lý hệ thống cấp nước", "scale": null,"kind": "so_do"},
+     {"no": "MEP-06", "name": "Mặt bằng thoát nước tầng 1", "scale": "1/100", "kind": "mat_bang"},
+     {"no": "MEP-07", "name": "Mặt bằng thoát nước tầng 2", "scale": "1/100", "kind": "mat_bang"},
+     {"no": "MEP-08", "name": "Mặt bằng thoát nước tầng tum", "scale": "1/100", "kind": "mat_bang"},
+     {"no": "MEP-09", "name": "Mặt bằng thoát nước tầng mái", "scale": "1/100", "kind": "mat_bang"},
+     {"no": "MEP-10", "name": "Sơ đồ nguyên lý hệ thống thoát nước", "scale": null,"kind": "so_do"},
+     {"no": "MEP-11", "name": "Chi tiết chậu rửa bếp, ống thông hơi, máy giặt, thoát sàn", "scale": null,"kind": "chi_tiet"},
+     {"no": "MEP-12", "name": "Chi tiết lắp đặt lavabo, sen tắm, xí, đầu chờ máy giặt", "scale": null,"kind": "chi_tiet"},
+     {"no": "MEP-13", "name": "Chi tiết bể tự hoại (01CK), hố ga ngăn mùi (02CK), đan DG1–DG3", "scale": "1/50", "kind": "chi_tiet"},
+     {"no": "MEP-14", "name": "Mặt bằng cấp điện ổ cắm tầng 1", "scale": "1/100", "kind": "mat_bang"},
+     {"no": "MEP-15", "name": "Mặt bằng cấp điện ổ cắm tầng 2", "scale": "1/100", "kind": "mat_bang"},
+     {"no": "MEP-16", "name": "Mặt bằng cấp điện ổ cắm tầng tum", "scale": "1/100", "kind": "mat_bang"},
+     {"no": "MEP-17", "name": "Mặt bằng cấp điện chiếu sáng tầng 1", "scale": "1/100", "kind": "mat_bang"},
+     {"no": "MEP-18", "name": "Mặt bằng cấp điện chiếu sáng tầng 2", "scale": "1/100", "kind": "mat_bang"},
+     {"no": "MEP-19", "name": "Mặt bằng cấp điện chiếu sáng tầng tum", "scale": "1/100", "kind": "mat_bang"},
+     {"no": "MEP-20", "name": "Sơ đồ nguyên lý tủ điện tổng (TĐT) – 10 module", "scale": null,"kind": "so_do"},
+     {"no": "MEP-21", "name": "Sơ đồ nguyên lý chi tiết điển hình + thuyết minh kỹ thuật điện", "scale": null,"kind": "so_do"},
+     {"no": "MEP-22", "name": "Hệ thống nối đất + chi tiết lắp đặt công tắc, đèn, tủ điện", "scale": null,"kind": "chi_tiet"},
+     {"no": "MEP-23", "name": "Mặt bằng điều hòa tầng 1", "scale": "1/100", "kind": "mat_bang"},
+     {"no": "MEP-24", "name": "Mặt bằng điều hòa tầng 2", "scale": "1/100", "kind": "mat_bang"},
+     {"no": "MEP-25", "name": "Mặt bằng điều hòa tầng mái (3 dàn nóng 12.000 BTU)", "scale": "1/100", "kind": "mat_bang"},
+     {"no": "MEP-26", "name": "Chi tiết điển hình (1) – lắp đặt điều hòa", "scale": null,"kind": "chi_tiet"},
+     {"no": "MEP-27", "name": "Chi tiết điển hình (2) – quạt thông gió, ống gas", "scale": null,"kind": "chi_tiet"},
+     {"no": "MEP-28", "name": "Mặt bằng tín hiệu tầng 1", "scale": "1/100", "kind": "mat_bang"},
+     {"no": "MEP-29", "name": "Mặt bằng tín hiệu tầng 2", "scale": "1/100", "kind": "mat_bang"},
+     {"no": "MEP-30", "name": "Sơ đồ nguyên lý hệ thống tín hiệu (rack 9U, wifi, TV, camera)", "scale": null,"kind": "so_do"}
+    ]
+   }
+  ]
+ },
+ "permit": {
+  "required": true,
+  "conclusion": "Công trình này phải xin giấy phép xây dựng",
+  "reason": "Luật Xây dựng 135/2025/QH15 chỉ miễn giấy phép cho nhà ở riêng lẻ dưới 7 tầng, dưới 500 m² sàn khi nhà không nằm trong khu chức năng, khu vực phát triển đô thị theo quy hoạch chung và không thuộc khu vực có quy chế quản lý kiến trúc. Lô đất ở P. Ngũ Hành Sơn (nội thành Đà Nẵng) nằm trong khu vực đô thị nên không thuộc diện miễn.",
+  "verifyNote": "NEW HOUSE đã hỏi UBND phường Ngũ Hành Sơn (06/12/2026): công trình phải xin giấy phép xây dựng. Hồ sơ cụ thể theo yêu cầu của UBND phường tại thời điểm nộp.",
+  "authority": "UBND phường Ngũ Hành Sơn (cấp xã) — cơ quan cấp giấy phép xây dựng nhà ở riêng lẻ",
+  "submit": "Nộp trực tuyến hoặc trực tiếp; NEW HOUSE nộp thay theo văn bản ủy quyền",
+  "legal": ["Luật Xây dựng số 135/2025/QH15 (hiệu lực 01/7/2026)", "Nghị định 217/2026/NĐ-CP ngày 19/6/2026 (quản lý hoạt động xây dựng, cấp giấy phép)"],
+  "service": {
+   "amount": 10000000,
+   "vat": false,
+   "text": "Dịch vụ xin giấy phép xây dựng trong HĐ chìa khóa trao tay: 10.000.000 đ (gồm lệ phí nộp thay, không tính thuế GTGT), thanh toán khi NEW HOUSE nộp hồ sơ (Giai đoạn 1)"
+  },
+  "steps": [
+   {"id": "p1", "name": "Ký hợp đồng, chủ nhà giao bản sao giấy tờ đất, CCCD", "who": "AB", "start": 0,"end": 0,"note": "Thời hạn của NEW HOUSE tính từ ngày nhận đủ giấy tờ"},
+   {
+    "id": "p2",
+    "name": "Khảo sát hiện trạng, lập phương án kiến trúc sơ bộ (mặt bằng công năng, phối cảnh 3D mặt tiền)",
+    "who": "B",
+    "start": 1,
+    "end": 10,
+    "note": "10 ngày · sửa tối đa 03 lần không tính phí"
+   },
+   {"id": "p3", "name": "Chủ nhà xem, duyệt phương án", "who": "A", "start": 11,"end": 13,"note": "Không quá 03 ngày mỗi lần, không tính vào thời gian của NEW HOUSE"},
+   {"id": "p4", "name": "Lập hồ sơ thiết kế xin phép", "who": "B", "start": 14,"end": 18,"note": "05 ngày từ ngày duyệt phương án"},
+   {
+    "id": "p5",
+    "name": "Chủ nhà ký đơn đề nghị cấp phép + văn bản ủy quyền; NEW HOUSE nộp hồ sơ",
+    "who": "B",
+    "start": 19,
+    "end": 21,
+    "note": "03 ngày từ ngày chủ nhà ký đơn · thanh toán Giai đoạn 1 (10.000.000 đ) khi nộp",
+    "pay": 10000000
+   },
+   {
+    "id": "p6",
+    "name": "UBND phường thẩm định, cấp giấy phép xây dựng",
+    "who": "CQ",
+    "start": 22,
+    "end": 30,
+    "note": "07 ngày làm việc theo quy định (≈ 9 ngày lịch); thời gian bổ sung giấy tờ của chủ nhà không tính vào thời gian của NEW HOUSE"
+   },
+   {
+    "id": "p7",
+    "name": "Thiết kế bản vẽ thi công kiến trúc, kết cấu, điện nước + dự toán chi tiết (làm song song)",
+    "who": "B",
+    "start": 14,
+    "end": 33,
+    "note": "20 ngày từ ngày duyệt phương án"
+   },
+   {
+    "id": "p8",
+    "name": "Nhận giấy phép, chủ nhà chốt ngày tốt mở móng, bàn giao mặt bằng → khởi công",
+    "who": "AB",
+    "start": 34,
+    "end": 34,
+    "note": "Tạm ứng đợt 1 (15% giá thi công) khi có giấy phép và NEW HOUSE triển khai nhân lực, vật tư trên công trường"
+   }
+  ],
+  "totalNote": "Khoảng 34 ngày từ khi ký hợp đồng tới khởi công nếu chủ nhà duyệt nhanh và hồ sơ không phải bổ sung. Ngày khởi công 15/12/2026 trên trang Tiến độ là ngày giả định để tính VAT.",
+  "ownerDocs": [
+   {
+    "name": "Giấy chứng nhận quyền sử dụng đất (sổ đỏ / sổ hồng) — bản sao",
+    "note": "Mang bản chính để đối chiếu nếu nộp trực tiếp. Chủ nhà chịu trách nhiệm về tính hợp pháp, ranh giới, tranh chấp (nếu có)",
+    "required": true
+   },
+   {"name": "CCCD của người đứng tên trên giấy chứng nhận — bản sao", "note": "Cả vợ và chồng nếu cùng đứng tên", "required": true},
+   {"name": "Ký đơn đề nghị cấp giấy phép xây dựng", "note": "Theo Mẫu số 01 Phụ lục II NĐ 217/2026 — NEW HOUSE soạn sẵn, chủ nhà là người đề nghị cấp phép", "required": true},
+   {"name": "Ký văn bản ủy quyền cho NEW HOUSE", "note": "Để NEW HOUSE nộp, theo dõi, bổ sung hồ sơ và nhận giấy phép thay", "required": true},
+   {"name": "Thông tin quy hoạch, chỉ giới xây dựng của lô đất (nếu có)", "note": "Giúp thiết kế đúng chỉ giới, mật độ, tầng cao ngay từ đầu", "required": false},
+   {"name": "Yêu cầu về công năng, phong cách, ngân sách", "note": "Để lập phương án kiến trúc sơ bộ", "required": false}
+  ],
+  "contractorDocs": [
+   "Hồ sơ thiết kế xin phép: mặt bằng vị trí trên lô đất, mặt bằng các tầng, mặt đứng, mặt cắt, mặt bằng móng, sơ đồ đấu nối hạ tầng",
+   "Điền đơn, nộp hồ sơ, nộp thay lệ phí cấp phép",
+   "Theo dõi, bổ sung hồ sơ theo yêu cầu của cơ quan cấp phép; báo ngay cho chủ nhà khi bị yêu cầu bổ sung hoặc từ chối",
+   "Nhận giấy phép và bàn giao cho chủ nhà; lưu trong hồ sơ bàn giao"
+  ],
+  "faq": [
+   {
+    "q": "Nếu không được cấp phép thì sao?",
+    "a": "Nếu do lỗi hồ sơ thiết kế của NEW HOUSE: NEW HOUSE sửa và nộp lại, không tính phí. Nếu do giấy tờ đất, quy hoạch, tranh chấp hoặc lý do khác từ phía chủ nhà: hai bên có quyền chấm dứt hợp đồng, chủ nhà thanh toán phần thiết kế đã làm theo 140.000 đ/m² (không áp dụng ưu đãi) và dịch vụ xin phép đã thực hiện."
+   },
+   {
+    "q": "Hình thức hợp đồng khác thì ai xin phép?",
+    "a": "Chỉ HĐ chìa khóa trao tay gồm dịch vụ xin phép. HĐ trọn gói: chủ nhà nộp phí, lệ phí cấp phép (nếu có). HĐ khoán nhân công và khoán thô + nhân công hoàn thiện: thủ tục cấp phép, hoàn công không thuộc phạm vi hợp đồng."
+   },
+   {
+    "q": "Sau khi xây xong cần làm gì?",
+    "a": "NEW HOUSE cung cấp bản vẽ hoàn công; chủ nhà làm thủ tục đăng ký biến động, cập nhật tài sản trên giấy chứng nhận và nộp các khoản phí, lệ phí liên quan."
+   }
+  ],
+  "confirmed": {"date": "2026-12-06", "by": "UBND phường Ngũ Hành Sơn", "text": "Đã hỏi UBND phường Ngũ Hành Sơn (06/12/2026): công trình phải xin giấy phép xây dựng."}
+ },
+ "contracts": {
+  "note": "4 hình thức hợp đồng NEW HOUSE soạn cho công trình mẫu (bản P1b 01/12/2026). Giá trước VAT theo HĐ; VAT trong HĐ tạm tính 10%, thực tế tính theo ngày lập hóa đơn từng đợt (8% đến 31/12/2026, 10% từ 01/01/2027). Căn cứ: Luật Xây dựng 135/2025/QH15, NĐ 210/2026/NĐ-CP về hợp đồng xây dựng.",
+  "vatRateContract": 10,
+  "maskNote": "Bản mẫu đã ẩn thông tin cá nhân: tên chủ nhà = XXXXX; CCCD, địa chỉ, điện thoại, tài khoản = xxxxxx; số hợp đồng, ngày ký để trống.",
+  "items": [
+   {
+    "id": "tron-goi",
+    "name": "Thi công trọn gói",
+    "short": "Trọn gói",
+    "no": "....../2026/HĐTCXD-NH",
+    "recommended": true,
+    "tagline": "NEW HOUSE lo toàn bộ vật tư, nhân công phần thô + hoàn thiện; một giá chốt",
+    "priceType": "Giá trọn gói — không đổi trong suốt hợp đồng (điểm a khoản 2 Điều 6 NĐ 210/2026)",
+    "fixed": true,
+    "base": 2122900000,
+    "vat": 212290000,
+    "gross": 2335190000,
+    "perM2": "tương đương ≈ 9,87 tr/m² sàn (215 m²)",
+    "breakdown": [
+     {"code": "B", "name": "Phần thô (gồm NC hoàn thiện toàn bộ)", "amount": 1355120000},
+     {"code": "C", "name": "Phần hoàn thiện (vật tư)", "amount": 540733250},
+     {"code": "D", "name": "Thiết bị điện, nước", "amount": 121642500},
+     {"code": "E", "name": "Hạng mục cơ khí", "amount": 96092000},
+     {"code": "F", "name": "Vận chuyển, vệ sinh bàn giao", "amount": 9300000},
+     {"code": "A", "name": "Khảo sát, thiết kế 215 m² × 140.000 — miễn phí", "amount": 0},
+     {"code": "±", "name": "Làm tròn tới hàng trăm nghìn", "amount": 12250}
+    ],
+    "payments": {
+     "advance": "Đợt 1 tạm ứng 15% không lãi",
+     "stages": [
+      {"percent": 15,"amount": 318435000,"milestone": "Sau khi ký hợp đồng và bên B triển khai nhân lực, vật tư, thiết bị thi công trên công trường"},
+      {"percent": 10,"amount": 212290000,"milestone": "Thi công xong phần móng"},
+      {"percent": 15,"amount": 318435000,"milestone": "Đổ mê (sàn) xong tầng 1"},
+      {"percent": 10,"amount": 212290000,"milestone": "Đổ mê (sàn) xong tầng 2"},
+      {"percent": 10,"amount": 212290000,"milestone": "Đổ mê xong tầng Tum, xây tường xong tầng 1"},
+      {"percent": 10,"amount": 212290000,"milestone": "Thi công đường điện âm tường, tô tường xong tầng 1, tầng 2"},
+      {"percent": 10,"amount": 212290000,"milestone": "Chống thấm WC, ban công; ốp lát xong tầng 1, tầng 2"},
+      {
+       "percent": 10,
+       "amount": 212290000,
+       "milestone": "Chống thấm tường ngoài, trần thạch cao, sơn trít hoàn thiện được 70%, lắp dựng hệ cửa (gia công tại xưởng), lan can, lắp đặt thiết bị điện nước hoàn thiện"
+      },
+      {"percent": 8,"amount": 169832000,"milestone": "Thi công xong tất cả hạng mục theo bảng hạng mục hoàn thiện, bàn giao nghiệm thu"}
+     ],
+     "retention": {"percent": 2,"amount": 42458000,"months": 12},
+     "byQuantity": false,
+     "note": "Tỷ lệ các đợt sau là phần còn lại sau khi đã trừ tạm ứng; thanh toán trong 03 ngày làm việc"
+    },
+    "scope": [
+     "Toàn bộ phần thô: móng, bể tự hoại, kết cấu, xây tô, cán nền, điện nước âm",
+     "Vật tư + thi công hoàn thiện: gạch, đá, trần thạch cao, sơn, chống thấm, lan can kính, cửa nhôm Xingfa, Conwood",
+     "Cung cấp, lắp đặt thiết bị điện, vệ sinh, bồn, bơm, NLMT, bình nóng",
+     "Cơ khí: mái che trước + sau, tôn sàn mái, lam nhôm, giếng trời, cổng",
+     "Thiết kế bản vẽ thi công miễn phí; vận chuyển đất thừa, vệ sinh công nghiệp"
+    ],
+    "excludes": [
+     "Lệ phí cấp phép (nếu có), hoàn công",
+     "Đấu nối điện, nước từ mạng lưới chung",
+     "Hạng mục ghi \"không thi công\" / \"chủ đầu tư cung cấp\" (điều hòa, PCCC, chống sét, điện nhẹ…)",
+     "Khối lượng phát sinh ngoài thiết kế và dự toán"
+    ],
+    "warranty": [
+     {"item": "Kết cấu", "years": 3},
+     {"item": "Chống thấm (kể cả sơn, gạch hư do thấm)", "years": 5},
+     {"item": "Nứt tường", "years": 2},
+     {"item": "Thiết bị — Bên B thay thế nếu lỗi", "years": 1}
+    ],
+    "risk": "Biến động giá vật tư, nhân công: Bên B chịu (trừ biến động bất thường)",
+    "penalty": "Chậm quá 13,5 ngày: phạt 2% giá trước VAT",
+    "fits": "Chủ nhà bận, muốn một giá chốt và một đầu mối chịu trách nhiệm",
+    "doc": "hop-dong/tron-goi.md"
+   },
+   {
+    "id": "chia-khoa",
+    "name": "Chìa khóa trao tay",
+    "short": "Chìa khóa",
+    "no": "....../2026/HĐCKTT-NH",
+    "tagline": "Như trọn gói + NEW HOUSE thiết kế, xin giấy phép, bàn giao hồ sơ hoàn công",
+    "priceType": "Giá trọn gói (điểm h khoản 2 Điều 8 + điểm a khoản 2 Điều 6 NĐ 210/2026)",
+    "fixed": true,
+    "base": 2132900000,
+    "vat": 212290000,
+    "gross": 2345190000,
+    "perM2": "thi công 2.122.900.000 + dịch vụ xin phép 10.000.000 (không tính VAT)",
+    "breakdown": [
+     {"code": "I", "name": "Khảo sát, thiết kế 215 m² × 140.000", "amount": 30100000},
+     {"code": "", "name": "Ưu đãi miễn phí thiết kế", "amount": -30100000},
+     {"code": "II", "name": "Dịch vụ xin GPXD (gồm lệ phí nộp thay, không tính VAT)", "amount": 10000000},
+     {"code": "III", "name": "Thi công trọn gói, bàn giao chìa khóa", "amount": 2122900000}
+    ],
+    "vatNote": "VAT chỉ tính trên phần thi công (mục III); dịch vụ xin phép không tính VAT",
+    "payments": {
+     "advance": "Giai đoạn 1: 10.000.000 khi nộp hồ sơ xin phép · Đợt 1 tạm ứng 15% khi có giấy phép",
+     "pre": [{"label": "GĐ 1", "amount": 10000000,"vat": 0,"milestone": "Thiết kế (miễn phí) + dịch vụ xin phép: thanh toán khi Bên B nộp hồ sơ đề nghị cấp phép"}],
+     "stages": [
+      {"percent": 15,"amount": 318435000,"milestone": "Tạm ứng khi có giấy phép xây dựng, hai bên ký biên bản bàn giao mặt bằng và Bên B triển khai nhân lực, vật tư, thiết bị"},
+      {"percent": 10,"amount": 212290000,"milestone": "Thi công xong phần móng"},
+      {"percent": 15,"amount": 318435000,"milestone": "Đổ mê (sàn) xong tầng 1"},
+      {"percent": 10,"amount": 212290000,"milestone": "Đổ mê (sàn) xong tầng 2"},
+      {"percent": 10,"amount": 212290000,"milestone": "Đổ mê xong tầng Tum, xây tường xong tầng 1"},
+      {"percent": 10,"amount": 212290000,"milestone": "Thi công đường điện âm tường, tô tường xong tầng 1, tầng 2"},
+      {"percent": 10,"amount": 212290000,"milestone": "Chống thấm WC, ban công, sân thượng; ốp lát xong tầng 1, tầng 2"},
+      {
+       "percent": 10,
+       "amount": 212290000,
+       "milestone": "Chống thấm tường ngoài, trần thạch cao, sơn trít hoàn thiện 70%, lắp dựng hệ cửa, lan can, mái che sân thượng, lắp đặt thiết bị điện nước hoàn thiện"
+      },
+      {"percent": 8,"amount": 169832000,"milestone": "Thi công xong tất cả hạng mục theo bảng hạng mục hoàn thiện, bàn giao nghiệm thu"}
+     ],
+     "retention": {"percent": 2,"amount": 42458000,"months": 12},
+     "byQuantity": false,
+     "note": "Đợt 1–9 và giữ lại tính trên giá thi công 2.122.900.000"
+    },
+    "scope": [
+     "Khảo sát, phương án kiến trúc, phối cảnh 3D mặt tiền (sửa 03 lần miễn phí)",
+     "Hồ sơ xin phép + bản vẽ thi công kiến trúc, kết cấu, điện nước, điều hòa, tín hiệu + dự toán",
+     "Xin giấy phép xây dựng thay chủ nhà (ủy quyền)",
+     "Toàn bộ thi công như HĐ trọn gói",
+     "Vận hành thử, bàn giao chìa khóa + bản vẽ hoàn công, biên bản nghiệm thu, phiếu bảo hành"
+    ],
+    "excludes": [
+     "Lệ phí đăng ký biến động, cập nhật tài sản sau hoàn công",
+     "Đấu nối điện, nước từ mạng lưới chung",
+     "Hạng mục \"không thi công\" / \"chủ đầu tư cung cấp\"",
+     "Khối lượng phát sinh ngoài thiết kế và dự toán"
+    ],
+    "warranty": [
+     {"item": "Kết cấu", "years": 3},
+     {"item": "Chống thấm (kể cả sơn, gạch hư do thấm)", "years": 5},
+     {"item": "Nứt tường", "years": 2},
+     {"item": "Thiết bị — Bên B thay thế nếu lỗi", "years": 1}
+    ],
+    "risk": "Biến động giá vật tư, nhân công: Bên B chịu (trừ biến động bất thường)",
+    "penalty": "Chậm quá 13,5 ngày: phạt 2% giá trước VAT",
+    "fits": "Chủ nhà chưa có thiết kế, giấy phép — muốn một đầu mối từ bản vẽ tới chìa khóa",
+    "doc": "hop-dong/chia-khoa.md"
+   },
+   {
+    "id": "khoan-tho",
+    "name": "Khoán thô + nhân công hoàn thiện",
+    "short": "Khoán thô",
+    "no": "....../2026/HĐTH-NH",
+    "tagline": "NEW HOUSE cấp vật tư thô + làm toàn bộ nhân công; chủ nhà tự mua vật tư hoàn thiện, thiết bị",
+    "priceType": "Đơn giá cố định — thanh toán theo khối lượng thực tế nghiệm thu (điểm b khoản 2 Điều 6 NĐ 210/2026)",
+    "fixed": false,
+    "base": 1431795000,
+    "vat": 143179500,
+    "gross": 1574974500,
+    "perM2": "phần thô 3.900.000 đ/m² sàn quy đổi + điện nước thô 460.000 đ/m² sàn",
+    "breakdown": [
+     {"code": "A", "name": "Phần thô: vật tư thô + NC thô + NC hoàn thiện (292,6 m² quy đổi)", "amount": 1240040000},
+     {"code": "B", "name": "Phần xây ngoài diện tích sàn", "amount": 115080000},
+     {"code": "C", "name": "Chống thấm (vật tư + nhân công)", "amount": 67375000},
+     {"code": "D", "name": "Vận chuyển, vệ sinh bàn giao", "amount": 9300000}
+    ],
+    "ownerBuys": {
+     "lines": ["C", "-C.10", "D", "E"],
+     "text": "Chủ nhà tự mua/thuê theo dự toán: vật tư hoàn thiện (mục C trừ chống thấm), thiết bị (D), cơ khí, cửa, lan can, trần (E và C) — theo đơn giá dự toán"
+    },
+    "payments": {
+     "advance": "Đợt 1 tạm ứng 15% không lãi",
+     "stages": [
+      {"percent": 15,"amount": 214769250,"milestone": "Tạm ứng: ký hợp đồng, Bên B tập kết nhân lực, vật tư, thiết bị"},
+      {"percent": 10,"amount": 143179500,"milestone": "Nghiệm thu xong phần móng, đà kiềng, bể tự hoại, lấp đất, cát nền"},
+      {"percent": 15,"amount": 214769250,"milestone": "Đổ bê tông xong sàn tầng 2"},
+      {"percent": 15,"amount": 214769250,"milestone": "Đổ bê tông xong sàn tầng Tum"},
+      {"percent": 10,"amount": 143179500,"milestone": "Đổ bê tông xong sàn mái; xây tường xong tầng 1"},
+      {"percent": 10,"amount": 143179500,"milestone": "Xây tô, điện nước âm xong toàn bộ; xong phần xây ngoài diện tích sàn"},
+      {"percent": 10,"amount": 143179500,"milestone": "Chống thấm xong (đã ngâm thử); ốp lát xong"},
+      {"percent": 13,"amount": 186133350,"milestone": "Sơn bả, lắp đặt thiết bị xong; nghiệm thu bàn giao, quyết toán theo khối lượng thực tế"}
+     ],
+     "retention": {"percent": 2,"amount": 28635900,"months": 12},
+     "byQuantity": true,
+     "note": "Đợt 8 điều chỉnh tăng/giảm theo giá trị quyết toán thực tế"
+    },
+    "scope": [
+     "Vật tư + thi công phần thô, điện nước âm (dây, ống, hộp) theo PL2",
+     "Chống thấm WC, ban công, sân thượng, sàn mái (vật tư + nhân công)",
+     "Nhân công hoàn thiện: ốp lát, bả sơn, lắp thiết bị điện nước",
+     "Phần xây ngoài sàn: cổng, tường rào, cánh gà, lan can xây",
+     "Vận chuyển giá hạ, vệ sinh công nghiệp; thiết kế BVTC miễn phí"
+    ],
+    "excludes": [
+     "Vật tư, thiết bị hoàn thiện (gạch, đá, sơn, thiết bị điện, vệ sinh, bồn, bơm, NLMT…)",
+     "Cửa nhôm, lan can kính, trần thạch cao, Conwood, cơ khí — chủ nhà tự thuê",
+     "Điều hòa, điện nhẹ, PCCC, chống sét; ép cọc, gia cố nền",
+     "Thủ tục cấp phép, hoàn công, đấu nối điện nước"
+    ],
+    "warranty": [
+     {"item": "Kết cấu", "years": 3},
+     {"item": "Chống thấm (kể cả sơn, gạch hư do thấm)", "years": 5},
+     {"item": "Nứt tường", "years": 2},
+     {"item": "Điện nước âm (vật tư Bên B)", "years": 2},
+     {"item": "Ốp lát, sơn bả, lắp đặt (lỗi tay nghề)", "months": 12}
+    ],
+    "risk": "Giá vật tư thô, nhân công: Bên B chịu · giá vật tư hoàn thiện: chủ nhà chịu",
+    "penalty": "Chậm quá 13,5 ngày (do Bên B): phạt 2% giá tạm tính trước VAT",
+    "fits": "Chủ nhà muốn tự chọn, tự mua gạch, sơn, thiết bị nhưng giao trọn phần thô",
+    "doc": "hop-dong/khoan-tho.md"
+   },
+   {
+    "id": "khoan-nc",
+    "name": "Khoán nhân công",
+    "short": "Khoán NC",
+    "no": "....../2026/HĐNC-NH",
+    "tagline": "NEW HOUSE làm nhân công + dụng cụ, cốp pha, giàn giáo; chủ nhà cấp toàn bộ vật tư, thiết bị",
+    "priceType": "Đơn giá cố định — thanh toán theo khối lượng thực tế nghiệm thu (điểm b khoản 2 Điều 6 NĐ 210/2026)",
+    "fixed": false,
+    "base": 594990000,
+    "vat": 59499000,
+    "gross": 654489000,
+    "perM2": "phần thô 1.550.000 đ/m² sàn quy đổi (292,6 m²); cả HĐ ≈ 2.033.000 đ/m² quy đổi",
+    "breakdown": [
+     {"code": "A", "name": "Nhân công phần thô (gồm NC điện nước âm)", "amount": 453530000},
+     {"code": "B", "name": "Nhân công phần xây ngoài diện tích sàn", "amount": 35560000},
+     {"code": "C", "name": "Nhân công ốp lát, sơn bả, chống thấm", "amount": 95150000},
+     {"code": "D", "name": "Nhân công lắp đặt thiết bị điện, nước", "amount": 10750000}
+    ],
+    "payments": {
+     "advance": "Tạm ứng 10% (59.499.000) khi tập kết nhân lực; thu hồi 10% mỗi lần thanh toán",
+     "advanceAmount": 59499000,
+     "stages": [
+      {"percent": null,"amount": null,"milestone": "Nghiệm thu móng, đà kiềng, bể tự hoại, lấp đất, cát nền → 100% giá trị A.1"},
+      {"percent": null,"amount": null,"milestone": "Đổ bê tông xong sàn tầng 2 → 70% giá trị A.2"},
+      {"percent": null,"amount": null,"milestone": "Đổ bê tông xong sàn tầng Tum → 70% giá trị A.3"},
+      {"percent": null,"amount": null,"milestone": "Đổ bê tông xong sàn mái; xây tô, điện nước âm xong tầng 1 → 70% A.4 + 30% A.2"},
+      {"percent": null,"amount": null,"milestone": "Xây tô, điện nước âm xong tầng 2, Tum; xong nhóm B → 30% A.3, A.4 + 100% nhóm B"},
+      {"percent": null,"amount": null,"milestone": "Hoàn thành chống thấm (đã ngâm thử), ốp lát → giá trị C.1–C.9, C.11"},
+      {"percent": null,"amount": null,"milestone": "Nghiệm thu bàn giao: sơn bả, lắp thiết bị, vận hành thử → giá trị còn lại theo quyết toán"}
+     ],
+     "retention": {"percent": 2,"amount": null,"months": 12,"perPayment": true},
+     "byQuantity": true,
+     "note": "Mỗi lần = giá trị nghiệm thu − thu hồi tạm ứng − giữ lại 2%, cộng VAT"
+    },
+    "scope": [
+     "Nhân công phần thô: móng, kết cấu, xây tô, cán nền, điện nước âm",
+     "Nhân công phần xây ngoài sàn: cổng, tường rào, cánh gà, lan can xây",
+     "Nhân công ốp lát, bả sơn, chống thấm (gồm ngâm thử)",
+     "Nhân công lắp đặt thiết bị điện, nước theo danh mục chủ nhà cấp",
+     "Dụng cụ, máy thi công, cốp pha, cây chống, giàn giáo, vận thăng; bảo quản vật tư chủ nhà giao"
+    ],
+    "excludes": [
+     "Mọi vật tư, vật liệu, thiết bị lắp vào công trình",
+     "Cửa nhôm, lan can kính, tay vịn, trần thạch cao, Conwood, cơ khí",
+     "Xe chở đất thừa, xà bần (Bên B chỉ xúc, tập kết); vệ sinh công nghiệp",
+     "Máy đào hỗ trợ đào móng; điện, nước thi công",
+     "Thủ tục cấp phép, hoàn công, đấu nối điện nước"
+    ],
+    "warranty": [{"item": "Kết cấu", "years": 3}, {"item": "Chống thấm", "years": 5}, {"item": "Nứt tường", "years": 2}, {"item": "Ốp lát, sơn bả, lắp đặt điện nước (lỗi thi công)", "months": 12}],
+    "risk": "Giá vật tư: chủ nhà chịu · giá nhân công: Bên B chịu · hao hụt vượt mức cho phép (thép 2%, gạch ốp lát 3–5%): Bên B bồi thường",
+    "penalty": "Chậm quá 13,5 ngày (do Bên B): phạt 2% giá tạm tính trước VAT",
+    "fits": "Chủ nhà có thời gian, quen nhà cung cấp, muốn tự mua và kiểm soát toàn bộ vật tư",
+    "doc": "hop-dong/khoan-nc.md"
+   }
+  ],
+  "matrix": [
+   {"item": "Thiết kế bản vẽ thi công", "tron-goi": ["B", "Miễn phí"],"chia-khoa": ["B", "Miễn phí"],"khoan-tho": ["B", "Miễn phí"],"khoan-nc": ["A", "Theo hồ sơ có sẵn"]},
+   {"item": "Xin giấy phép xây dựng", "tron-goi": ["A", "Chủ nhà nộp phí, lệ phí"],"chia-khoa": ["B", "10 tr, nộp thay lệ phí"],"khoan-tho": ["A"],"khoan-nc": ["A"]},
+   {"item": "Vật tư thô: thép, xi măng, cát, đá, gạch, bê tông", "tron-goi": ["B"],"chia-khoa": ["B"],"khoan-tho": ["B"],"khoan-nc": ["A"]},
+   {"item": "Điện nước âm: dây, ống, hộp, phụ kiện", "tron-goi": ["B"],"chia-khoa": ["B"],"khoan-tho": ["B"],"khoan-nc": ["A"]},
+   {"item": "Chống thấm (vật liệu)", "tron-goi": ["B"],"chia-khoa": ["B"],"khoan-tho": ["B"],"khoan-nc": ["A", "B thi công"]},
+   {"item": "Gạch, đá, sơn, keo, vật liệu phụ hoàn thiện", "tron-goi": ["B"],"chia-khoa": ["B"],"khoan-tho": ["A"],"khoan-nc": ["A"]},
+   {"item": "Thiết bị điện, vệ sinh, bồn, bơm, NLMT, bình nóng", "tron-goi": ["B"],"chia-khoa": ["B"],"khoan-tho": ["A", "B lắp đặt"],"khoan-nc": ["A", "B lắp đặt"]},
+   {"item": "Cửa nhôm, lan can kính, trần thạch cao, Conwood, cơ khí", "tron-goi": ["B"],"chia-khoa": ["B"],"khoan-tho": ["A", "Chủ nhà tự thuê"],"khoan-nc": ["A", "Chủ nhà tự thuê"]},
+   {"item": "Nhân công phần thô + hoàn thiện", "tron-goi": ["B"],"chia-khoa": ["B"],"khoan-tho": ["B"],"khoan-nc": ["B"]},
+   {"item": "Máy, cốp pha, giàn giáo, vận thăng", "tron-goi": ["B"],"chia-khoa": ["B"],"khoan-tho": ["B"],"khoan-nc": ["AB", "Máy đào: chủ nhà"]},
+   {"item": "Chở đất thừa, vệ sinh công nghiệp", "tron-goi": ["B"],"chia-khoa": ["B"],"khoan-tho": ["B"],"khoan-nc": ["AB", "B xúc, A thuê xe"]},
+   {"item": "Điện, nước thi công", "tron-goi": ["B"],"chia-khoa": ["B"],"khoan-tho": ["A"],"khoan-nc": ["A"]},
+   {"item": "Bản vẽ hoàn công, hồ sơ bàn giao", "tron-goi": ["-"],"chia-khoa": ["B"],"khoan-tho": ["B", "Ghi nhận tuyến điện nước"],"khoan-nc": ["B", "Ghi nhận tuyến điện nước"]}
+  ],
+  "matrixNote": "Theo nội dung từng hợp đồng (Điều 1, các phụ lục vật tư, phân định trách nhiệm). Ô “Điện, nước thi công” của HĐ trọn gói, chìa khóa: chi phí nằm trong giá trọn gói của Bên B."
+ },
+ "contact": {
+  "phone": "0908 652 469",
+  "phoneE164": "+84908652469",
+  "zalo": "https://zalo.me/0908652469",
+  "zaloStatus": "Đã xác nhận 03/12/2026 (Zalo cùng số điện thoại)",
+  "mapUrl": "https://www.google.com/maps/search/?api=1&query=Khu%20d%C3%A2n%20c%C6%B0%20Tu%20L%E1%BB%85%20-%20L%C3%A2m%20Sa%2C%20Ph%C6%B0%E1%BB%9Dng%20H%E1%BB%99i%20An%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng",
+  "services": [
+   "Thiết kế kiến trúc, kết cấu, điện nước",
+   "Xin giấy phép xây dựng",
+   "Thi công trọn gói, chìa khóa trao tay",
+   "Khoán thô + nhân công hoàn thiện, khoán nhân công",
+   "Báo giá 3D như trang mẫu này"
+  ],
+  "form": {
+   "status": "Chưa gửi đi — form sẽ nối Supabase ở phiên T4. Hiện web chỉ soạn sẵn tin nhắn để khách gửi qua Zalo / gọi điện.",
+   "table": "leads",
+   "consent": "Tôi đồng ý để NEW HOUSE dùng thông tin trên để liên hệ tư vấn, báo giá. NEW HOUSE không chia sẻ thông tin cho bên thứ ba.",
+   "fields": [
+    {"name": "ho_ten", "label": "Họ tên", "type": "text", "required": true,"placeholder": "Anh/chị …"},
+    {"name": "dien_thoai", "label": "Số điện thoại / Zalo", "type": "tel", "required": true,"placeholder": "09xx xxx xxx", "pattern": "^(0|\\+84)\\d{9}$"},
+    {"name": "dia_diem", "label": "Địa điểm xây (phường/xã, tỉnh)", "type": "text", "required": false,"placeholder": "VD: P. Ngũ Hành Sơn, Đà Nẵng"},
+    {"name": "kich_thuoc_lo", "label": "Kích thước / diện tích lô", "type": "text", "required": false,"placeholder": "VD: 5 × 20 m"},
+    {
+     "name": "so_tang",
+     "label": "Số tầng dự kiến",
+     "type": "select",
+     "required": false,
+     "options": ["1 tầng", "1 tầng + tum", "2 tầng", "2 tầng + tum", "3 tầng trở lên", "Chưa xác định"]
+    },
+    {
+     "name": "hinh_thuc",
+     "label": "Hình thức hợp đồng quan tâm",
+     "type": "select",
+     "required": false,
+     "options": ["Thi công trọn gói", "Chìa khóa trao tay", "Khoán thô + nhân công hoàn thiện", "Khoán nhân công", "Chưa biết, cần tư vấn"]
+    },
+    {"name": "ngan_sach", "label": "Ngân sách dự kiến", "type": "select", "required": false,"options": ["Dưới 1 tỷ", "1 – 2 tỷ", "2 – 3 tỷ", "Trên 3 tỷ", "Chưa xác định"]},
+    {"name": "khoi_cong", "label": "Muốn khởi công", "type": "select", "required": false,"options": ["Trong 1 tháng", "1 – 3 tháng", "3 – 6 tháng", "Chưa xác định"]},
+    {"name": "ghi_chu", "label": "Nhu cầu, câu hỏi", "type": "textarea", "required": false,"placeholder": "Đã có bản vẽ / giấy phép chưa, số phòng ngủ, phong cách…"}
+   ]
+  }
+ },
+ "normEstimate": {
+  "file": "src/data/d3_du_toan_dinh_muc.json",
+  "schema": "D3-1.5",
+  "date": "2026-12-07",
+  "source": "Project D3/D3_du_toan_dinh_muc.json (phiên D3.5)",
+  "compareBasis": "Từng mục B–F: thành tiền HĐ (trọn gói) so với GXDTT định mức (đã gồm chi phí chung, thu nhập chịu thuế tính trước; chưa gồm nhà tạm, dự phòng, VAT). Tổng: Gxd + dự phòng so với giá HĐ."
+ }
+}

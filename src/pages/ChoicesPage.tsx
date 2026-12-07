@@ -1,0 +1,227 @@
+import { useEffect, useMemo, useState } from 'react';
+import HouseCanvas from '../three/HouseCanvas';
+import { zoneFromKeys } from '../three/zones';
+import { boxesFor } from '../three/variants';
+import { auxRule, choiceItems, choiceMeta, project } from '../data/project';
+import type { ChoiceItem } from '../data/types';
+import { cheapest, defaultState, evaluate, isDefault, lookOf, setAll, setAux, setChoices, setQuote, setSide, useChoices, type Eval, type ItemEval } from '../lib/choices';
+import SchemePicker from '../components/SchemePicker';
+import { checkEstimate } from '../lib/estimate';
+import { paymentPlan, useStartDate } from '../lib/schedule';
+import { ddmmyyyy, num, signed, signedTr, trieu, unitLabel, vnd } from '../lib/format';
+import { go } from '../lib/router';
+import Icon from '../components/Icon';
+
+const abFromHash = () => new URLSearchParams(window.location.hash.split('?')[1] ?? '').get('ab');
+const dCls = (d: number) => (d < 0 ? 'text-emerald-700' : d > 0 ? 'text-brick' : 'text-navy/60');
+const unitTxt = (c: ChoiceItem) => (c.id === 'ab4' ? 'm² sàn' : unitLabel(c.unit));
+
+/** Kiểm cộng A/B ngay trên trang: ΣA = Σ dòng dự toán, báo giá = KL × ĐG, tổng mặc định khớp project.json */
+function abIssues(): string[] {
+  const out: string[] = [];
+  const e = evaluate(defaultState());
+  if (e.sumA !== choiceMeta.totals.optionA) out.push(`ΣA ${e.sumA} ≠ ${choiceMeta.totals.optionA}`);
+  if (e.delta !== 0 || e.contract !== project.contract.value) out.push('Mặc định (tất cả A) phải bằng giá HĐ');
+  for (const c of choiceItems) for (const q of c.quotes) if (Math.round(c.qty * q.unitPrice) !== q.amount) out.push(`${c.id}: ${q.label} KL × ĐG`);
+  const sb = choiceItems.reduce((a, c) => a + c.quotes[c.defaultQuote].amount, 0);
+  if (sb !== choiceMeta.totals.optionBDefault) out.push(`ΣB ${sb} ≠ ${choiceMeta.totals.optionBDefault}`);
+  return [...out, ...checkEstimate().issues];
+}
+
+export default function ChoicesPage() {
+  const s = useChoices();
+  const e = useMemo(() => evaluate(s), [s]);
+  const start = useStartDate();
+  const plan = useMemo(() => paymentPlan(start, e.contract), [start, e.contract]);
+  const planA = useMemo(() => paymentPlan(start), [start]);
+  const issues = useMemo(abIssues, []);
+  const [focus, setFocus] = useState<string | null>(abFromHash);
+  const [show3d, setShow3d] = useState(true);
+
+  useEffect(() => {
+    const onHash = () => { const ab = abFromHash(); if (ab) setFocus(ab); };
+    window.addEventListener('hashchange', onHash);
+    const ab = abFromHash();
+    if (ab) window.setTimeout(() => document.getElementById(`ab-${ab}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 250);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+
+  const look = useMemo(() => lookOf(s), [s]);
+  const boxes = useMemo(() => boxesFor(look.railing, look.spacing), [look.railing, look.spacing]);
+  const focusItem = choiceItems.find(c => c.id === focus) ?? null;
+  const zone = useMemo(() => focusItem ? zoneFromKeys(focusItem.view3d.zones, boxes) : null, [focusItem, boxes]);
+  const view = (id: string) => { setFocus(f => (f === id ? null : id)); if (!show3d) setShow3d(true); };
+  const focusRow = focusItem ? e.rows.find(r => r.item.id === focusItem.id)! : null;
+
+  return <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(340px,40%)] lg:gap-5 lg:p-6">
+    {/* ───── 3D: vật liệu theo lựa chọn */}
+    <div className="sticky top-[53px] z-20 border-b border-navy/10 bg-paper lg:order-2 lg:top-6 lg:h-[calc(100dvh-3rem)] lg:rounded-2xl lg:border lg:bg-[#f6f1e8]">
+      <div className={`relative overflow-hidden transition-[height] lg:h-full ${show3d ? 'h-[36dvh]' : 'h-0'} lg:!h-full`}>
+        {show3d && <HouseCanvas className="h-full w-full" level={zone?.focusLevel ?? 'all'} explode={false} showGrid={false} zone={zone} compact
+          boxes={boxes} zoneSoft />}
+        <div className="absolute inset-x-2 top-2"><SchemePicker compact /></div>
+        <div className="pointer-events-none absolute inset-x-2 bottom-2 flex justify-center">
+          <div className="pointer-events-auto max-w-full rounded-xl bg-white/95 px-3 py-2 text-xs shadow backdrop-blur">
+            {focusRow ? <div className="flex items-start gap-2">
+              <div className="min-w-0">
+                <div className="truncate font-semibold text-navy">{focusRow.item.name} · <span className={focusRow.side === 'B' ? 'text-brick' : ''}>{focusRow.side === 'A' ? 'A' : `B${focusRow.quote + 1}`}</span></div>
+                <div className="truncate text-navy/70">{focusRow.side === 'A' ? focusRow.item.optionA.label : focusRow.item.quotes[focusRow.quote].label}</div>
+                {focusRow.item.view3d.note && <div className="truncate text-[10px] text-navy/50">{focusRow.item.view3d.note}</div>}
+              </div>
+              <button onClick={() => setFocus(null)} aria-label="Bỏ chọn"><Icon name="close" className="size-4 text-navy/60" /></button>
+            </div> : <div className="num text-navy/80">
+              {e.nB ? <>B {e.nB}/6 · chênh <b className={dCls(e.delta)}>{signedTr(e.delta)}</b> · HĐ tham khảo <b className="text-navy">{trieu(e.contract)}</b></> : <>Đang xem phương án A (đúng hợp đồng) · chạm <Icon name="eye" className="inline size-3.5" /> để xem hạng mục trên 3D</>}
+            </div>}
+          </div>
+        </div>
+      </div>
+      <button onClick={() => setShow3d(v => !v)} className="flex w-full items-center justify-center gap-1 py-1 text-[11px] font-medium text-navy/70 lg:hidden">
+        <Icon name="cube" className="size-3.5" />{show3d ? 'Thu gọn 3D' : 'Hiện mô hình 3D'}
+      </button>
+    </div>
+
+    {/* ───── Nội dung */}
+    <div className="min-w-0 space-y-4 p-3 sm:p-6 lg:order-1 lg:p-0">
+      <header className="flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <h1 className="text-xl font-bold text-navy">Phương án A/B</h1>
+          <p className="text-xs text-navy/60">6 hạng mục · A = theo hợp đồng · B = vật liệu thay thế, mỗi hạng mục 3 báo giá thị trường</p>
+        </div>
+        <span className={`chip ${issues.length ? 'bg-red-50 text-red-700' : 'bg-emerald-50 text-emerald-700'}`}>{issues.length ? `⚠ ${issues.join('; ')}` : `✓ 18 báo giá cộng khớp · A ${vnd(choiceMeta.totals.optionA)}`}</span>
+      </header>
+
+      <Summary e={e} plan={plan} planA={planA} start={start} />
+      {choiceItems.map(c => <ItemCard key={c.id} c={c} r={e.rows.find(r => r.item.id === c.id)!} focused={focus === c.id} onView={() => view(c.id)} />)}
+      <section className="card p-4 text-xs leading-relaxed text-navy/75">
+        <h2 className="mb-1 text-sm font-semibold text-navy">Cách áp dụng</h2>
+        <ul className="list-disc space-y-1 pl-5">
+          <li>Giá hợp đồng ký {vnd(project.contract.value)} đ tính theo <b>phương án A</b>. Chọn B ở trang này chỉ để so sánh — tổng và giá HĐ ở đây là <b>tham khảo</b>.</li>
+          <li>{choiceMeta.priceNote}</li>
+          <li>Khi chủ nhà chốt B: hai bên lập phụ lục, chênh lệch tính như phát sinh — {project.contract.changeOrders.toLowerCase()}.</li>
+          <li>Màu sắc trên mô hình 3D theo phương án phối màu đang chọn (đổi ở góc trên mô hình hoặc trang Mô hình 3D) — màu minh họa; kiểu lan can B là minh họa.</li>
+        </ul>
+      </section>
+    </div>
+  </div>;
+}
+
+/* ───────── Tổng theo lựa chọn */
+function Summary({ e, plan, planA, start }: { e: Eval; plan: ReturnType<typeof paymentPlan>; planA: ReturnType<typeof paymentPlan>; start: string }) {
+  const s = useChoices();
+  const allBDef = choiceItems.every(c => s.side[c.id] === 'B' && s.quote[c.id] === c.defaultQuote);
+  const allBCheap = choiceItems.every(c => s.side[c.id] === 'B' && s.quote[c.id] === cheapest(c));
+  const split = plan.vatSplit.map(v => `${v.rate}%`).join(' + ');
+  const Row = ({ k, v, cls = '', sub }: { k: React.ReactNode; v: React.ReactNode; cls?: string; sub?: React.ReactNode }) =>
+    <div className={`flex items-baseline justify-between gap-3 ${cls}`}><span>{k}{sub && <span className="block text-[11px] font-normal text-navy/55">{sub}</span>}</span><span className="num whitespace-nowrap">{v}</span></div>;
+  return <section className="card overflow-hidden">
+    <div className="flex flex-wrap gap-1.5 border-b border-navy/10 px-4 py-3">
+      <button className={`chip border ${isDefault(s) || (e.nB === 0) ? 'border-navy bg-navy text-white' : 'border-navy/15 bg-white text-navy'}`} onClick={() => setAll('A')}>Tất cả A (hợp đồng)</button>
+      <button className={`chip border ${allBDef ? 'border-brick bg-brick text-white' : 'border-navy/15 bg-white text-navy'}`} onClick={() => setAll('B', 'default')}>Tất cả B · báo giá mặc định</button>
+      {choiceItems.some(c => cheapest(c) !== c.defaultQuote) && <button className={`chip border ${allBCheap && !allBDef ? 'border-brick bg-brick text-white' : 'border-navy/15 bg-white text-navy'}`} onClick={() => setAll('B', 'cheapest')}>Tất cả B · rẻ nhất</button>}
+      {!isDefault(s) && <button className="ml-auto text-xs font-medium text-brick" onClick={() => setChoices(() => defaultState())}>Đặt lại</button>}
+    </div>
+    <div className="grid gap-4 p-4 md:grid-cols-[1fr_auto]">
+      <div className="space-y-1.5 text-sm">
+        <Row k="Dự toán theo hợp đồng (phương án A)" v={vnd(project.estimate.total)} />
+        <Row k={<>Chênh lệch 6 hạng mục <span className="text-navy/50">(B {e.nB}/6)</span></>} v={<b className={dCls(e.direct)}>{signed(e.direct)}</b>} sub={<>A {vnd(e.sumA)} → đang chọn {vnd(e.sum)}</>} />
+        {s.aux && <Row k="Vật liệu phụ tính lại" v={<span className={dCls(e.auxDelta)}>{signed(e.auxDelta)}</span>} sub={e.aux.map(a => `${a.line} ${num(a.rate * 100, 0)}%: ${signed(a.delta)}`).join(' · ')} />}
+        <Row k={<b className="text-navy">Tổng dự toán tham khảo</b>} v={<b>{vnd(e.total)}</b>} cls="border-t border-navy/10 pt-1.5" />
+        <Row k={<b className="text-navy">Giá HĐ tham khảo <span className="font-normal text-navy/50">(làm tròn trăm nghìn)</span></b>} v={<b className="text-base text-brick">{vnd(e.contract)} đ</b>}
+          sub={e.contractDelta ? <>so với HĐ ký {vnd(project.contract.value)}: <b className={dCls(e.contractDelta)}>{signed(e.contractDelta)}</b></> : 'bằng giá hợp đồng ký'} />
+        {plan.vat > 0 && <>
+          <Row k={<>VAT dự kiến <span className="text-navy/50">({split}, khởi công {ddmmyyyy(start)})</span></>} v={vnd(plan.vat)} cls="text-navy/80" />
+          <Row k={<span className="font-medium text-navy">Tổng sau VAT tham khảo</span>} v={<b className="text-navy">{vnd(plan.gross)}</b>}
+            sub={plan.gross !== planA.gross ? <>so với hợp đồng {vnd(planA.gross)}: <b className={dCls(plan.gross - planA.gross)}>{signed(plan.gross - planA.gross)}</b></> : undefined} />
+        </>}
+        <a href="#tien-do" className="block pt-1 text-xs font-medium text-brick">VAT theo ngày hóa đơn 9 đợt — đổi ngày khởi công ở trang Tiến độ →</a>
+      </div>
+      <div className="md:w-56">
+        <Bars e={e} />
+        <label className="mt-3 flex cursor-pointer items-start gap-2 text-[11px] leading-snug text-navy/70">
+          <input type="checkbox" className="mt-0.5 accent-[#C8553D]" checked={s.aux} onChange={ev => setAux(ev.target.checked)} />
+          <span>{auxRule.text}</span>
+        </label>
+      </div>
+    </div>
+  </section>;
+}
+
+function Bars({ e }: { e: Eval }) {
+  const max = Math.max(...e.rows.map(r => Math.max(r.amountA, r.amount)));
+  return <div className="space-y-1.5">
+    <div className="flex items-center gap-3 text-[10px] text-navy/60"><span className="flex items-center gap-1"><i className="inline-block h-1.5 w-4 rounded bg-navy/25" />A</span><span className="flex items-center gap-1"><i className="inline-block h-1.5 w-4 rounded bg-brick" />đang chọn</span></div>
+    {e.rows.map(r => <a key={r.item.id} href={`#phuong-an?ab=${r.item.id}`} className="block">
+      <div className="flex justify-between text-[10px] text-navy/70"><span className="truncate">{r.item.name}</span><span className={`num ${dCls(r.delta)}`}>{r.delta ? signedTr(r.delta) : 'A'}</span></div>
+      <div className="relative h-2 rounded bg-beige">
+        <div className="absolute inset-y-0 left-0 rounded bg-navy/25" style={{ width: `${(r.amountA / max) * 100}%` }} />
+        <div className={`absolute left-0 h-1 translate-y-0.5 rounded ${r.side === 'B' ? 'bg-brick' : 'bg-navy/60'}`} style={{ width: `${(r.amount / max) * 100}%` }} />
+      </div>
+    </a>)}
+  </div>;
+}
+
+/* ───────── Một hạng mục */
+function ItemCard({ c, r, focused, onView }: { c: ChoiceItem; r: ItemEval; focused: boolean; onView: () => void }) {
+  const u = unitTxt(c);
+  return <section id={`ab-${c.id}`} className={`card scroll-mt-[45dvh] overflow-hidden lg:scroll-mt-6 ${focused ? 'ring-2 ring-brick/50' : ''}`}>
+    <div className="flex items-start gap-3 px-4 pt-3">
+      <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-navy text-[11px] font-bold uppercase text-white">{c.id}</span>
+      <div className="min-w-0 flex-1">
+        <div className="font-semibold text-navy">{c.name}</div>
+        <div className="mt-0.5 flex flex-wrap items-center gap-1 text-[11px] text-navy/60">
+          <span className="num">{c.qtyLabel}</span>·
+          {c.lines.map(l => <button key={l} onClick={() => go('du-toan')} className="chip border border-navy/15 bg-white !px-1.5 text-navy">{l}</button>)}
+        </div>
+      </div>
+      <button onClick={onView} className={`btn !px-2 !py-1 text-xs ${focused ? 'btn-on' : ''}`} aria-label="Xem trên 3D"><Icon name="eye" className="size-4" /><span className="hidden sm:inline">3D</span></button>
+    </div>
+
+    {/* A | B */}
+    <div className="mx-4 mt-3 grid grid-cols-2 rounded-lg bg-beige/60 p-0.5 text-sm font-semibold">
+      {(['A', 'B'] as const).map(sd => <button key={sd} onClick={() => setSide(c.id, sd)} className={`rounded-md py-1.5 transition ${r.side === sd ? (sd === 'A' ? 'bg-navy text-white shadow' : 'bg-brick text-white shadow') : 'text-navy/70'}`}>
+        Phương án {sd}{sd === 'B' && <span className="num ml-1 text-[11px] font-normal opacity-80">· {signedTr(c.quotes[r.quote].delta)}</span>}
+      </button>)}
+    </div>
+
+    <div className="space-y-2 p-4">
+      {/* A */}
+      <button onClick={() => setSide(c.id, 'A')} className={`block w-full rounded-xl border p-3 text-left transition ${r.side === 'A' ? 'border-navy bg-navy/[.04]' : 'border-navy/10 opacity-75'}`}>
+        <div className="flex items-baseline justify-between gap-2">
+          <span className="text-sm font-medium text-navy"><span className="chip mr-1 bg-navy text-white">A</span>{c.optionA.label}</span>
+          <span className="num text-sm font-semibold text-navy">{vnd(c.optionA.amount)}</span>
+        </div>
+        <div className="num mt-0.5 text-[11px] text-navy/60">{c.optionA.unitPrice ? <>{vnd(c.optionA.unitPrice)} đ/{u} × {num(c.qty, 3)} · </> : null}{c.optionA.note}</div>
+      </button>
+
+      {/* B: 3 báo giá */}
+      <div className={`space-y-1.5 rounded-xl border p-2 transition ${r.side === 'B' ? 'border-brick/50 bg-brick/[.03]' : 'border-dashed border-navy/15'}`}>
+        <div className="px-1 text-[11px] font-medium text-navy/60">Phương án B — chọn 1 trong 3 báo giá{c.optionB.note ? ` · ${c.optionB.note}` : ''}</div>
+        {c.quotes.map((q, i) => {
+          const on = r.side === 'B' && r.quote === i;
+          return <div key={i} role="radio" aria-checked={on} tabIndex={0} onClick={() => setQuote(c.id, i)} onKeyDown={ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); setQuote(c.id, i); } }}
+            className={`cursor-pointer rounded-lg border bg-white p-2.5 transition ${on ? 'border-brick shadow-sm' : 'border-navy/10 hover:border-navy/25'}`}>
+            <div className="flex items-start gap-2">
+              <span className={`mt-0.5 grid size-4 shrink-0 place-items-center rounded-full border-2 ${on ? 'border-brick' : 'border-navy/25'}`}>{on && <i className="size-2 rounded-full bg-brick" />}</span>
+              <div className="min-w-0 flex-1">
+                <div className="text-[13px] leading-snug text-navy"><b>Báo giá {i + 1}</b>{q.default && <span className="chip ml-1 bg-beige !py-0 text-navy">mặc định</span>} · {q.label}</div>
+                <div className="num mt-0.5 flex flex-wrap items-baseline justify-between gap-x-3 text-[11px] text-navy/70">
+                  <span>{vnd(q.unitPrice)} đ/{u} × {num(c.qty, 3)} = <b className="text-navy">{vnd(q.amount)}</b></span>
+                  <b className={dCls(q.delta)}>{signed(q.delta)}</b>
+                </div>
+                <div className="mt-0.5 text-[10.5px] leading-snug text-navy/50">
+                  Giá báo {vnd(q.unitPriceGross)} đ (gồm VAT {choiceMeta.priceVat.ratePercent}%) · khoảng giá {q.range}{q.note ? ` · ${q.note}` : ''} · <a href={q.url} target="_blank" rel="noopener noreferrer" onClick={ev => ev.stopPropagation()} className="underline decoration-navy/30 hover:text-brick">{q.source}</a>
+                </div>
+              </div>
+            </div>
+          </div>;
+        })}
+      </div>
+
+
+      <div className="flex items-center justify-between gap-2 border-t border-navy/10 pt-2 text-sm">
+        <span className="text-navy/70">Đang chọn: <b className={r.side === 'B' ? 'text-brick' : 'text-navy'}>{r.side === 'A' ? 'A' : `B · báo giá ${r.quote + 1}`}</b></span>
+        <span className="num">{vnd(r.amount)} <b className={`ml-1 ${dCls(r.delta)}`}>{r.delta ? signed(r.delta) : ''}</b></span>
+      </div>
+    </div>
+  </section>;
+}

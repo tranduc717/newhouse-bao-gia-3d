@@ -1,0 +1,31 @@
+const P: Record<string, string> = {
+  home: 'M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z',
+  cube: 'M12 2l9 5v10l-9 5-9-5V7zm0 0v10m0 0l9-5m-9 5L3 7',
+  table: 'M3 5h18v14H3zM3 10h18M3 15h18M9 5v14',
+  calendar: 'M4 6h16v14H4zM4 10h16M8 3v5m8-5v5',
+  swap: 'M7 7h13l-4-4m4 14H4l4 4',
+  pin: 'M12 21s-7-6.3-7-12a7 7 0 0 1 14 0c0 5.7-7 12-7 12zm0-9a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  doc: 'M6 2h9l5 5v15H6zM14 2v6h6',
+  stamp: 'M8 3h8l-1 8h3v4H6v-4h3zM5 19h14v2H5z',
+  pen: 'M4 20l4-1 11-11-3-3L5 16zM14 6l3 3',
+  box: 'M3 7l9-4 9 4-9 4zm0 0v10l9 4 9-4V7M12 11v10',
+  shield: 'M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z',
+  phone: 'M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z',
+  chevron: 'M9 6l6 6-6 6',
+  eye: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zm10 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  close: 'M6 6l12 12M18 6L6 18',
+  check: 'M5 12l5 5 9-10',
+  warn: 'M12 3l10 18H2zM12 10v5m0 3v.01',
+  layers: 'M12 3l9 5-9 5-9-5zm-9 9l9 5 9-5m-18 4l9 5 9-5',
+  grid: 'M4 4h16v16H4zM4 12h16M12 4v16',
+  reset: 'M4 4v6h6M4 10a8 8 0 1 1 2 7',
+  chat: 'M4 5h16v11H9l-5 4z',
+  copy: 'M8 8h12v12H8zM4 16V4h12',
+  user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-8 9a8 8 0 0 1 16 0',
+  clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zm0-14v5l3 2',
+  map: 'M9 4l6 2 6-2v14l-6 2-6-2-6 2V6zm0 0v14m6-12v14',
+  send: 'M3 11l18-8-8 18-2-8z',
+};
+export default function Icon({ name, className = 'size-5' }: { name: string; className?: string }) {
+  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden><path d={P[name] ?? P.doc} /></svg>;
+}

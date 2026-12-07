@@ -1,0 +1,27 @@
+import raw from './project.json';
+import type { AuxRule, ChoiceItem, Contact, Contracts, DesignDocs, EstimateSection, Milestone, PaymentStage, Permit, Room, ScheduleTask, VatPeriod } from './types';
+
+export const project = raw;
+export const rooms = raw.building.rooms.items as Room[];
+export const sections = raw.estimate.sections as EstimateSection[];
+export const choiceItems = raw.estimate.choiceItems.items as ChoiceItem[];
+export const choiceMeta = raw.estimate.choiceItems;
+export const auxRule = raw.estimate.choiceItems.auxRule as AuxRule;
+export const zones3d = raw.estimate.zones3d.map as Record<string, string[]>;
+export const vatSchedule = raw.settings.vat.schedule as VatPeriod[];
+export const grid = raw.building.grid;
+export const levels = raw.building.levels;
+export const contractor = raw.parties.contractor;
+export const schedule = raw.schedule;
+export const tasks = raw.schedule.tasks as ScheduleTask[];
+export const milestones = raw.schedule.milestones as Milestone[];
+export const paymentStages = raw.paymentSchedule.stages as PaymentStage[];
+// A7
+export const designDocs = raw.designDocs as DesignDocs;
+export const permit = raw.permit as Permit;
+export const contracts = raw.contracts as unknown as Contracts;
+export const contact = raw.contact as Contact;
+export const warranty = raw.warranty;
+// D5
+export const showNormEstimate = raw.settings.showNormEstimate === true;
+export const quantityUpdate = raw.estimate.quantityUpdate;
