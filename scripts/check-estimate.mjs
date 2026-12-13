@@ -131,6 +131,7 @@ const own = sec_('C') - c10 + sec_('D') + sec_('E'); eq(kt.base + own, p.estimat
 for (const row of ct.matrix) for (const id of cIds) { const v = row[id]; if (!v || !['A', 'B', 'AB', '-'].includes(v[0])) errs.push(`matrix ${row.item}: ${id}`); }
 const fNames = new Set(); for (const f of p.contact.form.fields) { if (fNames.has(f.name)) errs.push(`form trùng ${f.name}`); fNames.add(f.name); }
 if (!p.contact.form.fields.some(f => f.required && f.type === 'tel')) errs.push('form thiếu điện thoại bắt buộc');
+{ const fm = p.contact.form; if (!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(fm.endpoint?.url ?? '') || !/^sb_publishable_/.test(fm.endpoint?.publishableKey ?? '')) errs.push('form: thiếu endpoint Supabase hoặc khóa không phải publishable'); if (fm.table !== 'newhouse_leads') errs.push(`form: bảng ${fm.table} khác newhouse_leads (migration T4)`); }
 p.process.forEach(s => { if (!s.href) errs.push(`process ${s.step} thiếu href`); });
 // ── D5: việc 17 (KL C, D theo K8, giữ đơn giá + giá trọn gói) và dự toán định mức D3
 const d3 = JSON.parse(fs.readFileSync(new URL('../src/data/d3_du_toan_dinh_muc.json', import.meta.url)));

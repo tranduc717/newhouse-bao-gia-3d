@@ -33,4 +33,4 @@ export interface Contract {
 export type MatrixCell = [string, string?];
 export interface Contracts { note: string; vatRateContract: number; maskNote: string; items: Contract[]; matrix: ({ item: string } & Record<string, MatrixCell | string>)[]; matrixNote: string }
 export interface FormField { name: string; label: string; type: 'text' | 'tel' | 'select' | 'textarea'; required: boolean; placeholder?: string; pattern?: string; options?: string[] }
-export interface Contact { phone: string; phoneE164: string; zalo: string; zaloStatus: string; mapUrl: string; services: string[]; form: { status: string; table: string; consent: string; fields: FormField[] } }
+export interface Contact { phone: string; phoneE164: string; zalo: string; zaloStatus: string; mapUrl: string; services: string[]; form: { status: string; table: string; consent: string; fields: FormField[]; endpoint: { url: string; publishableKey: string }; fallback: string; privacyNote: string } }

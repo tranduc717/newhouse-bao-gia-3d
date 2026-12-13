@@ -1,5 +1,5 @@
 {
- "schemaVersion": "2.1",
+ "schemaVersion": "2.2",
  "meta": {
   "id": "nha-o-gia-dinh-3-tang-dn-2026",
   "title": "Báo giá thi công nhà ở gia đình 2 tầng + tum – Đà Nẵng",
@@ -8,8 +8,8 @@
   "currency": "VND",
   "purpose": "Trang mẫu quảng cáo công khai – thông tin cá nhân chủ nhà và nhà thầu gốc đã ẩn",
   "createdAt": "2026-11-20",
-  "updatedAt": "2026-12-07",
-  "session": "T1",
+  "updatedAt": "2026-12-13",
+  "session": "T4",
   "sources": ["HỢP ĐỒNG THI CÔNG (PDF)", "DỰ TOÁN CHI TIẾT (PNG)", "XIN PHÉP XÂY DỰNG (PDF)", "KIẾN TRÚC / KẾT CẤU / MEP (PDF)"],
   "changelog": [
    {"session": "A1", "date": "2026-11-20", "text": "Nhập 56 dòng dự toán, hợp đồng, 9 đợt thanh toán, bảo hành, vật tư"},
@@ -78,6 +78,11 @@
     "session": "T1",
     "date": "2026-12-07",
     "text": "v2.1: chữ theo kế hoạch mục 2 — tường 100, bao 150 gạch ống 8×8×19 (bỏ gạch 6 lỗ: materials.rough, scope, colorSchemes.common, tiến độ t10); nền cát đầm 100 + BT lót M100 dày 100 (bỏ cát nền 15 cm). Số liệu không đổi."
+   },
+   {
+    "session": "T4",
+    "date": "2026-12-13",
+    "text": "v2.2: form Liên hệ gửi thẳng lên Supabase (bảng newhouse_leads, khách chỉ thêm, không đọc được; kiểm số điện thoại và độ dài ở máy chủ); gửi lỗi thì vẫn soạn sẵn tin nhắn Zalo/SMS như cũ. Số liệu không đổi."
    }
   ]
  },
@@ -1596,7 +1601,11 @@
    {"item": "Đá 1x2, đá 4x6", "spec": "", "brand": "Mỏ đá Phước Tường / Hòa Nhơn, Đà Nẵng"},
    {"item": "Thép xây dựng", "spec": "CB300 theo bản vẽ kết cấu, kiểm tra thực tế trước khi gia công", "brand": "Hòa Phát"},
    {"item": "Xi măng", "spec": "", "brand": "Sông Gianh hoặc Kim Đỉnh"},
-   {"item": "Gạch ống, gạch thẻ", "spec": "Gạch ống 8×8×19 (tường 200, 100, bao 150), gạch thẻ 5×10×20 (bậc thang), gạch đặc (bể tự hoại), gạch block BT (tường móng)", "brand": "Đại Hiệp Trung, Điện Ngọc, Đại Hiệp (Quảng Nam)"}
+   {
+    "item": "Gạch ống, gạch thẻ",
+    "spec": "Gạch ống 8×8×19 (tường 200, 100, bao 150), gạch thẻ 5×10×20 (bậc thang), gạch đặc (bể tự hoại), gạch block BT (tường móng)",
+    "brand": "Đại Hiệp Trung, Điện Ngọc, Đại Hiệp (Quảng Nam)"
+   }
   ],
   "mep": [
    {"item": "Ống cứng, ống mềm đi âm, phụ kiện; hộp chôn, hộp đấu", "brand": "SP – Sino"},
@@ -2166,8 +2175,8 @@
    "Báo giá 3D như trang mẫu này"
   ],
   "form": {
-   "status": "Chưa gửi đi — form sẽ nối Supabase ở phiên T4. Hiện web chỉ soạn sẵn tin nhắn để khách gửi qua Zalo / gọi điện.",
-   "table": "leads",
+   "status": "Đã gửi tới NEW HOUSE. Chúng tôi sẽ gọi lại theo số anh/chị để lại để hẹn khảo sát.",
+   "table": "newhouse_leads",
    "consent": "Tôi đồng ý để NEW HOUSE dùng thông tin trên để liên hệ tư vấn, báo giá. NEW HOUSE không chia sẻ thông tin cho bên thứ ba.",
    "fields": [
     {"name": "ho_ten", "label": "Họ tên", "type": "text", "required": true,"placeholder": "Anh/chị …"},
@@ -2191,7 +2200,10 @@
     {"name": "ngan_sach", "label": "Ngân sách dự kiến", "type": "select", "required": false,"options": ["Dưới 1 tỷ", "1 – 2 tỷ", "2 – 3 tỷ", "Trên 3 tỷ", "Chưa xác định"]},
     {"name": "khoi_cong", "label": "Muốn khởi công", "type": "select", "required": false,"options": ["Trong 1 tháng", "1 – 3 tháng", "3 – 6 tháng", "Chưa xác định"]},
     {"name": "ghi_chu", "label": "Nhu cầu, câu hỏi", "type": "textarea", "required": false,"placeholder": "Đã có bản vẽ / giấy phép chưa, số phòng ngủ, phong cách…"}
-   ]
+   ],
+   "endpoint": {"url": "https://uxjzvsftxyabftjgnvzz.supabase.co", "publishableKey": "sb_publishable_ijB9Wl5wt2eab3p2fKWJsQ_R9R1v9S-"},
+   "fallback": "Chưa gửi được (mạng yếu hoặc máy chủ bận). Anh/chị chép nội dung bên dưới gửi qua Zalo, SMS hoặc gọi thẳng cho NEW HOUSE.",
+   "privacyNote": "Thông tin anh/chị gửi chỉ NEW HOUSE xem được, dùng để liên hệ tư vấn, báo giá."
   }
  },
  "normEstimate": {
