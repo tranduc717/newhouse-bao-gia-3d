@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import HouseCanvas from '../three/HouseCanvas';
+import HouseCanvas from '../three/House3D';
 import { LEVEL_KEYS, LEVEL_LABEL, LEVEL_BASE, STATS } from '../three/spec';
 import { rooms } from '../data/project';
 import type { LevelKey } from '../data/types';

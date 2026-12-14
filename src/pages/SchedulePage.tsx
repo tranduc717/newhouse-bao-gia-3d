@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import HouseCanvas from '../three/HouseCanvas';
+import HouseCanvas from '../three/House3D';
 import { zoneFromKeys } from '../three/zones';
 import { milestones, paymentStages, project, schedule, tasks, vatSchedule } from '../data/project';
 import type { ScheduleTask } from '../data/types';

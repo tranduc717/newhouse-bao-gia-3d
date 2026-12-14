@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import HouseCanvas from '../three/HouseCanvas';
+import HouseCanvas from '../three/House3D';
 import { zoneFor } from '../three/zones';
 import { choiceItems, project, rooms, sections, zones3d } from '../data/project';
 import type { ChoiceItem, EstimateItem, EstimateSection } from '../data/types';

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import HouseCanvas from '../three/HouseCanvas';
+import HouseCanvas from '../three/House3D';
 import { zoneFromKeys } from '../three/zones';
 import { boxesFor } from '../three/variants';
 import { auxRule, choiceItems, choiceMeta, project } from '../data/project';
