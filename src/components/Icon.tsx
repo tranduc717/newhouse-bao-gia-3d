@@ -25,6 +25,10 @@ const P: Record<string, string> = {
   clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zm0-14v5l3 2',
   map: 'M9 4l6 2 6-2v14l-6 2-6-2-6 2V6zm0 0v14m6-12v14',
   send: 'M3 11l18-8-8 18-2-8z',
+  sun: 'M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4',
+  moon: 'M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z',
+  plan: 'M3 4h18v16H3zM3 11h8v9M11 4v4m4 3h6',
+  camera: 'M4 7h4l2-3h4l2 3h4v13H4zm8 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
 };
 export default function Icon({ name, className = 'size-5' }: { name: string; className?: string }) {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden><path d={P[name] ?? P.doc} /></svg>;

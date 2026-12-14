@@ -1,4 +1,4 @@
-import { contact, contractor, contracts, project, sections } from '../data/project';
+import { contact, contractor, contracts, overview, project, sections } from '../data/project';
 import { checkEstimate } from '../lib/estimate';
 import { ddmmyyyy, num, trieu, ty, vnd } from '../lib/format';
 import { vatSchedule } from '../data/project';
@@ -16,6 +16,10 @@ export default function Overview() {
     { k: 'Đơn giá phần thô', v: '3,9 tr/m²', s: 'gồm NC hoàn thiện toàn bộ', href: '#du-toan' },
   ];
   return <div className="space-y-6 p-4 sm:p-8">
+    {overview.heroImage && <figure className="relative overflow-hidden rounded-3xl bg-beige">
+      <img src={`${import.meta.env.BASE_URL}${overview.heroImage}`} alt={overview.heroAlt} className="aspect-[16/9] w-full object-cover sm:aspect-[21/9]" width={1920} height={1080} decoding="async" />
+      <figcaption className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-medium text-navy shadow">{overview.heroLabel}</figcaption>
+    </figure>}
     <section className="overflow-hidden rounded-3xl bg-navy p-6 text-beige sm:p-8">
       <div className="text-xs uppercase tracking-[.2em] text-beige/60">Hồ sơ báo giá · {project.building.grade}</div>
       <h1 className="mt-2 text-2xl font-bold leading-snug text-white sm:text-3xl">Nhà phố 2 tầng + tum, lô 5 × 20 m</h1>

@@ -1,4 +1,5 @@
 import raw from './project.json';
+import type { SceneSpec } from './types';
 import type { AuxRule, ChoiceItem, Contact, Contracts, DesignDocs, EstimateSection, Milestone, PaymentStage, Permit, Room, ScheduleTask, VatPeriod } from './types';
 
 export const project = raw;
@@ -25,3 +26,6 @@ export const warranty = raw.warranty;
 // D5
 export const showNormEstimate = raw.settings.showNormEstimate === true;
 export const quantityUpdate = raw.estimate.quantityUpdate;
+// A8: sa bàn 3D + ảnh bìa
+export const scene = raw.scene as unknown as SceneSpec;
+export const overview = raw.overview as { heroImage: string; heroAlt: string; heroLabel: string };

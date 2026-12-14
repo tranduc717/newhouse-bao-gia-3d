@@ -5,8 +5,10 @@
  */
 import { AXIS, LEVEL_Z } from '../lib/grid';
 import type { LevelKey } from '../data/types';
+import { scene } from '../data/project';
+import { furnitureBoxes, type FurnitureItem } from './furniture';
 
-export type Mat = 'concrete' | 'beam' | 'wall' | 'wallExt' | 'accent' | 'glass' | 'frame' | 'granite' | 'wood' | 'floor' | 'tile' | 'ton' | 'poly' | 'steel' | 'conwood' | 'furniture' | 'fabric' | 'alu' | 'footing' | 'inox' | 'facade';
+export type Mat = 'concrete' | 'beam' | 'wall' | 'wallExt' | 'accent' | 'glass' | 'frame' | 'granite' | 'wood' | 'floor' | 'tile' | 'ton' | 'poly' | 'steel' | 'conwood' | 'furniture' | 'fabric' | 'alu' | 'footing' | 'inox' | 'facade' | 'linen' | 'ceramic' | 'leaf' | 'rug' | 'brick';
 export interface Box { lv: LevelKey; mat: Mat; x: [number, number]; y: [number, number]; z: [number, number]; part?: string[]; slope?: number; cyl?: boolean }
 
 const B: Box[] = [];
@@ -17,6 +19,7 @@ const W = 5; // bề rộng lô
 const A = AXIS; // 1: 1.2 · 1': 2.6 · 2: 5 · 3: 9.5 · 4: 14 · 5: 19.2
 const Z = LEVEL_Z; // T1 0 · T2 3.9 · Tum 7.5 · Mai 11.1 · Top 11.9
 const BEAM_H = 0.35, SLAB_T = 0.1;
+const LEVEL_BASE_OF: Record<LevelKey, number> = { T1: Z.T1, T2: Z.T2, Tum: Z.Tum, Mai: Z.Mai };
 
 // ───────── Móng (B.I.1) — đáy lót −1,95; đà kiềng mặt +0,05 (mục 2 kế hoạch)
 {
@@ -267,16 +270,9 @@ add('Mai', 'frame', [SKY_X[1], SKY_X[1] + 0.05], SKY_Y, [Z.Mai, Z.Mai + 0.2], ['
 add('Mai', 'steel', [0.6, 2.6], [12.9, 13.7], [Z.Mai, Z.Mai + 0.4], ['tank']);
 add('Mai', 'inox', [0.55, 2.65], [12.8, 13.8], [Z.Mai + 0.4, Z.Mai + 1.4], ['tank'], { cyl: true });
 
-// ───────── Nội thất tối giản
-const F = (lv: LevelKey, mat: Mat, x: [number, number], y: [number, number], z: [number, number]) => add(lv, mat, x, y, z, ['furniture']);
-F('T1', 'fabric', [0.3, 1.1], [6.0, 8.4], [0, 0.42]); F('T1', 'fabric', [0.3, 0.5], [6.0, 8.4], [0.42, 0.8]);
-F('T1', 'wood', [1.7, 2.5], [6.6, 7.8], [0, 0.4]);
-F('T1', 'furniture', [0.2, 0.8], [10.0, 13.6], [0, 0.85]); F('T1', 'wood', [1.3, 2.3], [11.0, 12.6], [0, 0.75]);
-F('T1', 'fabric', [0.3, 1.9], [15.6, 17.6], [0, 0.45]);
-F('T2', 'fabric', [1.1, 2.9], [4.6, 6.6], [Z.T2, Z.T2 + 0.45]); F('T2', 'furniture', [3.9, 4.75], [3.0, 5.4], [Z.T2, Z.T2 + 2.2]);
-F('T2', 'fabric', [0.3, 1.1], [10.2, 12.4], [Z.T2, Z.T2 + 0.42]);
-F('T2', 'fabric', [1.4, 3.2], [16.8, 18.8], [Z.T2, Z.T2 + 0.45]);
-F('Tum', 'wood', [0.4, 2.8], [13.2, 13.85], [Z.Tum, Z.Tum + 1.1]);
+// ───────── Nội thất low-poly theo KIẾN TRÚC.pdf (A8: project.json → scene.plan.furniture; thay bộ nội thất tối giản A3)
+for (const [lv, list] of Object.entries(scene.plan.furniture) as [LevelKey, FurnitureItem[]][])
+  for (const it of list) B.push(...furnitureBoxes(lv, LEVEL_BASE_OF[lv], it));
 
 export const BOXES: Box[] = B;
 export const LEVEL_KEYS: LevelKey[] = ['T1', 'T2', 'Tum', 'Mai'];

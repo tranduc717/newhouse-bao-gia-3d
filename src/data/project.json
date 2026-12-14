@@ -1,5 +1,5 @@
 {
- "schemaVersion": "2.2",
+ "schemaVersion": "2.3",
  "meta": {
   "id": "nha-o-gia-dinh-3-tang-dn-2026",
   "title": "Báo giá thi công nhà ở gia đình 2 tầng + tum – Đà Nẵng",
@@ -8,8 +8,8 @@
   "currency": "VND",
   "purpose": "Trang mẫu quảng cáo công khai – thông tin cá nhân chủ nhà và nhà thầu gốc đã ẩn",
   "createdAt": "2026-11-20",
-  "updatedAt": "2026-12-13",
-  "session": "T4",
+  "updatedAt": "2026-12-14",
+  "session": "A8",
   "sources": ["HỢP ĐỒNG THI CÔNG (PDF)", "DỰ TOÁN CHI TIẾT (PNG)", "XIN PHÉP XÂY DỰNG (PDF)", "KIẾN TRÚC / KẾT CẤU / MEP (PDF)"],
   "changelog": [
    {"session": "A1", "date": "2026-11-20", "text": "Nhập 56 dòng dự toán, hợp đồng, 9 đợt thanh toán, bảo hành, vật tư"},
@@ -83,6 +83,11 @@
     "session": "T4",
     "date": "2026-12-13",
     "text": "v2.2: form Liên hệ gửi thẳng lên Supabase (bảng newhouse_leads, khách chỉ thêm, không đọc được; kiểm số điện thoại và độ dài ở máy chủ); gửi lỗi thì vẫn soạn sẵn tin nhắn Zalo/SMS như cũ. Số liệu không đổi."
+   },
+   {
+    "session": "A8",
+    "date": "2026-12-14",
+    "text": "v2.3: trang Mô hình 3D kiểu sa bàn (đế gỗ sồi, cỏ/rêu, bục trắng; vỉa hè + lòng đường Phạm Như Hiền, 2 nhà hàng xóm khối trắng mờ, cổng, tường rào, cau mini, đèn sân, lối đá, sỏi, xe con sân trước); chế độ ngày/đêm; nút Xem mặt bằng T1/T2/Tum (nhấc mái, tường cắt +1,2 m, gạch theo phòng, nội thất theo KIẾN TRÚC.pdf); chụp ảnh sa bàn PNG 1080 × 1920 / 1920 × 1080; thêm scene + overview.heroImage. Số liệu không đổi."
    }
   ]
  },
@@ -2212,5 +2217,106 @@
   "date": "2026-12-07",
   "source": "Project D3/D3_du_toan_dinh_muc.json (phiên D3.5)",
   "compareBasis": "Từng mục B–F: thành tiền HĐ (trọn gói) so với GXDTT định mức (đã gồm chi phí chung, thu nhập chịu thuế tính trước; chưa gồm nhà tạm, dự phòng, VAT). Tổng: Gxd + dự phòng so với giá HĐ."
+ },
+ "scene": {
+  "note": "A8 (14/12/2026): trang Mô hình 3D hiển thị kiểu sa bàn kiến trúc (đế gỗ sồi, mặt cỏ/rêu, bục trắng, phòng trưng bày sáng). Hình dáng nhà = mô hình R3F theo bản vẽ (nhà phố 5 × 20 m, 2 tầng + tum); ảnh AI chỉ làm ảnh minh họa, làm từ ảnh chụp sa bàn.",
+  "style": "sa-ban",
+  "defaultMode": "day",
+  "transition_s": 0.6,
+  "base": {"frame": "Khung gỗ sồi có viền", "surface": "Cỏ/rêu", "pedestal": "Bục trắng", "studio": "Nền be sáng, sàn bê tông nhạt, đèn ray mềm"},
+  "context": {
+   "street": "Phạm Như Hiền",
+   "sidewalk_m": 4,
+   "road_m": 9,
+   "streetTrees": 3,
+   "neighbors": [{"side": "trai", "floors": 3,"height_m": 11,"y": [0.8,18.5]}, {"side": "phai", "floors": 2,"height_m": 8.2,"y": [0.4,17.6]}],
+   "plate": "NEW HOUSE"
+  },
+  "yard": {
+   "car": {"room": "t1-san-truoc", "x": [2.55,4.35],"y": [0.55,4.75],"note": "Sân trước 4,6 × 4,7 m đủ chỗ 1 xe con"},
+   "palms": [{"x": 0.55,"y": 0.7,"h": 3.2}, {"x": 0.55,"y": 4.35,"h": 2.6}, {"x": 4.45,"y": 19.55,"h": 3}, {"x": 0.5,"y": 19.5,"h": 2.4}],
+   "stones": {"x": [0.7,1.4],"y": [0.5,4.8],"n": 7},
+   "gravel": [{"x": [0.25,2.1],"y": [0.35,4.85]}, {"x": [2.4,4.75],"y": [18.1,19.85]}],
+   "lamps": [{"x": 1.95,"y": 1}, {"x": 1.95,"y": 4.3}, {"x": 2.6,"y": 18.3}, {"x": 4.6,"y": 18.3}],
+   "wallLights": [{"x": 0.3,"y": 4.88,"z": 2.3}, {"x": 4.7,"y": 4.88,"z": 2.3}, {"x": 0.15,"y": -0.02,"z": 2.4}, {"x": 4.85,"y": -0.02,"z": 2.4}]
+  },
+  "plan": {
+   "levels": ["T1", "T2", "Tum"],
+   "cutHeight_m": 1.2,
+   "floorFinish": {
+    "byKind": {"room": "gach800", "stair": "gach800", "wet": "gach300x600", "outdoor": "gach400"},
+    "byRoom": {"tum-san-thuong": "gach500", "tum-san-phoi": "gach500", "mai-san": "gach500"},
+    "note": "Theo K5: phòng lát 800 TL-01 (gồm P.thờ) · sân + ban công 400 × 400 TL-02 · sân thượng, sân phơi 500 × 500 · WC lát 300 × 600 TL-03. Màu gạch theo phối màu đang chọn."
+   },
+   "furniture": {
+    "T1": [
+     {"t": "ke-tv", "room": "t1-khach", "x": [0.2,0.6],"y": [6.3,8.3],"back": "-x"},
+     {"t": "sofa", "room": "t1-khach", "x": [4,4.8],"y": [6.2,8.6],"back": "+x"},
+     {"t": "tham", "room": "t1-khach", "x": [2.2,3.9],"y": [6.1,8.7]},
+     {"t": "ban-tra", "room": "t1-khach", "x": [2.75,3.35],"y": [6.9,7.9]},
+     {"t": "ghe-don", "room": "t1-khach", "x": [2.7,3.4],"y": [5.6,6.3],"back": "-y"},
+     {"t": "ghe-don", "room": "t1-khach", "x": [2.7,3.4],"y": [8.5,9.2],"back": "+y"},
+     {"t": "cay-chau", "room": "t1-khach", "x": [0.3,0.7],"y": [5.25,5.65]},
+     {"t": "cay-chau", "room": "t1-khach", "x": [0.3,0.7],"y": [8.8,9.2]},
+     {"t": "tu-lanh", "room": "t1-bep", "x": [0.2,0.85],"y": [9.6,10.3],"back": "-x"},
+     {"t": "bep", "room": "t1-bep", "x": [0.2,0.8],"y": [10.3,13.3],"back": "-x"},
+     {"t": "bep-tu", "room": "t1-bep", "x": [0.28,0.72],"y": [11.3,11.95]},
+     {"t": "bep", "room": "t1-bep", "x": [0.2,2.4],"y": [13.3,13.9],"back": "+y"},
+     {"t": "chau-rua", "room": "t1-bep", "x": [1.2,1.9],"y": [13.4,13.8]},
+     {"t": "ban-an", "room": "t1-bep", "x": [1.1,2.95],"y": [10.5,12.5],"seats": 6},
+     {"t": "bon-cau", "room": "t1-wc1", "x": [0.25,0.95],"y": [14.45,14.95],"back": "-x"},
+     {"t": "lavabo", "room": "t1-wc1", "x": [1.6,2.4],"y": [14.08,14.55],"back": "-y"},
+     {"t": "tu", "room": "t1-hanh-lang", "x": [4.4,4.75],"y": [14.3,15.5],"back": "+x", "h": 1},
+     {"t": "giuong", "room": "t1-ngu1", "x": [0.2,2.2],"y": [15.75,17.3],"back": "-x"},
+     {"t": "tab", "room": "t1-ngu1", "x": [0.2,0.6],"y": [15.33,15.72]},
+     {"t": "tu", "room": "t1-ngu1", "x": [0.2,1.8],"y": [17.38,17.9],"back": "+y"},
+     {"t": "ban-lam-viec", "room": "t1-ngu1", "x": [2.95,3.55],"y": [15.9,17],"back": "+x"},
+     {"t": "ban-tron", "room": "t1-san-sau", "x": [1,2.2],"y": [18.4,19.6]}
+    ],
+    "T2": [
+     {"t": "ban-tron", "room": "t2-ban-cong", "x": [3,4.2],"y": [0.8,2]},
+     {"t": "cay-chau", "room": "t2-ban-cong", "x": [0.3,0.7],"y": [0.6,1]},
+     {"t": "tu", "room": "t2-master", "x": [0.2,2.4],"y": [2.75,3.35],"back": "-y"},
+     {"t": "giuong", "room": "t2-master", "x": [2.8,4.8],"y": [4.9,6.7],"back": "+x"},
+     {"t": "tab", "room": "t2-master", "x": [4.35,4.8],"y": [4.4,4.85]},
+     {"t": "tab", "room": "t2-master", "x": [4.35,4.8],"y": [6.75,7.2]},
+     {"t": "ke-tv", "room": "t2-master", "x": [0.2,0.6],"y": [5,6.6],"back": "-x"},
+     {"t": "tham", "room": "t2-master", "x": [1.4,2.6],"y": [4.6,7]},
+     {"t": "tu", "room": "t2-master", "x": [2.1,4.75],"y": [7.3,7.9],"back": "+y"},
+     {"t": "lavabo", "room": "t2-wc3", "x": [1.9,2.5],"y": [9,9.45],"back": "+y"},
+     {"t": "bon-cau", "room": "t2-wc3", "x": [4.1,4.75],"y": [8.7,9.3],"back": "+x"},
+     {"t": "vach-tam", "room": "t2-wc3", "x": [3.4,3.45],"y": [8,9]},
+     {"t": "sofa", "room": "t2-shc", "x": [0.2,1],"y": [10.4,12.6],"back": "-x"},
+     {"t": "tham", "room": "t2-shc", "x": [1.2,2.6],"y": [10.4,12.6]},
+     {"t": "ban-tra", "room": "t2-shc", "x": [1.45,2.05],"y": [11,12]},
+     {"t": "cay-chau", "room": "t2-shc", "x": [0.3,0.7],"y": [13.4,13.85]},
+     {"t": "lavabo", "room": "t2-wc2", "x": [1.7,2.3],"y": [15,15.45],"back": "+y"},
+     {"t": "bon-cau", "room": "t2-wc2", "x": [4.1,4.75],"y": [14.6,15.2],"back": "+x"},
+     {"t": "vach-tam", "room": "t2-wc2", "x": [3.3,3.35],"y": [14.05,15.1]},
+     {"t": "tu", "room": "t2-ngu2", "x": [0.2,0.8],"y": [17,19.1],"back": "-x"},
+     {"t": "giuong", "room": "t2-ngu2", "x": [2.6,4.2],"y": [17.1,19.1],"back": "+y"},
+     {"t": "tab", "room": "t2-ngu2", "x": [2.1,2.55],"y": [18.6,19.05]},
+     {"t": "tab", "room": "t2-ngu2", "x": [4.25,4.7],"y": [18.6,19.05]},
+     {"t": "ban-lam-viec", "room": "t2-ngu2", "x": [4.2,4.75],"y": [15.8,17],"back": "+x"}
+    ],
+    "Tum": [
+     {"t": "ban-tho", "room": "tum-tho", "x": [0.25,2.2],"y": [12.1,12.9],"back": "+y"},
+     {"t": "ban-le", "room": "tum-tho", "x": [0.6,1.6],"y": [11.4,11.9]},
+     {"t": "cay-chau", "room": "tum-san-thuong", "x": [0.3,0.75],"y": [2.9,3.35]},
+     {"t": "cay-chau", "room": "tum-san-thuong", "x": [4.25,4.7],"y": [2.9,3.35]},
+     {"t": "cay-chau", "room": "tum-san-thuong", "x": [4.25,4.7],"y": [8.9,9.35]},
+     {"t": "ghe-thu-gian", "room": "tum-san-thuong", "x": [1.2,1.9],"y": [5,6.8],"back": "-y"},
+     {"t": "ghe-thu-gian", "room": "tum-san-thuong", "x": [2.4,3.1],"y": [5,6.8],"back": "-y"},
+     {"t": "gian-phoi", "room": "tum-san-phoi", "x": [1,4],"y": [15.5,17.5]}
+    ]
+   }
+  },
+  "snapshot": {"sizes": [[1080,1920],[1920,1080]],"logo": "NEW HOUSE", "caption": "Sa bàn mô hình · Nhà phố 5 × 20 m · Phạm Như Hiền, Đà Nẵng"}
+ },
+ "overview": {
+  "heroImage": "",
+  "heroAlt": "Ảnh minh họa nhà phố 5 × 20 m (làm từ ảnh chụp sa bàn)",
+  "heroLabel": "Ảnh minh họa",
+  "note": "A8: để trống thì trang Tổng quan không hiện ảnh. Ảnh AI làm từ ảnh chụp sa bàn (nút Chụp ảnh ở trang Mô hình 3D), chép vào public/ (vd public/anh/bia.jpg) rồi ghi \"anh/bia.jpg\". Luôn hiện nhãn \"Ảnh minh họa\"."
  }
 }

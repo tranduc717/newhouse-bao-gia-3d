@@ -175,5 +175,39 @@ const allBaux = allB + auxB, allBauxC = Math.round(allBaux / 1e5) * 1e5;
 console.log(`A/B: ${ci.items.length} hạng mục · ΣA ${sumA.toLocaleString('vi-VN')} · ΣB (báo giá mặc định) ${sumB.toLocaleString('vi-VN')} · chênh ${(sumB - sumA).toLocaleString('vi-VN')} → chọn hết B, KHÔNG tính lại VL phụ: tổng ${allB.toLocaleString('vi-VN')}, HĐ tham khảo ${allBc.toLocaleString('vi-VN')} · CÓ tính lại VL phụ (mặc định web) ${signedVN(auxB)}: tổng ${allBaux.toLocaleString('vi-VN')}, HĐ tham khảo ${allBauxC.toLocaleString('vi-VN')}`);
 console.log(`Tiến độ: ${sc.tasks.length} công việc · ${sc.milestones.length} mốc · ${sc.durationDays} ngày / ${sc.weeks} tuần · công việc theo đợt ${JSON.stringify(perStage)}`);
 console.log(`Dòng: ${lines} · Tổng: ${total.toLocaleString('vi-VN')} · HĐ: ${p.contract.value.toLocaleString('vi-VN')} · Đợt+giữ: ${(sp + ps.retention.amount).toLocaleString('vi-VN')}`);
-console.log(errs.length ? 'LỖI:\n' + errs.join('\n') : 'ĐẠT: mọi dòng, tiểu mục, tổng, HĐ, 9 đợt, zones3d, tiến độ, phương án A/B, phối màu, hồ sơ, xin phép, 4 hợp đồng, việc 17, dự toán định mức khớp');
+// ── A8: sa bàn 3D (scene) + ảnh bìa
+{
+  const sc = p.scene, TYPES = new Set(['giuong', 'tab', 'tu', 'sofa', 'ghe-don', 'ghe-thu-gian', 'tham', 'ban-tra', 'ke-tv', 'ban-an', 'ban-lam-viec', 'ban-tron', 'ban-le', 'bep', 'bep-tu', 'chau-rua', 'tu-lanh', 'bon-cau', 'lavabo', 'vach-tam', 'ban-tho', 'cay-chau', 'gian-phoi']);
+  const roomBy = Object.fromEntries(p.building.rooms.items.map(r => [r.id, r]));
+  const inside = (r, x, y, tol = 0.06) => x[0] >= r.x[0] - tol && x[1] <= r.x[1] + tol && y[0] >= r.y[0] - tol && y[1] <= r.y[1] + tol && x[0] < x[1] && y[0] < y[1];
+  if (!sc) errs.push('Thiếu scene (A8)');
+  else {
+    if (!['day', 'night'].includes(sc.defaultMode)) errs.push('scene.defaultMode phải là day/night');
+    if (!(sc.transition_s > 0 && sc.transition_s <= 1.5)) errs.push('scene.transition_s ngoài 0–1,5 s');
+    if (sc.plan.cutHeight_m !== 1.2) errs.push(`scene.plan.cutHeight_m ${sc.plan.cutHeight_m} ≠ 1,2`);
+    if (JSON.stringify(sc.plan.levels) !== JSON.stringify(['T1', 'T2', 'Tum'])) errs.push('scene.plan.levels phải là T1, T2, Tum');
+    if (sc.context.street !== p.site.street) errs.push('scene.context.street ≠ site.street');
+    if (sc.context.plate !== 'NEW HOUSE') errs.push('Biển nhà trên sa bàn chỉ ghi NEW HOUSE');
+    if (sc.context.neighbors.length !== 2 || sc.context.neighbors.some(n => n.floors < 2 || n.floors > 3)) errs.push('Cần 2 nhà hàng xóm cao 2–3 tầng');
+    let nf = 0;
+    for (const [lv, list] of Object.entries(sc.plan.furniture)) for (const it of list) {
+      nf++; const r = roomBy[it.room];
+      if (!TYPES.has(it.t)) errs.push(`Nội thất ${lv}: loại lạ ${it.t}`);
+      if (!r) { errs.push(`Nội thất ${it.t}: không có phòng ${it.room}`); continue; }
+      if (r.level !== lv) errs.push(`Nội thất ${it.t} (${it.room}) khai ở tầng ${lv} ≠ ${r.level}`);
+      if (!inside(r, it.x, it.y)) errs.push(`Nội thất ${it.t} ra ngoài phòng ${it.room}: x ${it.x} y ${it.y}`);
+    }
+    const need = ['giuong', 'tu', 'sofa', 'ban-an', 'bep', 'bon-cau', 'lavabo', 'ban-tho'];
+    const have = new Set(Object.values(sc.plan.furniture).flat().map(i => i.t));
+    for (const t of need) if (!have.has(t)) errs.push(`Thiếu nội thất ${t}`);
+    for (const r of p.building.rooms.items) { const f = sc.plan.floorFinish.byRoom[r.id] ?? sc.plan.floorFinish.byKind[r.kind]; if (!f) errs.push(`Phòng ${r.id} chưa có vật liệu sàn`); if (r.kind === 'wet' && f !== 'gach300x600') errs.push(`WC ${r.id} phải lát 300 × 600`); }
+    if (sc.yard.car && !inside(roomBy[sc.yard.car.room], sc.yard.car.x, sc.yard.car.y)) errs.push('Xe con không nằm trong sân trước');
+    if (JSON.stringify(sc.snapshot.sizes) !== JSON.stringify([[1080, 1920], [1920, 1080]])) errs.push('Ảnh chụp phải 1080 × 1920 và 1920 × 1080');
+    console.log(`Sa bàn: nội thất ${nf} món (${Object.entries(sc.plan.furniture).map(([k, v]) => `${k} ${v.length}`).join(' · ')}) · nhà hàng xóm ${sc.context.neighbors.map(n => n.floors + ' tầng').join(', ')} · đường ${sc.context.street}`);
+  }
+  if (typeof p.overview?.heroImage !== 'string') errs.push('Thiếu overview.heroImage (chuỗi, mặc định trống)');
+  if (p.overview?.heroImage && !fs.existsSync(new URL(`../public/${p.overview.heroImage}`, import.meta.url))) errs.push(`Không có ảnh bìa public/${p.overview.heroImage}`);
+  if (p.overview?.heroLabel !== 'Ảnh minh họa') errs.push('Ảnh bìa phải ghi nhãn "Ảnh minh họa"');
+}
+console.log(errs.length ? 'LỖI:\n' + errs.join('\n') : 'ĐẠT: mọi dòng, tiểu mục, tổng, HĐ, 9 đợt, zones3d, tiến độ, phương án A/B, phối màu, hồ sơ, xin phép, 4 hợp đồng, việc 17, dự toán định mức, sa bàn 3D khớp');
 process.exit(errs.length ? 1 : 0);
