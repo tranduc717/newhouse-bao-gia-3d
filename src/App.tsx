@@ -7,7 +7,7 @@ import Overview from './pages/Overview';
 import Placeholder from './pages/Placeholder';
 import { MENU } from './menu';
 
-const Model3DPage = lazy(() => import('./pages/Model3DPage'));
+const SaBanPage = lazy(() => import('./pages/SaBanPage'));
 const EstimatePage = lazy(() => import('./pages/EstimatePage'));
 const SchedulePage = lazy(() => import('./pages/SchedulePage'));
 const ChoicesPage = lazy(() => import('./pages/ChoicesPage'));
@@ -20,16 +20,16 @@ const WarrantyPage = lazy(() => import('./pages/WarrantyPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
 
 const PAGES: Record<string, React.ComponentType> = {
-  '': Overview, 'mo-hinh-3d': Model3DPage, 'du-toan': EstimatePage, 'tien-do': SchedulePage, 'phuong-an': ChoicesPage,
+  '': Overview, 'sa-ban': SaBanPage, 'mo-hinh-3d': SaBanPage, 'du-toan': EstimatePage, 'tien-do': SchedulePage, 'phuong-an': ChoicesPage,
   'cong-trinh': SitePage, 'ho-so': DesignPage, 'xin-phep': PermitPage, 'hop-dong': ContractsPage, 'vat-tu': MaterialsPage,
   'bao-hanh': WarrantyPage, 'lien-he': ContactPage,
 };
 /** Trang rộng: không có cột phải, nội dung tràn hết bề ngang */
-const WIDE = new Set(['mo-hinh-3d', 'du-toan', 'tien-do', 'phuong-an', 'hop-dong']);
+const WIDE = new Set(['sa-ban', 'mo-hinh-3d', 'tien-do', 'phuong-an', 'hop-dong']);
 
 export default function App() {
   const route = useRoute();
-  useEffect(() => { window.scrollTo(0, 0); const m = MENU.find(x => x.path === route); document.title = `${m?.label ?? 'NEW HOUSE'} · NEW HOUSE báo giá 3D`; }, [route]);
+  useEffect(() => { if (route === 'mo-hinh-3d') { window.location.replace('#sa-ban'); return; } window.scrollTo(0, 0); const m = MENU.find(x => x.path === route); document.title = `${m?.label ?? 'NEW HOUSE'} · NEW HOUSE báo giá xây nhà`; }, [route]);
   const wide = WIDE.has(route);
   const Page = PAGES[route];
   return <div className="flex min-h-dvh">

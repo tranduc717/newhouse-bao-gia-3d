@@ -105,7 +105,7 @@ export default function ContactPage() {
         </Card>
         <Card title="Trang mẫu này có gì">
           <div className="grid grid-cols-2 gap-1.5 text-[12px]">
-            {[['mo-hinh-3d', 'Mô hình 3D'], ['du-toan', `Dự toán ${allItems.length} dòng`], ['tien-do', `Tiến độ ${project.contract.durationDays} ngày`], ['phuong-an', 'Phương án A/B'], ['xin-phep', 'Xin phép'], ['hop-dong', '4 mẫu hợp đồng']].map(([k, l]) =>
+            {[['sa-ban', 'Sa bàn'], ['du-toan', `Dự toán ${allItems.length} dòng`], ['tien-do', `Tiến độ ${project.contract.durationDays} ngày`], ['phuong-an', 'Phương án A/B'], ['xin-phep', 'Xin phép'], ['hop-dong', '4 mẫu hợp đồng']].map(([k, l]) =>
               <a key={k} href={`#${k}`} className="flex items-center justify-between rounded-lg border border-navy/10 px-2 py-1.5 text-navy hover:border-brick/50">{l}<Icon name="chevron" className="size-3.5 text-navy/40" /></a>)}
           </div>
         </Card>

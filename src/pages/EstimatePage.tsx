@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import HouseCanvas from '../three/House3D';
-import { zoneFor } from '../three/zones';
-import { choiceItems, project, rooms, sections, zones3d } from '../data/project';
-import type { ChoiceItem, EstimateItem, EstimateSection } from '../data/types';
+import { Fragment, useEffect, useMemo, useState } from 'react';
+import { choiceItems, locations, project, sections } from '../data/project';
+import type { ChoiceItem, EstimateItem, EstimateSection, LevelKey } from '../data/types';
+import { LEVEL_NAME, planItem, whereOf } from '../lib/gallery';
+import { Modal, PlanFigure } from '../components/Photo';
 import { checkEstimate, sectionItems } from '../lib/estimate';
 import { ddmmyyyy, num, signed, signedTr, trieu, unitLabel, vnd } from '../lib/format';
 import { go } from '../lib/router';
@@ -13,74 +13,40 @@ import VatEstimate from '../components/VatEstimate';
 import NormEstimate from '../components/NormEstimate';
 import { quantityUpdate } from '../data/project';
 
-const PART_LABEL: Record<string, string> = {
-  foundation: 'móng băng, đà kiềng', walls: 'tường xây', gate: 'cổng + trụ cổng', fence: 'tường rào', parapet: 'tường bao, cánh gà sân thượng & sàn mái',
-  facadeT1: 'ốp gạch mặt tiền T1', stairs: 'cầu thang', ceilings: 'trần các phòng', railings: 'lan can kính, tay vịn', windows: 'cửa nhôm kính',
-  conwood: 'trần Conwood dưới ban công', tank: 'bồn nước inox', roofBack: 'mái tôn sân phơi', roofPoly: 'mái poly sân thượng trước', roofTop: 'mái tôn sàn mái',
-  louvers: 'lam nhôm mặt tiền', skylight: 'kính giếng trời',
-};
-const LV: Record<string, string> = { T1: 'tầng 1', T2: 'tầng 2', Tum: 'tầng tum', Mai: 'mái' };
-function zoneText(code: string): string | null {
-  const keys = zones3d[code]; if (!keys) return null;
-  return keys.map(k => k === 'all' ? 'cả nhà' : k.startsWith('level:') ? LV[k.slice(6)] : k.startsWith('room:') ? rooms.find(r => r.id === k.slice(5))?.name ?? k : PART_LABEL[k.slice(5)] ?? k).join(', ');
-}
 const choiceOf = (it: EstimateItem): ChoiceItem | undefined => it.choiceItem ? choiceItems.find(c => c.id === it.choiceItem) : undefined;
 const qtyText = (it: EstimateItem) => it.kind === 'adjust' ? '1 khoản' : it.unit === '%' ? `${num(it.qty * 100, 1)}% × ${vnd(it.base ?? 0)}` : `${num(it.qty, 6)} ${unitLabel(it.unit)}`;
 
-type Filter = 'all' | 'ab' | 'hl' | '3d' | 'kl';
+type Filter = 'all' | 'ab' | 'hl' | 'vt' | 'kl';
+type OpenPlan = (code: string, lv: LevelKey) => void;
 /** Dòng đã đổi KL theo bản vẽ (việc 17) hoặc dòng điều chỉnh */
 const klChanged = (it: EstimateItem) => it.kind === 'adjust' || (it.qtyContract !== undefined && it.qty !== it.qtyContract);
-const passes = (it: EstimateItem, f: Filter) => f === 'all' || (f === 'ab' ? !!it.choiceItem : f === 'hl' ? !!it.highlighted : f === 'kl' ? klChanged(it) : !!zones3d[it.code]);
+const passes = (it: EstimateItem, f: Filter) => f === 'all' || (f === 'ab' ? !!it.choiceItem : f === 'hl' ? !!it.highlighted : f === 'kl' ? klChanged(it) : !!locations.map[it.code]);
 
 export default function EstimatePage() {
   const check = useMemo(checkEstimate, []);
   const [open, setOpen] = useState<Set<string>>(() => new Set(window.innerWidth >= 1024 ? sections.map(s => s.code) : ['B']));
   const [selected, setSelected] = useState<string | null>(null);
   const [filter, setFilter] = useState<Filter>('all');
-  const [show3d, setShow3d] = useState(true);
-  const zone = useMemo(() => zoneFor(selected), [selected]);
-  const selItem = useMemo(() => sections.flatMap(sectionItems).find(i => i.code === selected) ?? null, [selected]);
-  const panelRef = useRef<HTMLDivElement>(null);
+  const [plan, setPlan] = useState<{ code: string; lv: LevelKey } | null>(null);
 
   const toggleSec = (c: string) => setOpen(o => { const n = new Set(o); if (n.has(c)) n.delete(c); else n.add(c); return n; });
-  const pick = (code: string) => {
-    setSelected(s => s === code ? null : code);
-    if (!show3d) setShow3d(true);
-  };
+  const pick = (code: string) => setSelected(s => (s === code ? null : code));
+  const openPlan: OpenPlan = (code, lv) => setPlan({ code, lv });
   useEffect(() => { if (filter !== 'all') setOpen(new Set(sections.map(s => s.code))); }, [filter]);
 
-  return <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(340px,40%)] lg:gap-5 lg:p-6">
-    {/* ───── 3D (trên điện thoại: dính đầu trang) */}
-    <div ref={panelRef} className="sticky top-[53px] z-20 border-b border-navy/10 bg-paper lg:order-2 lg:top-6 lg:h-[calc(100dvh-3rem)] lg:rounded-2xl lg:border lg:bg-[#f6f1e8]">
-      <div className={`relative overflow-hidden transition-[height] lg:h-full ${show3d ? 'h-[36dvh]' : 'h-0'} lg:!h-full`}>
-        {show3d && <HouseCanvas className="h-full w-full" level={zone?.focusLevel ?? 'all'} explode={false} showGrid={false} zone={zone} compact />}
-        <div className="pointer-events-none absolute inset-x-2 bottom-2 flex justify-center">
-          <div className="pointer-events-auto max-w-full rounded-xl bg-white/95 px-3 py-2 text-xs shadow backdrop-blur">
-            {selItem ? <div className="flex items-start gap-2">
-              <div className="min-w-0"><div className="truncate font-semibold text-navy">{selItem.code} · {selItem.name}</div>
-                <div className="text-navy/70">{zone ? <>Đang tô: <b className="text-brick">{zoneText(selItem.code)}</b></> : 'Dòng này không có vùng riêng trên mô hình'}</div></div>
-              <button onClick={() => setSelected(null)} aria-label="Bỏ chọn"><Icon name="close" className="size-4 text-navy/60" /></button>
-            </div> : <span className="text-navy/70">Chạm một dòng dự toán có biểu tượng <Icon name="eye" className="inline size-3.5" /> để tô vùng trên mô hình</span>}
-          </div>
-        </div>
-      </div>
-      <button onClick={() => setShow3d(v => !v)} className="flex w-full items-center justify-center gap-1 py-1 text-[11px] font-medium text-navy/70 lg:hidden">
-        <Icon name="cube" className="size-3.5" />{show3d ? 'Thu gọn 3D' : 'Hiện mô hình 3D'}
-      </button>
-    </div>
-
+  return <div>
     {/* ───── Bảng */}
-    <div className="space-y-3 p-3 sm:p-6 lg:order-1 lg:p-0">
+    <div className="space-y-3 p-3 sm:p-6">
       <header className="flex flex-wrap items-end justify-between gap-2">
         <div>
           <h1 className="text-xl font-bold text-navy">Dự toán chi tiết</h1>
-          <p className="text-xs text-navy/60">{check.lines} dòng · 6 mục A–F · chạm dòng để xem vị trí trên 3D</p>
+          <p className="text-xs text-navy/60">{check.lines} dòng · 6 mục A–F · chạm dòng để xem vị trí, mở mặt bằng tầng</p>
         </div>
         <span className={`chip ${check.ok ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'}`}>{check.ok ? '✓ Cộng lại khớp từng dòng, tiểu mục, tổng' : `⚠ ${check.issues.join('; ')}`}</span>
       </header>
 
       <div className="flex flex-wrap items-center gap-1.5">
-        {([['all', 'Tất cả'], ['kl', 'KL theo bản vẽ'], ['ab', 'Có phương án A/B'], ['hl', 'Điểm nhấn'], ['3d', 'Có vùng 3D']] as [Filter, string][]).map(([f, l]) =>
+        {([['all', 'Tất cả'], ['kl', 'KL theo bản vẽ'], ['ab', 'Có phương án A/B'], ['hl', 'Điểm nhấn'], ['vt', 'Có vị trí']] as [Filter, string][]).map(([f, l]) =>
           <button key={f} onClick={() => setFilter(f)} className={`chip border ${filter === f ? 'border-navy bg-navy text-white' : 'border-navy/15 bg-white text-navy'}`}>{l}</button>)}
         <span className="flex-1" />
         <button className="text-xs font-medium text-brick" onClick={() => setOpen(o => o.size === sections.length ? new Set() : new Set(sections.map(s => s.code)))}>{open.size === sections.length ? 'Gập tất cả' : 'Mở tất cả'}</button>
@@ -88,15 +54,42 @@ export default function EstimatePage() {
 
       <QtyNotice onShow={() => setFilter('kl')} />
 
-      {sections.map(s => <Section key={s.code} s={s} open={open.has(s.code)} onToggle={() => toggleSec(s.code)} selected={selected} onPick={pick} filter={filter} />)}
+      {sections.map(s => <Section key={s.code} s={s} open={open.has(s.code)} onToggle={() => toggleSec(s.code)} selected={selected} onPick={pick} filter={filter} onPlan={openPlan} />)}
 
       <Totals total={check.total} />
       <NormEstimate />
     </div>
+    <PlanModal plan={plan} onClose={() => setPlan(null)} onLevel={lv => setPlan(p => (p ? { ...p, lv } : p))} />
   </div>;
 }
 
-function Section({ s, open, onToggle, selected, onPick, filter }: { s: EstimateSection; open: boolean; onToggle: () => void; selected: string | null; onPick: (c: string) => void; filter: Filter }) {
+/** Hộp thoại "Xem trên mặt bằng": ảnh mặt bằng tầng + phòng của dòng dự toán tô đỏ */
+function PlanModal({ plan, onClose, onLevel }: { plan: { code: string; lv: LevelKey } | null; onClose: () => void; onLevel: (lv: LevelKey) => void }) {
+  const w = plan ? whereOf(plan.code) : null;
+  const it = plan ? planItem(plan.lv) : undefined;
+  const item = plan ? sections.flatMap(sectionItems).find(i => i.code === plan.code) : undefined;
+  return <Modal open={!!(plan && it)} onClose={onClose} title={item ? `${item.code} · ${item.name}` : 'Mặt bằng'}>
+    {plan && it && w && <div className="space-y-3">
+      <div className="text-sm text-navy/80">Vị trí: <b className="text-navy">{w.text}</b></div>
+      {w.levels.length > 1 && <div className="flex flex-wrap gap-1.5">{w.levels.map(lv => <button key={lv} className={`btn !py-1 text-xs ${lv === plan.lv ? 'btn-on' : ''}`} onClick={() => onLevel(lv)}>{LEVEL_NAME[lv]}</button>)}</div>}
+      <PlanFigure it={it} highlight={w.rooms.length ? w.rooms : undefined} eager />
+      {!w.rooms.some(r => it.level && r.startsWith(it.level.toLowerCase())) && <p className="text-[11px] text-navy/60">Hạng mục theo bộ phận ({w.text}) — xem vị trí trên ảnh, số phòng để tham chiếu.</p>}
+    </div>}
+  </Modal>;
+}
+
+/** Vị trí của dòng đang chọn + nút mở mặt bằng từng tầng */
+function WhereBox({ it, onPlan }: { it: EstimateItem; onPlan: OpenPlan }) {
+  const w = whereOf(it.code);
+  if (!w) return <div className="px-4 py-2 text-[11px] text-navy/60 md:px-3">Dòng này không gắn vị trí riêng (thiết bị rời, vật liệu phụ hoặc khoản chung).</div>;
+  return <div className="flex flex-wrap items-center gap-1.5 bg-brick/[.06] px-4 py-2 text-xs md:px-3">
+    <Icon name="pin" className="size-4 text-brick" /><span className="text-navy/80">Vị trí:</span><b className="mr-1 text-navy">{w.text}</b>
+    {w.levels.length ? w.levels.map(lv => <button key={lv} onClick={() => onPlan(it.code, lv)} className="chip border border-navy/20 bg-white text-navy"><Icon name="plan" className="size-3.5" />Xem mặt bằng {LEVEL_NAME[lv]}</button>)
+      : <span className="text-navy/60">(phần ngầm — không có ảnh mặt bằng)</span>}
+  </div>;
+}
+
+function Section({ s, open, onToggle, selected, onPick, filter, onPlan }: { s: EstimateSection; open: boolean; onToggle: () => void; selected: string | null; onPick: (c: string) => void; filter: Filter; onPlan: OpenPlan }) {
   const inc = s.includedInTotal !== false;
   const blocks = s.groups ? s.groups.map(g => ({ head: g, items: g.items })) : [{ head: null, items: s.items ?? [] }];
   const count = sectionItems(s).length;
@@ -124,10 +117,10 @@ function Section({ s, open, onToggle, selected, onPick, filter }: { s: EstimateS
               <th className="w-16 px-3 py-1.5 text-left font-medium">Mã</th><th className="px-2 py-1.5 text-left font-medium">Hạng mục</th>
               <th className="w-24 px-2 py-1.5 text-right font-medium">Khối lượng</th><th className="w-24 px-2 py-1.5 text-right font-medium">Đơn giá</th>
               <th className="w-28 px-3 py-1.5 text-right font-medium">Thành tiền</th></tr></thead>
-            <tbody>{items.map(it => <Row key={it.code} it={it} sel={selected === it.code} onPick={onPick} inc={inc} />)}</tbody>
+            <tbody>{items.map(it => <Fragment key={it.code}><Row it={it} sel={selected === it.code} onPick={onPick} inc={inc} />{selected === it.code && <tr><td colSpan={5} className="p-0"><WhereBox it={it} onPlan={onPlan} /></td></tr>}</Fragment>)}</tbody>
           </table>
           {/* thẻ (điện thoại) */}
-          <div className="divide-y divide-navy/5 md:hidden">{items.map(it => <CardRow key={it.code} it={it} sel={selected === it.code} onPick={onPick} inc={inc} />)}</div>
+          <div className="divide-y divide-navy/5 md:hidden">{items.map(it => <Fragment key={it.code}><CardRow it={it} sel={selected === it.code} onPick={onPick} inc={inc} />{selected === it.code && <WhereBox it={it} onPlan={onPlan} />}</Fragment>)}</div>
         </div>;
       })}
       {s.items?.[0]?.normReference && <div className="border-t border-navy/10 bg-beige/40 px-4 py-2 text-xs text-navy/80">
@@ -162,10 +155,10 @@ function AbChips({ ch }: { ch: ChoiceItem }) {
 }
 
 function Row({ it, sel, onPick, inc }: { it: EstimateItem; sel: boolean; onPick: (c: string) => void; inc: boolean }) {
-  const has3d = !!zones3d[it.code];
+  const has3d = !!locations.map[it.code];
   return <tr onClick={() => onPick(it.code)} className={`cursor-pointer border-b border-navy/5 align-top transition last:border-0 ${sel ? 'bg-brick/10' : it.kind === 'adjust' ? 'bg-amber-50/60' : 'hover:bg-beige/40'} ${it.amount === 0 ? 'text-navy/75' : ''}`}>
     <td className="px-3 py-2 text-xs font-semibold text-navy"><span className="flex items-center gap-1">{it.highlighted && <span className="size-1.5 rounded-full bg-brick" title="Điểm nhấn" />}{it.code}</span></td>
-    <td className="px-2 py-2"><div className="flex items-start gap-1.5"><span className="flex-1 text-navy">{it.name}</span>{has3d && <Icon name="eye" className={`mt-0.5 size-4 shrink-0 ${sel ? 'text-brick' : 'text-navy/35'}`} />}</div><Extra it={it} /></td>
+    <td className="px-2 py-2"><div className="flex items-start gap-1.5"><span className="flex-1 text-navy">{it.name}</span>{has3d && <Icon name="pin" className={`mt-0.5 size-4 shrink-0 ${sel ? 'text-brick' : 'text-navy/35'}`} />}</div><Extra it={it} /></td>
     <td className="num px-2 py-2 text-right text-xs whitespace-nowrap">{qtyText(it)}</td>
     <td className="num px-2 py-2 text-right text-xs">{it.unit === '%' ? '' : vnd(it.unitPrice)}</td>
     <td className={`num px-3 py-2 text-right font-semibold ${inc ? 'text-navy' : 'text-navy/40 line-through'}`}>{vnd(it.amount)}</td>
@@ -173,12 +166,12 @@ function Row({ it, sel, onPick, inc }: { it: EstimateItem; sel: boolean; onPick:
 }
 
 function CardRow({ it, sel, onPick, inc }: { it: EstimateItem; sel: boolean; onPick: (c: string) => void; inc: boolean }) {
-  const has3d = !!zones3d[it.code];
+  const has3d = !!locations.map[it.code];
   return <button onClick={() => onPick(it.code)} className={`block w-full px-4 py-3 text-left transition ${sel ? 'bg-brick/10' : it.kind === 'adjust' ? 'bg-amber-50/60' : 'active:bg-beige/50'} ${it.amount === 0 ? 'bg-navy/[.02]' : ''}`}>
     <div className="flex items-start gap-2">
       <span className="mt-0.5 w-12 shrink-0 text-[11px] font-semibold text-navy">{it.code}{it.highlighted && <span className="ml-1 inline-block size-1.5 rounded-full bg-brick align-middle" />}</span>
       <span className="min-w-0 flex-1 text-sm leading-snug text-navy">{it.name}</span>
-      {has3d && <Icon name="eye" className={`size-4 shrink-0 ${sel ? 'text-brick' : 'text-navy/35'}`} />}
+      {has3d && <Icon name="pin" className={`size-4 shrink-0 ${sel ? 'text-brick' : 'text-navy/35'}`} />}
     </div>
     <div className="ml-14"><Extra it={it} />
       <div className="mt-1 flex items-baseline justify-between gap-2">

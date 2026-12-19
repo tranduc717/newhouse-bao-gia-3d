@@ -1,9 +1,8 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import HouseCanvas from '../three/House3D';
-import { zoneFromKeys } from '../three/zones';
-import { milestones, paymentStages, project, schedule, tasks, vatSchedule } from '../data/project';
+import { gallery, milestones, paymentStages, project, schedule, tasks, vatSchedule } from '../data/project';
+import { imgUrl, srcSet, whereOfKeys } from '../lib/gallery';
 import type { ScheduleTask } from '../data/types';
-import { builtBy, dateOfDay, diffDays, milestoneDay, paymentPlan, scheduleIssues, setStartDate, stageOfTask, stageStartDay, tasksOfStage, todayIso, useStartDate, type PayPlan, type PayRow } from '../lib/schedule';
+import { dateOfDay, diffDays, milestoneDay, paymentPlan, scheduleIssues, setStartDate, stageOfTask, stageStartDay, tasksOfStage, todayIso, useStartDate, type PayPlan, type PayRow } from '../lib/schedule';
 import { checkEstimate } from '../lib/estimate';
 import { ddmmyyyy, vnd } from '../lib/format';
 import Icon from '../components/Icon';
@@ -18,18 +17,16 @@ export default function SchedulePage() {
   const start = useStartDate();
   const plan = useMemo(() => paymentPlan(start), [start]);
   const [sel, setSel] = useState<Sel>(null);
-  const [show3d, setShow3d] = useState(true);
+  const [showImg, setShowImg] = useState(true);
   const [playing, setPlaying] = useState(false);
   const issues = useMemo(() => [...scheduleIssues(), ...checkEstimate().issues], []);
 
   const selTask = sel?.k === 'task' ? taskById(sel.id) : null;
   const selStage = sel?.k === 'stage' ? sel.n : selTask ? stageOfTask(selTask) : null;
-  const builtDay = sel ? (sel.k === 'stage' ? milestoneDay(sel.n) : selTask!.end) : null;
-  const isBuilt = useMemo(() => builtBy(builtDay), [builtDay]);
-  const zone = useMemo(() => !sel ? null : zoneFromKeys(sel.k === 'stage' ? tasksOfStage(sel.n).flatMap(t => t.zones) : selTask!.zones), [sel, selTask]);
+  const where = useMemo(() => (selTask ? whereOfKeys(selTask.zones) : null), [selTask]);
 
-  const pickStage = (n: number) => { setPlaying(false); setSel(s => (s?.k === 'stage' && s.n === n ? null : { k: 'stage', n })); if (!show3d) setShow3d(true); };
-  const pickTask = (id: string) => { setPlaying(false); setSel(s => (s?.k === 'task' && s.id === id ? null : { k: 'task', id })); if (!show3d) setShow3d(true); };
+  const pickStage = (n: number) => { setPlaying(false); setSel(s => (s?.k === 'stage' && s.n === n ? null : { k: 'stage', n })); if (!showImg) setShowImg(true); };
+  const pickTask = (id: string) => { setPlaying(false); setSel(s => (s?.k === 'task' && s.id === id ? null : { k: 'task', id })); if (!showImg) setShowImg(true); };
   const step = (d: number) => { setPlaying(false); setSel({ k: 'stage', n: Math.min(N, Math.max(1, (selStage ?? (d > 0 ? 0 : N + 1)) + d)) }); };
 
   useEffect(() => {
@@ -41,13 +38,13 @@ export default function SchedulePage() {
     }), 1600);
     return () => window.clearInterval(id);
   }, [playing]);
-  const play = () => { if (playing) { setPlaying(false); return; } setShow3d(true); setSel({ k: 'stage', n: 1 }); setPlaying(true); };
+  const play = () => { if (playing) { setPlaying(false); return; } setShowImg(true); setSel({ k: 'stage', n: 1 }); setPlaying(true); };
 
   return <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(320px,36%)] lg:gap-5 lg:p-6">
-    {/* ───── 3D: nhà dựng tới hết đợt đang chọn */}
+    {/* ───── Ảnh tĩnh: nhà dựng tới hết đợt đang chọn (chụp từ mô hình A8) */}
     <div className="sticky top-[53px] z-20 border-b border-navy/10 bg-paper lg:order-2 lg:top-6 lg:h-[calc(100dvh-3rem)] lg:rounded-2xl lg:border lg:bg-[#f6f1e8]">
-      <div className={`relative overflow-hidden transition-[height] lg:h-full ${show3d ? 'h-[36dvh]' : 'h-0'} lg:!h-full`}>
-        {show3d && <HouseCanvas className="h-full w-full" level="all" explode={false} showGrid={false} zone={zone} isBuilt={isBuilt} compact />}
+      <div className={`relative overflow-hidden transition-[height] lg:h-full ${showImg ? 'h-[36dvh]' : 'h-0'} lg:!h-full`}>
+        {showImg && <StageImage stage={selStage} />}
         <div className="absolute left-2 top-2 flex gap-1">
           <button className="btn !px-2 !py-1 text-xs" onClick={() => step(-1)} aria-label="Đợt trước"><Icon name="chevron" className="size-4 rotate-180" /></button>
           <button className={`btn !px-2 !py-1 text-xs ${playing ? 'btn-on' : ''}`} onClick={play}>{playing ? 'Dừng' : 'Phát 9 đợt'}</button>
@@ -59,17 +56,18 @@ export default function SchedulePage() {
               <div className="min-w-0">
                 {selTask
                   ? <><div className="truncate font-semibold text-navy">{selTask.name}</div>
-                    <div className="num text-navy/70">Ngày {selTask.start}–{selTask.end} · {ddmmyyyy(dateOfDay(start, selTask.start))} → {ddmmyyyy(dateOfDay(start, selTask.end))} · thuộc đợt {stageOfTask(selTask)}</div></>
+                    <div className="num text-navy/70">Ngày {selTask.start}–{selTask.end} · {ddmmyyyy(dateOfDay(start, selTask.start))} → {ddmmyyyy(dateOfDay(start, selTask.end))} · thuộc đợt {stageOfTask(selTask)}</div>
+                    {where && <div className="truncate text-navy/70">Vị trí: {where.text}</div>}</>
                   : <><div className="font-semibold text-navy">Hết đợt {selStage} · ngày {milestoneDay(selStage!)} · <span className="num">{ddmmyyyy(dateOfDay(start, milestoneDay(selStage!)))}</span></div>
-                    <div className="text-navy/70"><span className="font-medium text-brick">Tô đỏ</span>: {tasksOfStage(selStage!).length} việc xong trong đợt · khối mờ: chưa làm</div></>}
+                    <div className="text-navy/70"><span className="font-medium text-brick">Tô đỏ</span>: {tasksOfStage(selStage!).length} việc làm trong đợt · khối mờ: chưa làm</div></>}
               </div>
               <button onClick={() => { setPlaying(false); setSel(null); }} aria-label="Bỏ chọn"><Icon name="close" className="size-4 text-navy/60" /></button>
-            </div> : <span className="text-navy/70">Chạm một <b>đợt</b> hoặc <b>công việc</b> để xem nhà dựng tới đâu</span>}
+            </div> : <span className="text-navy/70">Nhà hoàn thành · chạm một <b>đợt</b> hoặc <b>công việc</b> để xem nhà dựng tới đâu</span>}
           </div>
         </div>
       </div>
-      <button onClick={() => setShow3d(v => !v)} className="flex w-full items-center justify-center gap-1 py-1 text-[11px] font-medium text-navy/70 lg:hidden">
-        <Icon name="cube" className="size-3.5" />{show3d ? 'Thu gọn 3D' : 'Hiện mô hình 3D'}
+      <button onClick={() => setShowImg(v => !v)} className="flex w-full items-center justify-center gap-1 py-1 text-[11px] font-medium text-navy/70 lg:hidden">
+        <Icon name="image" className="size-3.5" />{showImg ? 'Thu gọn ảnh' : 'Hiện ảnh tiến độ'}
       </button>
     </div>
 
@@ -89,6 +87,17 @@ export default function SchedulePage() {
       <Payments plan={plan} selStage={selStage} onPick={pickStage} />
       <Terms />
     </div>
+  </div>;
+}
+
+/* ───────── Ảnh nhà dựng tới hết đợt (gallery.progress) — cùng một góc nhìn, ảnh tĩnh nhẹ */
+const PG = gallery.progress;
+function StageImage({ stage }: { stage: number | null }) {
+  const id = stage ? PG.items.find(x => x.stage === stage)!.id : PG.done;
+  return <div className="relative grid h-full w-full place-items-center overflow-hidden bg-[#f6f1e8]">
+    <img key={id} src={imgUrl(PG.dir, id, PG.widths[0])} srcSet={srcSet(PG.dir, id, PG.widths)} sizes="(min-width: 1024px) 36vw, 100vw" width={PG.w} height={PG.h}
+      alt={stage ? `Ảnh minh họa: nhà dựng tới hết đợt ${stage}` : 'Ảnh minh họa: nhà hoàn thành'} className="h-full w-full object-contain" decoding="async" />
+    <span className="pointer-events-none absolute right-2 top-2 rounded-full bg-white/90 px-2 py-0.5 text-[11px] font-medium text-navy shadow">{gallery.label} · {stage ? `đợt ${stage}/${PG.items.length}` : 'hoàn thành'}</span>
   </div>;
 }
 
@@ -224,10 +233,9 @@ function TaskRow({ t, start, LEFT, TW, x, on, onClick, selDay, stage, selStage }
   const done = selDay !== null && t.end <= selDay;
   const inStage = selStage === stage;
   const color = on ? 'bg-brick' : selDay === null ? 'bg-[#7d93b2]' : inStage && done ? 'bg-brick/80' : done ? 'bg-navy/70' : 'bg-navy/15';
-  const has3d = t.zones.length > 0;
   return <button onClick={onClick} className={`flex w-full border-b border-navy/5 text-left ${on ? 'bg-brick/10' : 'hover:bg-beige/30'}`} style={{ height: ROW }}>
     <div className={`sticky left-0 z-10 flex shrink-0 flex-col justify-center border-r border-navy/10 py-0.5 pl-5 pr-2 ${on ? 'bg-[#f7e5df]' : 'bg-white'}`} style={{ width: LEFT }} title={t.name}>
-      <div className="flex items-center gap-1"><span className="truncate text-[11px] leading-tight text-navy">{t.name}</span>{has3d && <Icon name="eye" className={`size-3 shrink-0 ${on ? 'text-brick' : 'text-navy/30'}`} />}</div>
+      <div className="flex items-center gap-1"><span className="truncate text-[11px] leading-tight text-navy">{t.name}</span></div>
       <div className="num truncate text-[9.5px] text-navy/50">{dm(dateOfDay(start, t.start))}–{dm(dateOfDay(start, t.end))} · {t.end - t.start + 1} ngày</div>
     </div>
     <div className="relative" style={{ width: TW }}>

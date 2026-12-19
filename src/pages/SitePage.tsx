@@ -58,7 +58,7 @@ export default function SitePage() {
       </div>
     </Card>
 
-    <Card title="Các phòng" right={<a href="#mo-hinh-3d" className="text-xs font-medium text-brick">Xem trên mô hình 3D →</a>} sub={b.rooms.note.split('areaLabel_m2')[0]}>
+    <Card title="Các phòng" right={<a href="#sa-ban?anh=mb1-tang-1" className="text-xs font-medium text-brick">Xem trên mặt bằng →</a>} sub={b.rooms.note.split('areaLabel_m2')[0]}>
       <div className="grid gap-3 md:grid-cols-2">
         {LV.map(l => {
           const rs = rooms.filter(r => r.level === l.k);

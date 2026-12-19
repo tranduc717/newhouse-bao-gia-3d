@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { auxRule, choiceItems, project } from '../data/project';
-import type { ChoiceItem, Look3d } from '../data/types';
+import type { ChoiceItem } from '../data/types';
 import { allItems } from './estimate';
 import { paymentPlan, type PayPlan } from './schedule';
 
@@ -68,15 +68,3 @@ export function evaluate(s: ChoiceState): Eval {
     sumA: rows.reduce((a, r) => a + r.amountA, 0), sum: rows.reduce((a, r) => a + r.amount, 0) };
 }
 export const planFor = (start: string, e: Eval): PayPlan => paymentPlan(start, e.contract);
-
-/* ───────── Hình 3D theo lựa chọn: kiểu lan can (ab5); màu sơn, gạch, nhôm theo phương án phối màu (lib/scheme.ts) */
-export interface Look { railing: 'glass' | 'steel'; spacing: number }
-export function lookOf(s: ChoiceState): Look {
-  const out: Look = { railing: 'glass', spacing: 0.11 };
-  for (const c of choiceItems) {
-    const v = c.view3d; const l: Look3d | undefined = s.side[c.id] === 'A' ? v.A : v.quotes?.[s.quote[c.id]];
-    if (l?.railing) out.railing = l.railing;
-    if (l?.spacing) out.spacing = l.spacing;
-  }
-  return out;
-}

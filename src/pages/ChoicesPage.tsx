@@ -1,10 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
-import HouseCanvas from '../three/House3D';
-import { zoneFromKeys } from '../three/zones';
-import { boxesFor } from '../three/variants';
-import { auxRule, choiceItems, choiceMeta, project } from '../data/project';
+import { auxRule, choiceItems, choiceMeta, gallery, project } from '../data/project';
+import { imgUrl, srcSet } from '../lib/gallery';
+import { schemeById, useSchemeId } from '../lib/scheme';
 import type { ChoiceItem } from '../data/types';
-import { cheapest, defaultState, evaluate, isDefault, lookOf, setAll, setAux, setChoices, setQuote, setSide, useChoices, type Eval, type ItemEval } from '../lib/choices';
+import { cheapest, defaultState, evaluate, isDefault, setAll, setAux, setChoices, setQuote, setSide, useChoices, type Eval, type ItemEval } from '../lib/choices';
 import SchemePicker from '../components/SchemePicker';
 import { checkEstimate } from '../lib/estimate';
 import { paymentPlan, useStartDate } from '../lib/schedule';
@@ -36,7 +35,7 @@ export default function ChoicesPage() {
   const planA = useMemo(() => paymentPlan(start), [start]);
   const issues = useMemo(abIssues, []);
   const [focus, setFocus] = useState<string | null>(abFromHash);
-  const [show3d, setShow3d] = useState(true);
+  const [showImg, setShowImg] = useState(true);
 
   useEffect(() => {
     const onHash = () => { const ab = abFromHash(); if (ab) setFocus(ab); };
@@ -46,19 +45,15 @@ export default function ChoicesPage() {
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
-  const look = useMemo(() => lookOf(s), [s]);
-  const boxes = useMemo(() => boxesFor(look.railing, look.spacing), [look.railing, look.spacing]);
   const focusItem = choiceItems.find(c => c.id === focus) ?? null;
-  const zone = useMemo(() => focusItem ? zoneFromKeys(focusItem.view3d.zones, boxes) : null, [focusItem, boxes]);
-  const view = (id: string) => { setFocus(f => (f === id ? null : id)); if (!show3d) setShow3d(true); };
+  const view = (id: string) => { setFocus(f => (f === id ? null : id)); if (!showImg) setShowImg(true); };
   const focusRow = focusItem ? e.rows.find(r => r.item.id === focusItem.id)! : null;
 
   return <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(340px,40%)] lg:gap-5 lg:p-6">
-    {/* ───── 3D: vật liệu theo lựa chọn */}
+    {/* ───── Ảnh tĩnh hạng mục (A ↔ B) + ô màu phối màu */}
     <div className="sticky top-[53px] z-20 border-b border-navy/10 bg-paper lg:order-2 lg:top-6 lg:h-[calc(100dvh-3rem)] lg:rounded-2xl lg:border lg:bg-[#f6f1e8]">
-      <div className={`relative overflow-hidden transition-[height] lg:h-full ${show3d ? 'h-[36dvh]' : 'h-0'} lg:!h-full`}>
-        {show3d && <HouseCanvas className="h-full w-full" level={zone?.focusLevel ?? 'all'} explode={false} showGrid={false} zone={zone} compact
-          boxes={boxes} zoneSoft />}
+      <div className={`relative overflow-hidden transition-[height] lg:h-full ${showImg ? 'h-[36dvh]' : 'h-0'} lg:!h-full`}>
+        {showImg && <ItemImage c={focusItem ?? choiceItems[1]} side={focusRow?.side ?? 'A'} />}
         <div className="absolute inset-x-2 top-2"><SchemePicker compact /></div>
         <div className="pointer-events-none absolute inset-x-2 bottom-2 flex justify-center">
           <div className="pointer-events-auto max-w-full rounded-xl bg-white/95 px-3 py-2 text-xs shadow backdrop-blur">
@@ -66,17 +61,17 @@ export default function ChoicesPage() {
               <div className="min-w-0">
                 <div className="truncate font-semibold text-navy">{focusRow.item.name} · <span className={focusRow.side === 'B' ? 'text-brick' : ''}>{focusRow.side === 'A' ? 'A' : `B${focusRow.quote + 1}`}</span></div>
                 <div className="truncate text-navy/70">{focusRow.side === 'A' ? focusRow.item.optionA.label : focusRow.item.quotes[focusRow.quote].label}</div>
-                {focusRow.item.view3d.note && <div className="truncate text-[10px] text-navy/50">{focusRow.item.view3d.note}</div>}
+                {focusRow.item.visual.note && <div className="line-clamp-2 text-[10px] text-navy/50">{focusRow.item.visual.note}</div>}
               </div>
               <button onClick={() => setFocus(null)} aria-label="Bỏ chọn"><Icon name="close" className="size-4 text-navy/60" /></button>
             </div> : <div className="num text-navy/80">
-              {e.nB ? <>B {e.nB}/6 · chênh <b className={dCls(e.delta)}>{signedTr(e.delta)}</b> · HĐ tham khảo <b className="text-navy">{trieu(e.contract)}</b></> : <>Đang xem phương án A (đúng hợp đồng) · chạm <Icon name="eye" className="inline size-3.5" /> để xem hạng mục trên 3D</>}
+              {e.nB ? <>B {e.nB}/6 · chênh <b className={dCls(e.delta)}>{signedTr(e.delta)}</b> · HĐ tham khảo <b className="text-navy">{trieu(e.contract)}</b></> : <>Đang xem phương án A (đúng hợp đồng) · chạm <Icon name="eye" className="inline size-3.5" /> để xem vị trí hạng mục</>}
             </div>}
           </div>
         </div>
       </div>
-      <button onClick={() => setShow3d(v => !v)} className="flex w-full items-center justify-center gap-1 py-1 text-[11px] font-medium text-navy/70 lg:hidden">
-        <Icon name="cube" className="size-3.5" />{show3d ? 'Thu gọn 3D' : 'Hiện mô hình 3D'}
+      <button onClick={() => setShowImg(v => !v)} className="flex w-full items-center justify-center gap-1 py-1 text-[11px] font-medium text-navy/70 lg:hidden">
+        <Icon name="image" className="size-3.5" />{showImg ? 'Thu gọn ảnh' : 'Hiện ảnh hạng mục'}
       </button>
     </div>
 
@@ -98,10 +93,35 @@ export default function ChoicesPage() {
           <li>Giá hợp đồng ký {vnd(project.contract.value)} đ tính theo <b>phương án A</b>. Chọn B ở trang này chỉ để so sánh — tổng và giá HĐ ở đây là <b>tham khảo</b>.</li>
           <li>{choiceMeta.priceNote}</li>
           <li>Khi chủ nhà chốt B: hai bên lập phụ lục, chênh lệch tính như phát sinh — {project.contract.changeOrders.toLowerCase()}.</li>
-          <li>Màu sắc trên mô hình 3D theo phương án phối màu đang chọn (đổi ở góc trên mô hình hoặc trang Mô hình 3D) — màu minh họa; kiểu lan can B là minh họa.</li>
+          <li>Ảnh hạng mục là ảnh minh họa (tô đỏ = vị trí hạng mục); màu vật liệu xem ở ô màu theo phương án phối màu đang chọn (đổi ở góc trên ảnh hoặc trang Sa bàn); kiểu lan can B là minh họa.</li>
         </ul>
       </section>
     </div>
+  </div>;
+}
+
+/* ───────── Ảnh tĩnh hạng mục: ab5 có ảnh riêng A (kính) ↔ B (sắt hộp); hạng mục khác 1 ảnh vị trí */
+const VD = choiceMeta.visualDir;
+function ItemImage({ c, side }: { c: ChoiceItem; side: 'A' | 'B' }) {
+  const id = side === 'B' && c.visual.imgB ? c.visual.imgB : c.visual.img;
+  const widths = id.startsWith('ab5') ? [600, 900] : [600, 1200];
+  return <div className="relative grid h-full w-full place-items-center overflow-hidden bg-[#f6f1e8]">
+    <img key={id} src={imgUrl(VD, id, widths[0])} srcSet={srcSet(VD, id, widths)} sizes="(min-width: 1024px) 40vw, 100vw" width={widths[1]} height={(widths[1] * 2) / 3}
+      alt={`Ảnh minh họa: ${c.name}${c.visual.imgB ? ` — phương án ${side}` : ''}`} className="h-full w-full object-contain" decoding="async" />
+    <span className="pointer-events-none absolute bottom-[72px] right-2 rounded-full bg-white/90 px-2 py-0.5 text-[11px] font-medium text-navy shadow lg:bottom-auto lg:top-12">{gallery.label}{c.visual.imgB ? ` · ${side}` : ''}</span>
+  </div>;
+}
+
+/** Ô màu vật liệu của hạng mục theo phương án phối màu đang chọn */
+const SWATCH_MATS: Record<string, string[]> = { ab1: ['floor'], ab2: ['frame', 'glass'], ab3: ['tile'], ab4: ['wall', 'wallExt', 'accent'], ab5: ['steel', 'wood', 'glass'], ab6: [] };
+function Swatches({ id }: { id: string }) {
+  const sc = schemeById(useSchemeId());
+  const mats = SWATCH_MATS[id] ?? [];
+  const list = sc.items.filter(i => i.mat.some(m => mats.includes(m))).slice(0, 4);
+  if (!list.length) return null;
+  return <div className="flex flex-wrap items-center gap-1.5 px-4 pb-1 text-[11px] text-navy/70">
+    <span>Màu ({sc.name}):</span>
+    {list.map(i => <span key={i.part} className="inline-flex items-center gap-1 rounded-full border border-navy/10 bg-white px-1.5 py-0.5"><i className="size-3 rounded-full border border-navy/15" style={{ background: i.hex }} />{i.part}</span>)}
   </div>;
 }
 
@@ -173,13 +193,14 @@ function ItemCard({ c, r, focused, onView }: { c: ChoiceItem; r: ItemEval; focus
           {c.lines.map(l => <button key={l} onClick={() => go('du-toan')} className="chip border border-navy/15 bg-white !px-1.5 text-navy">{l}</button>)}
         </div>
       </div>
-      <button onClick={onView} className={`btn !px-2 !py-1 text-xs ${focused ? 'btn-on' : ''}`} aria-label="Xem trên 3D"><Icon name="eye" className="size-4" /><span className="hidden sm:inline">3D</span></button>
+      <button onClick={onView} className={`btn !px-2 !py-1 text-xs ${focused ? 'btn-on' : ''}`} aria-label="Xem ảnh hạng mục"><Icon name="eye" className="size-4" /><span className="hidden sm:inline">Ảnh</span></button>
     </div>
 
+    <div className="mt-2"><Swatches id={c.id} /></div>
     {/* A | B */}
     <div className="mx-4 mt-3 grid grid-cols-2 rounded-lg bg-beige/60 p-0.5 text-sm font-semibold">
       {(['A', 'B'] as const).map(sd => <button key={sd} onClick={() => setSide(c.id, sd)} className={`rounded-md py-1.5 transition ${r.side === sd ? (sd === 'A' ? 'bg-navy text-white shadow' : 'bg-brick text-white shadow') : 'text-navy/70'}`}>
-        Phương án {sd}{sd === 'B' && <span className="num ml-1 text-[11px] font-normal opacity-80">· {signedTr(c.quotes[r.quote].delta)}</span>}
+        Phương án {sd}{sd === 'B' && <span className="num ml-1 text-[11px] font-normal">· {signedTr(c.quotes[r.quote].delta)}</span>}
       </button>)}
     </div>
 

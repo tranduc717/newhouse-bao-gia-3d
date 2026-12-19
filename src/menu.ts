@@ -2,7 +2,7 @@ export interface MenuItem { path: string; label: string; short: string; ready: b
 /** 12 mục — đủ trang từ phiên A7 */
 export const MENU: MenuItem[] = [
   { path: '', label: 'Tổng quan', short: 'Tổng quan', ready: true, icon: 'home' },
-  { path: 'mo-hinh-3d', label: 'Mô hình 3D', short: '3D', ready: true, icon: 'cube' },
+  { path: 'sa-ban', label: 'Sa bàn', short: 'Sa bàn', ready: true, icon: 'image' },
   { path: 'du-toan', label: 'Dự toán chi tiết', short: 'Dự toán', ready: true, icon: 'table' },
   { path: 'tien-do', label: 'Tiến độ & thanh toán', short: 'Tiến độ', ready: true, icon: 'calendar' },
   { path: 'phuong-an', label: 'Phương án A/B', short: 'A/B', ready: true, icon: 'swap' },

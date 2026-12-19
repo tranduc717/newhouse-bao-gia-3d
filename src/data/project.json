@@ -1,5 +1,5 @@
 {
- "schemaVersion": "2.3",
+ "schemaVersion": "2.4",
  "meta": {
   "id": "nha-o-gia-dinh-3-tang-dn-2026",
   "title": "Báo giá thi công nhà ở gia đình 2 tầng + tum – Đà Nẵng",
@@ -8,8 +8,8 @@
   "currency": "VND",
   "purpose": "Trang mẫu quảng cáo công khai – thông tin cá nhân chủ nhà và nhà thầu gốc đã ẩn",
   "createdAt": "2026-11-20",
-  "updatedAt": "2026-12-14",
-  "session": "A8",
+  "updatedAt": "2026-12-19",
+  "session": "A9",
   "sources": ["HỢP ĐỒNG THI CÔNG (PDF)", "DỰ TOÁN CHI TIẾT (PNG)", "XIN PHÉP XÂY DỰNG (PDF)", "KIẾN TRÚC / KẾT CẤU / MEP (PDF)"],
   "changelog": [
    {"session": "A1", "date": "2026-11-20", "text": "Nhập 56 dòng dự toán, hợp đồng, 9 đợt thanh toán, bảo hành, vật tư"},
@@ -88,6 +88,11 @@
     "session": "A8",
     "date": "2026-12-14",
     "text": "v2.3: trang Mô hình 3D kiểu sa bàn (đế gỗ sồi, cỏ/rêu, bục trắng; vỉa hè + lòng đường Phạm Như Hiền, 2 nhà hàng xóm khối trắng mờ, cổng, tường rào, cau mini, đèn sân, lối đá, sỏi, xe con sân trước); chế độ ngày/đêm; nút Xem mặt bằng T1/T2/Tum (nhấc mái, tường cắt +1,2 m, gạch theo phòng, nội thất theo KIẾN TRÚC.pdf); chụp ảnh sa bàn PNG 1080 × 1920 / 1920 × 1080; thêm scene + overview.heroImage. Số liệu không đổi."
+   },
+   {
+    "session": "A9",
+    "date": "2026-12-19",
+    "text": "v2.4: bỏ hẳn 3D (anh chốt 14/12; mã 3D giữ ở tag git a8-3d) — thêm gallery 17 ảnh sa bàn (Sa bàn 5 · Phố 3 · Mặt bằng 4 · Nội thất 5, nhãn \"Ảnh minh họa\", nhãn phòng trên mặt bằng), ảnh bìa at1-pho-ban-ngay + og:image; tiến độ 9 ảnh tĩnh (gallery.progress); A/B ảnh tĩnh (choiceItems.visual); estimate.zones3d → estimate.locations; bỏ scene, schedule.tasks.builds, view3d. Số liệu không đổi."
    }
   ]
  },
@@ -172,7 +177,7 @@
    "totalHeight_m": 11.9,
    "sanTruoc_m": -0.05,
    "viaHe_m": -0.25,
-   "note": "Cao độ kiến trúc theo hồ sơ xin phép / mặt cắt A-A; kết cấu ghi mặt sàn +3.850 / +7.450 / +11.050 (bảng dự toán ghi sàn T2 +3,85). Mô hình 3D dùng cao độ kiến trúc."
+   "note": "Cao độ kiến trúc theo hồ sơ xin phép / mặt cắt A-A; kết cấu ghi mặt sàn +3.850 / +7.450 / +11.050 (bảng dự toán ghi sàn T2 +3,85)."
   },
   "concrete": "B20 (M250), đá 1x2",
   "rebar": "CB240-T (Ø6, Ø8), CB300-V (Ø≥10)",
@@ -738,59 +743,6 @@
     ]
    }
   ],
-  "zones3d": {
-   "note": "Dòng dự toán → vùng tô trên mô hình 3D. room:<id> = phòng trong building.rooms; part:<tên> = nhóm cấu kiện trong src/three/spec.ts; level:<T1|T2|Tum|Mai>; all = cả nhà. Dòng không có ở đây = không có vùng riêng (thiết bị rời, vật liệu phụ, khối lượng 0).",
-   "map": {
-    "A": ["all"],
-    "B.I.1": ["part:foundation"],
-    "B.I.2": ["level:T1"],
-    "B.I.3": ["level:T2"],
-    "B.I.4": ["level:Tum"],
-    "B.I.5": ["part:walls"],
-    "B.II.1": ["part:gate"],
-    "B.II.2": ["part:fence"],
-    "B.II.3": ["part:parapet"],
-    "B.II.4": ["room:t1-san-sau"],
-    "B.II.5": ["room:t2-ban-cong"],
-    "B.II.6": ["room:tum-san-thuong", "room:tum-san-phoi"],
-    "C.1": ["room:t1-khach", "room:t1-bep", "room:t1-hanh-lang", "room:t1-ngu1", "room:t2-master", "room:t2-hanh-lang", "room:t2-shc", "room:t2-ngu2"],
-    "C.2": ["room:t1-san-truoc", "room:t1-san-sau"],
-    "C.3": ["room:t2-ban-cong", "room:tum-san-thuong", "room:tum-san-phoi"],
-    "C.4": ["room:t1-wc1", "room:t2-wc2", "room:t2-wc3"],
-    "C.5": ["room:t1-wc1", "room:t2-wc2", "room:t2-wc3"],
-    "C.6": ["part:facadeT1"],
-    "C.7": ["part:stairs"],
-    "C.8": ["part:ceilings"],
-    "C.9": ["part:walls"],
-    "C.10": ["room:t2-wc2", "room:t2-wc3", "room:t2-ban-cong", "room:tum-san-thuong", "room:tum-san-phoi", "room:mai-san"],
-    "C.11": ["part:railings"],
-    "C.12": ["part:windows"],
-    "C.13": ["part:conwood"],
-    "D.E.3": ["part:ceilings"],
-    "D.E.4": ["part:stairs"],
-    "D.E.5": ["room:t1-khach"],
-    "D.W.1": ["room:t1-wc1", "room:t2-wc2", "room:t2-wc3"],
-    "D.W.2": ["room:t1-wc1", "room:t2-wc2", "room:t2-wc3"],
-    "D.W.3": ["room:t1-wc1", "room:t2-wc2", "room:t2-wc3"],
-    "D.W.4": ["room:t1-wc1", "room:t2-wc2", "room:t2-wc3"],
-    "D.W.5": ["room:t1-wc1", "room:t2-wc2", "room:t2-wc3"],
-    "D.W.6": ["part:tank"],
-    "D.W.7": ["room:mai-san"],
-    "D.W.8": ["room:t2-wc2", "room:t2-wc3"],
-    "D.W.9": ["room:t1-wc1", "room:t2-wc2", "room:t2-wc3", "room:t2-ban-cong", "room:tum-san-thuong", "room:tum-san-phoi", "room:mai-san"],
-    "D.W.12": ["room:t1-bep"],
-    "D.W.13": ["room:t1-bep"],
-    "D.W.14": ["room:t1-wc1", "room:t1-bep", "room:t2-wc2", "room:t2-wc3"],
-    "E.1": ["part:roofBack"],
-    "E.2": ["part:roofPoly"],
-    "E.3": ["part:roofTop"],
-    "E.4": ["part:louvers"],
-    "E.5": ["part:skylight"],
-    "E.6": ["part:gate"],
-    "F.1": ["all"],
-    "F.2": ["all"]
-   }
-  },
   "choiceItems": {
    "description": "6 hạng mục A/B — A = đúng như dự toán (đã tính trong tổng và giá hợp đồng); B = phương án thay thế, mỗi hạng mục 3 báo giá thị trường, mặc định báo giá 1 (chốt 02/12/2026). Người xem chọn A/B và báo giá trên trang Phương án A/B → web cộng lại tổng dự toán, giá HĐ, VAT tham khảo. Giá hợp đồng ký vẫn theo A; đổi sang B lập phụ lục theo contract.changeOrders.",
    "source": "D2/data/D2_phuong_an_B.json (phiên D2 v2.2, 02/12/2026)",
@@ -861,8 +813,8 @@
        "default": false
       }
      ],
-     "view3d": {"zones": ["room:t1-khach", "room:t1-bep", "room:t1-hanh-lang", "room:t1-ngu1", "room:t2-master", "room:t2-hanh-lang", "room:t2-shc", "room:t2-ngu2"]},
-     "qtyContract": 140
+     "qtyContract": 140,
+     "visual": {"img": "ab1", "note": "Vùng lát gạch 800 × 800 (tô đỏ): phòng khách, bếp, hành lang, phòng ngủ T1–T2"}
     },
     {
      "id": "ab2",
@@ -920,8 +872,8 @@
        "default": false
       }
      ],
-     "view3d": {"zones": ["part:windows"]},
-     "qtyContract": 51
+     "qtyContract": 51,
+     "visual": {"img": "ab2", "note": "Cửa, vách nhôm kính các tầng (tô đỏ)"}
     },
     {
      "id": "ab3",
@@ -979,7 +931,7 @@
        "default": false
       }
      ],
-     "view3d": {"zones": ["room:t1-wc1", "room:t2-wc2", "room:t2-wc3"]}
+     "visual": {"img": "ab3", "note": "Vị trí 3 WC (tô đỏ): WC1 tầng 1, WC2 + WC3 tầng 2"}
     },
     {
      "id": "ab4",
@@ -1037,7 +989,7 @@
        "default": false
       }
      ],
-     "view3d": {"zones": ["part:walls"]}
+     "visual": {"img": "ab4", "note": "Tường sơn trong + ngoài (tô đỏ)"}
     },
     {
      "id": "ab5",
@@ -1095,13 +1047,8 @@
        "default": false
       }
      ],
-     "view3d": {
-      "zones": ["part:railings"],
-      "A": {"railing": "glass"},
-      "quotes": [{"railing": "steel", "spacing": 0.11}, {"railing": "steel", "spacing": 0.09}, {"railing": "steel", "spacing": 0.07}],
-      "note": "B: song đứng sắt hộp sơn tĩnh điện (minh họa); màu sắt theo phương án phối màu"
-     },
-     "qtyContract": 32.6
+     "qtyContract": 32.6,
+     "visual": {"img": "ab5-a", "imgB": "ab5-b", "note": "A: lan can kính, tay vịn gỗ · B: song đứng sắt hộp sơn tĩnh điện (minh họa)"}
     },
     {
      "id": "ab6",
@@ -1159,8 +1106,8 @@
        "default": false
       }
      ],
-     "view3d": {"zones": ["room:t2-wc2", "room:t2-wc3", "room:t2-ban-cong", "room:tum-san-thuong", "room:tum-san-phoi", "room:mai-san"]},
-     "qtyContract": 122.5
+     "qtyContract": 122.5,
+     "visual": {"img": "ab6", "note": "Vùng chống thấm (tô đỏ): WC tầng 2, ban công, sân thượng, sân phơi, sân mái"}
     }
    ],
    "priceVat": {
@@ -1168,7 +1115,9 @@
     "rule": "Giá báo B (web, đã gồm VAT) quy về chưa VAT: unitPrice = unitPriceGross ÷ 1,08, làm tròn 100 đ (anh chốt 02/12/2026)",
     "basis": "Hàng hóa, dịch vụ của 6 hạng mục (gạch ốp lát, nhôm kính, thiết bị vệ sinh, sơn, lan can sắt, chống thấm) thuộc diện giảm thuế GTGT còn 8% theo NĐ 174/2025/NĐ-CP (sản phẩm từ kim loại đúc sẵn không còn trong Phụ lục I) — báo giá T11–12/2026 tính VAT 8%"
    },
-   "qtyNote": "Từ D5: chênh A/B tính theo khối lượng bản vẽ (K8) của dòng dự toán; vật liệu phụ C.14, D.W.11 tính theo chênh lệch dòng."
+   "qtyNote": "Từ D5: chênh A/B tính theo khối lượng bản vẽ (K8) của dòng dự toán; vật liệu phụ C.14, D.W.11 tính theo chênh lệch dòng.",
+   "visualNote": "A9: ảnh tĩnh chụp từ mô hình 3D A8 (tag git a8-3d), public/anh/phuong-an/<img>-<rộng>.webp. Màu vật liệu xem ở ô màu phối màu PA1–PA3.",
+   "visualDir": "anh/phuong-an/"
   },
   "total": 2122887750,
   "totalFormula": "B+C+D+E+F (A miễn phí)",
@@ -1197,10 +1146,101 @@
    "adjustments": {"C.ĐC": 28840990,"D.ĐC": 1145705},
    "keep": "C.9 sơn giữ 215 m² sàn (K8 tính m² tường, khác đơn vị); C.14 vật liệu phụ giữ 3% × 495.275.000 (KL HĐ); dòng có qtyContract/amountContract = KL, thành tiền theo HĐ gốc",
    "why": "Không đổi đơn giá vì có dòng sẽ vô lý (D.E.8 0,27 cuộn → 16,4 tr/cuộn)."
+  },
+  "locations": {
+   "note": "A9: dòng dự toán → vị trí (chip tầng/khu vực + nút \"Xem trên mặt bằng\"). room:<id> = phòng trong building.rooms; part:<tên> = bộ phận (partLabels, partLevels); level:<T1|T2|Tum|Mai>; all = cả nhà. Thay estimate.zones3d (3D đã bỏ ở A9).",
+   "partLabels": {
+    "foundation": "móng băng, đà kiềng",
+    "walls": "tường xây",
+    "gate": "cổng + trụ cổng",
+    "fence": "tường rào",
+    "parapet": "tường bao, cánh gà sân thượng & sàn mái",
+    "facadeT1": "ốp gạch mặt tiền T1",
+    "stairs": "cầu thang",
+    "ceilings": "trần các phòng",
+    "railings": "lan can kính, tay vịn",
+    "windows": "cửa nhôm kính",
+    "conwood": "trần Conwood dưới ban công",
+    "tank": "bồn nước inox",
+    "roofBack": "mái tôn sân phơi",
+    "roofPoly": "mái poly sân thượng trước",
+    "roofTop": "mái tôn sàn mái",
+    "louvers": "lam nhôm mặt tiền",
+    "skylight": "kính giếng trời"
+   },
+   "partLevels": {
+    "foundation": [],
+    "walls": ["T1", "T2", "Tum"],
+    "gate": ["T1"],
+    "fence": ["T1"],
+    "parapet": ["Tum", "Mai"],
+    "facadeT1": ["T1"],
+    "stairs": ["T1", "T2"],
+    "ceilings": ["T1", "T2", "Tum"],
+    "railings": ["T2", "Tum"],
+    "windows": ["T1", "T2", "Tum"],
+    "conwood": ["T1"],
+    "tank": ["Mai"],
+    "roofBack": ["Tum"],
+    "roofPoly": ["Tum"],
+    "roofTop": ["Mai"],
+    "louvers": ["T2", "Tum"],
+    "skylight": ["Mai"]
+   },
+   "map": {
+    "A": ["all"],
+    "B.I.1": ["part:foundation"],
+    "B.I.2": ["level:T1"],
+    "B.I.3": ["level:T2"],
+    "B.I.4": ["level:Tum"],
+    "B.I.5": ["part:walls"],
+    "B.II.1": ["part:gate"],
+    "B.II.2": ["part:fence"],
+    "B.II.3": ["part:parapet"],
+    "B.II.4": ["room:t1-san-sau"],
+    "B.II.5": ["room:t2-ban-cong"],
+    "B.II.6": ["room:tum-san-thuong", "room:tum-san-phoi"],
+    "C.1": ["room:t1-khach", "room:t1-bep", "room:t1-hanh-lang", "room:t1-ngu1", "room:t2-master", "room:t2-hanh-lang", "room:t2-shc", "room:t2-ngu2"],
+    "C.2": ["room:t1-san-truoc", "room:t1-san-sau"],
+    "C.3": ["room:t2-ban-cong", "room:tum-san-thuong", "room:tum-san-phoi"],
+    "C.4": ["room:t1-wc1", "room:t2-wc2", "room:t2-wc3"],
+    "C.5": ["room:t1-wc1", "room:t2-wc2", "room:t2-wc3"],
+    "C.6": ["part:facadeT1"],
+    "C.7": ["part:stairs"],
+    "C.8": ["part:ceilings"],
+    "C.9": ["part:walls"],
+    "C.10": ["room:t2-wc2", "room:t2-wc3", "room:t2-ban-cong", "room:tum-san-thuong", "room:tum-san-phoi", "room:mai-san"],
+    "C.11": ["part:railings"],
+    "C.12": ["part:windows"],
+    "C.13": ["part:conwood"],
+    "D.E.3": ["part:ceilings"],
+    "D.E.4": ["part:stairs"],
+    "D.E.5": ["room:t1-khach"],
+    "D.W.1": ["room:t1-wc1", "room:t2-wc2", "room:t2-wc3"],
+    "D.W.2": ["room:t1-wc1", "room:t2-wc2", "room:t2-wc3"],
+    "D.W.3": ["room:t1-wc1", "room:t2-wc2", "room:t2-wc3"],
+    "D.W.4": ["room:t1-wc1", "room:t2-wc2", "room:t2-wc3"],
+    "D.W.5": ["room:t1-wc1", "room:t2-wc2", "room:t2-wc3"],
+    "D.W.6": ["part:tank"],
+    "D.W.7": ["room:mai-san"],
+    "D.W.8": ["room:t2-wc2", "room:t2-wc3"],
+    "D.W.9": ["room:t1-wc1", "room:t2-wc2", "room:t2-wc3", "room:t2-ban-cong", "room:tum-san-thuong", "room:tum-san-phoi", "room:mai-san"],
+    "D.W.12": ["room:t1-bep"],
+    "D.W.13": ["room:t1-bep"],
+    "D.W.14": ["room:t1-wc1", "room:t1-bep", "room:t2-wc2", "room:t2-wc3"],
+    "E.1": ["part:roofBack"],
+    "E.2": ["part:roofPoly"],
+    "E.3": ["part:roofTop"],
+    "E.4": ["part:louvers"],
+    "E.5": ["part:skylight"],
+    "E.6": ["part:gate"],
+    "F.1": ["all"],
+    "F.2": ["all"]
+   }
   }
  },
  "colorSchemes": {
-  "note": "3 phương án phối màu đề xuất của NEW HOUSE — chủ nhà chọn. Mã hex là màu minh họa trên web/3D; khi đặt sơn, gạch thì so quạt màu/mẫu thật của hãng (Jotun/Dulux, gạch theo phương án A/B) và chọn mã gần nhất. Không đổi giá: sơn, gạch cùng dòng sản phẩm, khác màu. mat = vật liệu trên mô hình 3D; rooms = màu sàn phòng trên 3D.",
+  "note": "3 phương án phối màu đề xuất của NEW HOUSE — chủ nhà chọn. Mã hex là màu minh họa trên web; khi đặt sơn, gạch thì so quạt màu/mẫu thật của hãng (Jotun/Dulux, gạch theo phương án A/B) và chọn mã gần nhất. Không đổi giá: sơn, gạch cùng dòng sản phẩm, khác màu. mat = vật liệu trên mô hình 3D; rooms = màu sàn phòng trên 3D.",
   "default": "s1",
   "common": [
    {
@@ -1410,7 +1450,7 @@
   "chosenNote": "NEW HOUSE chốt phương án 1 (Hiện đại trắng – ghi) cho công trình này ngày 06/12/2026; chủ nhà vẫn xem được cả 3 phương án."
  },
  "schedule": {
-  "note": "Tiến độ dự kiến 135 ngày (gồm thứ Bảy, Chủ nhật) chia 20 tuần, 9 mốc thanh toán theo paymentSchedule. day = ngày thứ n kể từ ngày khởi công (ngày khởi công = ngày 1). Công việc thuộc đợt có mốc đầu tiên ≥ ngày kết thúc. zones = vùng tô trên 3D (cú pháp như estimate.zones3d, thêm part:<tên>@<tầng>); builds = cấu kiện mô hình 3D xuất hiện khi công việc xong (<part>@<tầng>).",
+  "note": "Tiến độ dự kiến 135 ngày (gồm thứ Bảy, Chủ nhật) chia 20 tuần, 9 mốc thanh toán theo paymentSchedule. day = ngày thứ n kể từ ngày khởi công (ngày khởi công = ngày 1). Công việc thuộc đợt có mốc đầu tiên ≥ ngày kết thúc. zones = vị trí công việc (cú pháp như estimate.locations, thêm part:<tên>@<tầng>), hiện dạng chữ. Ảnh nhà dựng tới hết từng đợt: gallery.progress.",
   "startDateDefault": "2026-12-15",
   "startDateNote": "Ngày khởi công dự kiến (chốt 02/12/2026). Ngày chính thức: sau khi có giấy phép xây dựng, theo ngày tốt mở móng do chủ nhà chốt — người xem đổi được để xem lại ngày hóa đơn và VAT.",
   "startDateStatus": "Dự kiến — chốt 02/12/2026",
@@ -1431,56 +1471,27 @@
    {"stage": 9,"day": 135}
   ],
   "tasks": [
-   {"id": "t1", "name": "Bàn giao mặt bằng, định vị tim trục, lán trại, tập kết vật tư, thiết bị", "start": 1,"end": 2,"zones": [],"builds": []},
-   {"id": "t2", "name": "Đào đất móng (máy 90% / thủ công 10%), đổ BT lót móng", "start": 3,"end": 6,"zones": ["part:foundation"],"builds": []},
-   {"id": "t3", "name": "Cốt thép, ván khuôn, đổ BT móng băng 2 phương", "start": 6,"end": 12,"zones": ["part:foundation"],"builds": ["foundation@T1"]},
-   {"id": "t4", "name": "Cổ cột, đà kiềng (mặt +0,05), tường móng gạch block", "start": 11,"end": 16,"zones": ["part:foundation"],"builds": []},
-   {"id": "t5", "name": "Bể tự hoại, hố ga, ống thoát âm nền; lấp đất, cát nền, BT lót nền M100", "start": 15,"end": 20,"zones": ["part:floorT1@T1"],"builds": ["floorT1@T1"]},
-   {"id": "t6", "name": "Cốt thép, ván khuôn, đổ BT cột tầng 1", "start": 21,"end": 27,"zones": ["part:columns@T1"],"builds": ["columns@T1"]},
-   {
-    "id": "t7",
-    "name": "Dầm, sàn tầng 2 + cầu thang T1: ván khuôn, cốt thép, đổ BT, bảo dưỡng",
-    "start": 26,
-    "end": 38,
-    "zones": ["part:beams@T2", "part:slab@T2", "part:stairs@T1"],
-    "builds": ["beams@T2", "slab@T2", "stairs@T1"]
-   },
-   {"id": "t8", "name": "Cốt thép, ván khuôn, đổ BT cột tầng 2", "start": 39,"end": 44,"zones": ["part:columns@T2"],"builds": ["columns@T2"]},
-   {
-    "id": "t9",
-    "name": "Dầm, sàn tầng Tum + cầu thang T2: ván khuôn, cốt thép, đổ BT",
-    "start": 43,
-    "end": 55,
-    "zones": ["part:beams@Tum", "part:slab@Tum", "part:stairs@T2"],
-    "builds": ["beams@Tum", "slab@Tum", "stairs@T2"]
-   },
-   {"id": "t10", "name": "Xây tường tầng 1 (gạch ống 8×8×19: tường 200, 100), lanh tô, gờ BT chân tường WC", "start": 45,"end": 68,"zones": ["part:walls@T1"],"builds": ["walls@T1"]},
-   {
-    "id": "t11",
-    "name": "Cột tum, dầm, sàn mái (+11,05), mái che bồn nước",
-    "start": 56,
-    "end": 70,
-    "zones": ["part:columns@Tum", "part:beams@Mai", "part:slab@Mai"],
-    "builds": ["columns@Tum", "beams@Mai", "slab@Mai"]
-   },
-   {
-    "id": "t12",
-    "name": "Xây tường tầng 2, tum; tường bao sân thượng 1 m, tường bao mái 0,8 m",
-    "start": 60,
-    "end": 78,
-    "zones": ["part:walls@T2", "part:walls@Tum", "part:parapet"],
-    "builds": ["walls@T2", "walls@Tum", "parapet@Tum", "parapet@Mai"]
-   },
-   {"id": "t13", "name": "Đi ống, dây điện, ống cấp thoát nước âm tường, âm sàn", "start": 66,"end": 84,"zones": ["part:walls@T1", "part:walls@T2"],"builds": []},
-   {"id": "t14", "name": "Tô trát trong, ngoài tầng 1, tầng 2; đắp phào mặt tiền", "start": 72,"end": 88,"zones": ["part:walls@T1", "part:walls@T2"],"builds": []},
-   {"id": "t15", "name": "Tô tường tum, sân thượng, tường bao mái", "start": 89,"end": 98,"zones": ["part:walls@Tum", "part:parapet"],"builds": []},
+   {"id": "t1", "name": "Bàn giao mặt bằng, định vị tim trục, lán trại, tập kết vật tư, thiết bị", "start": 1,"end": 2,"zones": []},
+   {"id": "t2", "name": "Đào đất móng (máy 90% / thủ công 10%), đổ BT lót móng", "start": 3,"end": 6,"zones": ["part:foundation"]},
+   {"id": "t3", "name": "Cốt thép, ván khuôn, đổ BT móng băng 2 phương", "start": 6,"end": 12,"zones": ["part:foundation"]},
+   {"id": "t4", "name": "Cổ cột, đà kiềng (mặt +0,05), tường móng gạch block", "start": 11,"end": 16,"zones": ["part:foundation"]},
+   {"id": "t5", "name": "Bể tự hoại, hố ga, ống thoát âm nền; lấp đất, cát nền, BT lót nền M100", "start": 15,"end": 20,"zones": ["part:floorT1@T1"]},
+   {"id": "t6", "name": "Cốt thép, ván khuôn, đổ BT cột tầng 1", "start": 21,"end": 27,"zones": ["part:columns@T1"]},
+   {"id": "t7", "name": "Dầm, sàn tầng 2 + cầu thang T1: ván khuôn, cốt thép, đổ BT, bảo dưỡng", "start": 26,"end": 38,"zones": ["part:beams@T2", "part:slab@T2", "part:stairs@T1"]},
+   {"id": "t8", "name": "Cốt thép, ván khuôn, đổ BT cột tầng 2", "start": 39,"end": 44,"zones": ["part:columns@T2"]},
+   {"id": "t9", "name": "Dầm, sàn tầng Tum + cầu thang T2: ván khuôn, cốt thép, đổ BT", "start": 43,"end": 55,"zones": ["part:beams@Tum", "part:slab@Tum", "part:stairs@T2"]},
+   {"id": "t10", "name": "Xây tường tầng 1 (gạch ống 8×8×19: tường 200, 100), lanh tô, gờ BT chân tường WC", "start": 45,"end": 68,"zones": ["part:walls@T1"]},
+   {"id": "t11", "name": "Cột tum, dầm, sàn mái (+11,05), mái che bồn nước", "start": 56,"end": 70,"zones": ["part:columns@Tum", "part:beams@Mai", "part:slab@Mai"]},
+   {"id": "t12", "name": "Xây tường tầng 2, tum; tường bao sân thượng 1 m, tường bao mái 0,8 m", "start": 60,"end": 78,"zones": ["part:walls@T2", "part:walls@Tum", "part:parapet"]},
+   {"id": "t13", "name": "Đi ống, dây điện, ống cấp thoát nước âm tường, âm sàn", "start": 66,"end": 84,"zones": ["part:walls@T1", "part:walls@T2"]},
+   {"id": "t14", "name": "Tô trát trong, ngoài tầng 1, tầng 2; đắp phào mặt tiền", "start": 72,"end": 88,"zones": ["part:walls@T1", "part:walls@T2"]},
+   {"id": "t15", "name": "Tô tường tum, sân thượng, tường bao mái", "start": 89,"end": 98,"zones": ["part:walls@Tum", "part:parapet"]},
    {
     "id": "t16",
     "name": "Chống thấm WC, ban công, sân thượng, sàn mái (ngâm thử 24 giờ)",
     "start": 86,
     "end": 95,
-    "zones": ["room:t2-wc2", "room:t2-wc3", "room:t2-ban-cong", "room:tum-san-thuong", "room:tum-san-phoi", "room:mai-san"],
-    "builds": []
+    "zones": ["room:t2-wc2", "room:t2-wc3", "room:t2-ban-cong", "room:tum-san-thuong", "room:tum-san-phoi", "room:mai-san"]
    },
    {
     "id": "t17",
@@ -1499,53 +1510,41 @@
      "room:t2-ngu2",
      "room:t2-wc2",
      "room:t2-wc3"
-    ],
-    "builds": []
+    ]
    },
-   {"id": "t18", "name": "Ốp gạch mặt tiền T1 600×1200, đá granit cầu thang, chân cửa", "start": 96,"end": 105,"zones": ["part:facadeT1", "part:stairs"],"builds": ["facadeT1@T1"]},
+   {"id": "t18", "name": "Ốp gạch mặt tiền T1 600×1200, đá granit cầu thang, chân cửa", "start": 96,"end": 105,"zones": ["part:facadeT1", "part:stairs"]},
    {
     "id": "t19",
     "name": "Mái tôn sân phơi, mái poly sân thượng trước, tôn sàn mái, kính giếng trời",
     "start": 98,
     "end": 112,
-    "zones": ["part:roofBack", "part:roofPoly", "part:roofTop", "part:skylight"],
-    "builds": ["roofBack@Tum", "roofPoly@Tum", "roofTop@Mai", "skylight@Mai"]
+    "zones": ["part:roofBack", "part:roofPoly", "part:roofTop", "part:skylight"]
    },
-   {"id": "t20", "name": "Trần thạch cao, Conwood dưới ban công", "start": 104,"end": 116,"zones": ["part:ceilings", "part:conwood"],"builds": ["conwood@T2"]},
-   {"id": "t21", "name": "Bả, sơn chống thấm tường ngoài, sơn trong nhà (70%)", "start": 106,"end": 122,"zones": ["part:walls"],"builds": []},
+   {"id": "t20", "name": "Trần thạch cao, Conwood dưới ban công", "start": 104,"end": 116,"zones": ["part:ceilings", "part:conwood"]},
+   {"id": "t21", "name": "Bả, sơn chống thấm tường ngoài, sơn trong nhà (70%)", "start": 106,"end": 122,"zones": ["part:walls"]},
    {
     "id": "t22",
     "name": "Lắp cửa nhôm Xingfa, cửa gỗ, lan can kính, tay vịn, lam nhôm mặt tiền",
     "start": 108,
     "end": 122,
-    "zones": ["part:windows", "part:doors", "part:railings", "part:louvers"],
-    "builds": ["windows@T1", "windows@T2", "windows@Tum", "doors@T1", "doors@T2", "doors@Tum", "railings@T1", "railings@T2", "railings@Tum", "louvers@T2"]
+    "zones": ["part:windows", "part:doors", "part:railings", "part:louvers"]
    },
    {
     "id": "t23",
     "name": "Lắp thiết bị điện, nước: TBVS, bồn inox, NLMT, bơm, bình nước nóng",
     "start": 112,
     "end": 122,
-    "zones": ["room:t1-wc1", "room:t2-wc2", "room:t2-wc3", "room:t1-bep", "part:tank"],
-    "builds": ["tank@Mai"]
+    "zones": ["room:t1-wc1", "room:t2-wc2", "room:t2-wc3", "room:t1-bep", "part:tank"]
    },
    {
     "id": "t24",
     "name": "Cổng, trụ cổng, tường rào, cổng cơ khí, lát sân trước + sân sau",
     "start": 110,
     "end": 128,
-    "zones": ["part:gate", "part:fence", "room:t1-san-truoc", "room:t1-san-sau"],
-    "builds": ["gate@T1", "fence@T1"]
+    "zones": ["part:gate", "part:fence", "room:t1-san-truoc", "room:t1-san-sau"]
    },
-   {"id": "t25", "name": "Sơn hoàn thiện 100%, vận chuyển giá hạ, vệ sinh công nghiệp", "start": 123,"end": 132,"zones": ["part:walls"],"builds": []},
-   {
-    "id": "t26",
-    "name": "Vận hành thử điện, nước, bơm, bình nóng; nghiệm thu, bàn giao",
-    "start": 133,
-    "end": 135,
-    "zones": ["all"],
-    "builds": ["furniture@T1", "furniture@T2", "furniture@Tum"]
-   }
+   {"id": "t25", "name": "Sơn hoàn thiện 100%, vận chuyển giá hạ, vệ sinh công nghiệp", "start": 123,"end": 132,"zones": ["part:walls"]},
+   {"id": "t26", "name": "Vận hành thử điện, nước, bơm, bình nóng; nghiệm thu, bàn giao", "start": 133,"end": 135,"zones": ["all"]}
   ]
  },
  "paymentSchedule": {
@@ -2177,7 +2176,7 @@
    "Xin giấy phép xây dựng",
    "Thi công trọn gói, chìa khóa trao tay",
    "Khoán thô + nhân công hoàn thiện, khoán nhân công",
-   "Báo giá 3D như trang mẫu này"
+   "Hồ sơ báo giá dạng trang web như trang mẫu này"
   ],
   "form": {
    "status": "Đã gửi tới NEW HOUSE. Chúng tôi sẽ gọi lại theo số anh/chị để lại để hẹn khảo sát.",
@@ -2218,105 +2217,73 @@
   "source": "Project D3/D3_du_toan_dinh_muc.json (phiên D3.5)",
   "compareBasis": "Từng mục B–F: thành tiền HĐ (trọn gói) so với GXDTT định mức (đã gồm chi phí chung, thu nhập chịu thuế tính trước; chưa gồm nhà tạm, dự phòng, VAT). Tổng: Gxd + dự phòng so với giá HĐ."
  },
- "scene": {
-  "note": "A8 (14/12/2026): trang Mô hình 3D hiển thị kiểu sa bàn kiến trúc (đế gỗ sồi, mặt cỏ/rêu, bục trắng, phòng trưng bày sáng). Hình dáng nhà = mô hình R3F theo bản vẽ (nhà phố 5 × 20 m, 2 tầng + tum); ảnh AI chỉ làm ảnh minh họa, làm từ ảnh chụp sa bàn.",
-  "style": "sa-ban",
-  "defaultMode": "day",
-  "transition_s": 0.6,
-  "base": {"frame": "Khung gỗ sồi có viền", "surface": "Cỏ/rêu", "pedestal": "Bục trắng", "studio": "Nền be sáng, sàn bê tông nhạt, đèn ray mềm"},
-  "context": {
-   "street": "Phạm Như Hiền",
-   "sidewalk_m": 4,
-   "road_m": 9,
-   "streetTrees": 3,
-   "neighbors": [{"side": "trai", "floors": 3,"height_m": 11,"y": [0.8,18.5]}, {"side": "phai", "floors": 2,"height_m": 8.2,"y": [0.4,17.6]}],
-   "plate": "NEW HOUSE"
-  },
-  "yard": {
-   "car": {"room": "t1-san-truoc", "x": [2.55,4.35],"y": [0.55,4.75],"note": "Sân trước 4,6 × 4,7 m đủ chỗ 1 xe con"},
-   "palms": [{"x": 0.55,"y": 0.7,"h": 3.2}, {"x": 0.55,"y": 4.35,"h": 2.6}, {"x": 4.45,"y": 19.55,"h": 3}, {"x": 0.5,"y": 19.5,"h": 2.4}],
-   "stones": {"x": [0.7,1.4],"y": [0.5,4.8],"n": 7},
-   "gravel": [{"x": [0.25,2.1],"y": [0.35,4.85]}, {"x": [2.4,4.75],"y": [18.1,19.85]}],
-   "lamps": [{"x": 1.95,"y": 1}, {"x": 1.95,"y": 4.3}, {"x": 2.6,"y": 18.3}, {"x": 4.6,"y": 18.3}],
-   "wallLights": [{"x": 0.3,"y": 4.88,"z": 2.3}, {"x": 4.7,"y": 4.88,"z": 2.3}, {"x": 0.15,"y": -0.02,"z": 2.4}, {"x": 4.85,"y": -0.02,"z": 2.4}]
-  },
-  "plan": {
-   "levels": ["T1", "T2", "Tum"],
-   "cutHeight_m": 1.2,
-   "floorFinish": {
-    "byKind": {"room": "gach800", "stair": "gach800", "wet": "gach300x600", "outdoor": "gach400"},
-    "byRoom": {"tum-san-thuong": "gach500", "tum-san-phoi": "gach500", "mai-san": "gach500"},
-    "note": "Theo K5: phòng lát 800 TL-01 (gồm P.thờ) · sân + ban công 400 × 400 TL-02 · sân thượng, sân phơi 500 × 500 · WC lát 300 × 600 TL-03. Màu gạch theo phối màu đang chọn."
-   },
-   "furniture": {
-    "T1": [
-     {"t": "ke-tv", "room": "t1-khach", "x": [0.2,0.6],"y": [6.3,8.3],"back": "-x"},
-     {"t": "sofa", "room": "t1-khach", "x": [4,4.8],"y": [6.2,8.6],"back": "+x"},
-     {"t": "tham", "room": "t1-khach", "x": [2.2,3.9],"y": [6.1,8.7]},
-     {"t": "ban-tra", "room": "t1-khach", "x": [2.75,3.35],"y": [6.9,7.9]},
-     {"t": "ghe-don", "room": "t1-khach", "x": [2.7,3.4],"y": [5.6,6.3],"back": "-y"},
-     {"t": "ghe-don", "room": "t1-khach", "x": [2.7,3.4],"y": [8.5,9.2],"back": "+y"},
-     {"t": "cay-chau", "room": "t1-khach", "x": [0.3,0.7],"y": [5.25,5.65]},
-     {"t": "cay-chau", "room": "t1-khach", "x": [0.3,0.7],"y": [8.8,9.2]},
-     {"t": "tu-lanh", "room": "t1-bep", "x": [0.2,0.85],"y": [9.6,10.3],"back": "-x"},
-     {"t": "bep", "room": "t1-bep", "x": [0.2,0.8],"y": [10.3,13.3],"back": "-x"},
-     {"t": "bep-tu", "room": "t1-bep", "x": [0.28,0.72],"y": [11.3,11.95]},
-     {"t": "bep", "room": "t1-bep", "x": [0.2,2.4],"y": [13.3,13.9],"back": "+y"},
-     {"t": "chau-rua", "room": "t1-bep", "x": [1.2,1.9],"y": [13.4,13.8]},
-     {"t": "ban-an", "room": "t1-bep", "x": [1.1,2.95],"y": [10.5,12.5],"seats": 6},
-     {"t": "bon-cau", "room": "t1-wc1", "x": [0.25,0.95],"y": [14.45,14.95],"back": "-x"},
-     {"t": "lavabo", "room": "t1-wc1", "x": [1.6,2.4],"y": [14.08,14.55],"back": "-y"},
-     {"t": "tu", "room": "t1-hanh-lang", "x": [4.4,4.75],"y": [14.3,15.5],"back": "+x", "h": 1},
-     {"t": "giuong", "room": "t1-ngu1", "x": [0.2,2.2],"y": [15.75,17.3],"back": "-x"},
-     {"t": "tab", "room": "t1-ngu1", "x": [0.2,0.6],"y": [15.33,15.72]},
-     {"t": "tu", "room": "t1-ngu1", "x": [0.2,1.8],"y": [17.38,17.9],"back": "+y"},
-     {"t": "ban-lam-viec", "room": "t1-ngu1", "x": [2.95,3.55],"y": [15.9,17],"back": "+x"},
-     {"t": "ban-tron", "room": "t1-san-sau", "x": [1,2.2],"y": [18.4,19.6]}
-    ],
-    "T2": [
-     {"t": "ban-tron", "room": "t2-ban-cong", "x": [3,4.2],"y": [0.8,2]},
-     {"t": "cay-chau", "room": "t2-ban-cong", "x": [0.3,0.7],"y": [0.6,1]},
-     {"t": "tu", "room": "t2-master", "x": [0.2,2.4],"y": [2.75,3.35],"back": "-y"},
-     {"t": "giuong", "room": "t2-master", "x": [2.8,4.8],"y": [4.9,6.7],"back": "+x"},
-     {"t": "tab", "room": "t2-master", "x": [4.35,4.8],"y": [4.4,4.85]},
-     {"t": "tab", "room": "t2-master", "x": [4.35,4.8],"y": [6.75,7.2]},
-     {"t": "ke-tv", "room": "t2-master", "x": [0.2,0.6],"y": [5,6.6],"back": "-x"},
-     {"t": "tham", "room": "t2-master", "x": [1.4,2.6],"y": [4.6,7]},
-     {"t": "tu", "room": "t2-master", "x": [2.1,4.75],"y": [7.3,7.9],"back": "+y"},
-     {"t": "lavabo", "room": "t2-wc3", "x": [1.9,2.5],"y": [9,9.45],"back": "+y"},
-     {"t": "bon-cau", "room": "t2-wc3", "x": [4.1,4.75],"y": [8.7,9.3],"back": "+x"},
-     {"t": "vach-tam", "room": "t2-wc3", "x": [3.4,3.45],"y": [8,9]},
-     {"t": "sofa", "room": "t2-shc", "x": [0.2,1],"y": [10.4,12.6],"back": "-x"},
-     {"t": "tham", "room": "t2-shc", "x": [1.2,2.6],"y": [10.4,12.6]},
-     {"t": "ban-tra", "room": "t2-shc", "x": [1.45,2.05],"y": [11,12]},
-     {"t": "cay-chau", "room": "t2-shc", "x": [0.3,0.7],"y": [13.4,13.85]},
-     {"t": "lavabo", "room": "t2-wc2", "x": [1.7,2.3],"y": [15,15.45],"back": "+y"},
-     {"t": "bon-cau", "room": "t2-wc2", "x": [4.1,4.75],"y": [14.6,15.2],"back": "+x"},
-     {"t": "vach-tam", "room": "t2-wc2", "x": [3.3,3.35],"y": [14.05,15.1]},
-     {"t": "tu", "room": "t2-ngu2", "x": [0.2,0.8],"y": [17,19.1],"back": "-x"},
-     {"t": "giuong", "room": "t2-ngu2", "x": [2.6,4.2],"y": [17.1,19.1],"back": "+y"},
-     {"t": "tab", "room": "t2-ngu2", "x": [2.1,2.55],"y": [18.6,19.05]},
-     {"t": "tab", "room": "t2-ngu2", "x": [4.25,4.7],"y": [18.6,19.05]},
-     {"t": "ban-lam-viec", "room": "t2-ngu2", "x": [4.2,4.75],"y": [15.8,17],"back": "+x"}
-    ],
-    "Tum": [
-     {"t": "ban-tho", "room": "tum-tho", "x": [0.25,2.2],"y": [12.1,12.9],"back": "+y"},
-     {"t": "ban-le", "room": "tum-tho", "x": [0.6,1.6],"y": [11.4,11.9]},
-     {"t": "cay-chau", "room": "tum-san-thuong", "x": [0.3,0.75],"y": [2.9,3.35]},
-     {"t": "cay-chau", "room": "tum-san-thuong", "x": [4.25,4.7],"y": [2.9,3.35]},
-     {"t": "cay-chau", "room": "tum-san-thuong", "x": [4.25,4.7],"y": [8.9,9.35]},
-     {"t": "ghe-thu-gian", "room": "tum-san-thuong", "x": [1.2,1.9],"y": [5,6.8],"back": "-y"},
-     {"t": "ghe-thu-gian", "room": "tum-san-thuong", "x": [2.4,3.1],"y": [5,6.8],"back": "-y"},
-     {"t": "gian-phoi", "room": "tum-san-phoi", "x": [1,4],"y": [15.5,17.5]}
-    ]
-   }
-  },
-  "snapshot": {"sizes": [[1080,1920],[1920,1080]],"logo": "NEW HOUSE", "caption": "Sa bàn mô hình · Nhà phố 5 × 20 m · Phạm Như Hiền, Đà Nẵng"}
- },
  "overview": {
-  "heroImage": "",
-  "heroAlt": "Ảnh minh họa nhà phố 5 × 20 m (làm từ ảnh chụp sa bàn)",
+  "heroImage": "at1-pho-ban-ngay",
+  "heroAlt": "Ảnh minh họa nhà phố 2 tầng + tum, lô 5 × 20 m trên đường Phạm Như Hiền, ban ngày",
   "heroLabel": "Ảnh minh họa",
-  "note": "A8: để trống thì trang Tổng quan không hiện ảnh. Ảnh AI làm từ ảnh chụp sa bàn (nút Chụp ảnh ở trang Mô hình 3D), chép vào public/ (vd public/anh/bia.jpg) rồi ghi \"anh/bia.jpg\". Luôn hiện nhãn \"Ảnh minh họa\"."
+  "ogImage": "anh/og-bia.jpg",
+  "note": "A9: heroImage = id ảnh trong gallery.items. Luôn hiện nhãn \"Ảnh minh họa\"."
+ },
+ "gallery": {
+  "note": "A9: ảnh sa bàn + ảnh thật làm bằng AI từ bản vẽ KIẾN TRÚC.pdf (A9_PROMPT_SA_BAN.md, anh soát khớp bản vẽ 19/12/2026). Mọi ảnh ghi nhãn \"Ảnh minh họa\". File: public/<dir><id>-<rộng>.webp, mỗi ảnh 2 cỡ (800 px cho điện thoại, 1600 px — hoặc cỡ gốc nếu nhỏ hơn — cho máy tính), ≤ 250 KB. planBox: khung lô 5 × 20 m trên ảnh mặt bằng (tỷ lệ 0–1 theo bề rộng/cao ảnh; mặt tiền bên trái, trục A ở trên) để đặt nhãn phòng từ building.rooms.",
+  "label": "Ảnh minh họa",
+  "dir": "anh/",
+  "groups": [{"id": "sa-ban", "name": "Sa bàn"}, {"id": "pho", "name": "Phố"}, {"id": "mat-bang", "name": "Mặt bằng"}, {"id": "noi-that", "name": "Nội thất"}],
+  "items": [
+   {"id": "sb-15-phoi-canh-ngang", "group": "sa-ban", "caption": "Sa bàn góc 3/4 mặt tiền, trong studio kiến trúc", "w": 1152,"h": 864,"widths": [800,1152]},
+   {"id": "sb-15b-phoi-canh-doc", "group": "sa-ban", "caption": "Sa bàn góc 3/4 mặt tiền (khổ dọc)", "w": 864,"h": 1152,"widths": [800,864]},
+   {"id": "sb-16-chinh-dien", "group": "sa-ban", "caption": "Sa bàn chính diện mặt tiền", "w": 1152,"h": 864,"widths": [800,1152]},
+   {"id": "sb-18-goc-sau", "group": "sa-ban", "caption": "Sa bàn góc sau — tum, sân phơi, sân sau", "w": 1920,"h": 1440,"widths": [800,1600]},
+   {"id": "sb-19-tu-tren", "group": "sa-ban", "caption": "Sa bàn nhìn thẳng từ trên xuống: mái, tum, sân thượng", "w": 1920,"h": 1440,"widths": [800,1600]},
+   {"id": "at1-pho-ban-ngay", "group": "pho", "caption": "Nhà trên đường Phạm Như Hiền — ban ngày", "w": 1920,"h": 1440,"widths": [800,1600]},
+   {"id": "at2-pho-ban-dem", "group": "pho", "caption": "Nhà trên đường Phạm Như Hiền — ban đêm", "w": 1920,"h": 1440,"widths": [800,1600]},
+   {"id": "at3-flycam", "group": "pho", "caption": "Nhìn từ trên cao (flycam) — mặt tiền và dãy phố", "w": 1920,"h": 1440,"widths": [800,1600]},
+   {
+    "id": "mb1-tang-1",
+    "group": "mat-bang",
+    "caption": "Mặt bằng tầng 1 — sân trước để xe, khách, bếp ăn, WC1, P.ngủ 1, sân sau",
+    "w": 1920,
+    "h": 1440,
+    "widths": [800,1600],
+    "level": "T1"
+   },
+   {
+    "id": "mb2-tang-2",
+    "group": "mat-bang",
+    "caption": "Mặt bằng tầng 2 — ban công, P.ngủ Master, sinh hoạt chung, WC2, WC3, P.ngủ 2",
+    "w": 1920,
+    "h": 1440,
+    "widths": [800,1600],
+    "level": "T2"
+   },
+   {"id": "mb3-tum", "group": "mat-bang", "caption": "Mặt bằng tầng tum — sân thượng trước, P.thờ, sân phơi", "w": 1920,"h": 1440,"widths": [800,1600],"level": "Tum"},
+   {"id": "mb4-mai", "group": "mat-bang", "caption": "Mặt bằng mái — sân mái (bồn nước, năng lượng mặt trời)", "w": 1920,"h": 1440,"widths": [800,1600],"level": "Mai"},
+   {"id": "nd1-phong-khach", "group": "noi-that", "caption": "Phòng khách tầng 1 nhìn ra sân trước", "w": 1920,"h": 1440,"widths": [800,1600]},
+   {"id": "nd2-bep-an", "group": "noi-that", "caption": "Bếp ăn tầng 1 — bếp chữ L, bàn ăn 6 ghế", "w": 1920,"h": 1440,"widths": [800,1600]},
+   {"id": "nd3-phong-ngu-master", "group": "noi-that", "caption": "Phòng ngủ Master tầng 2 nhìn ra ban công", "w": 1920,"h": 1440,"widths": [800,1600]},
+   {"id": "nd4-phong-ngu-2", "group": "noi-that", "caption": "Phòng ngủ 2 tầng 2", "w": 1920,"h": 1440,"widths": [800,1600]},
+   {"id": "nd5-phong-tho", "group": "noi-that", "caption": "Phòng thờ tầng tum", "w": 1920,"h": 1440,"widths": [800,1600]}
+  ],
+  "dayNight": {"day": "at1-pho-ban-ngay", "night": "at2-pho-ban-dem"},
+  "planBox": {"left": 0.2536,"top": 0.4063,"width": 0.6318,"height": 0.2049,"lotLength_m": 20,"lotWidth_m": 5,"front": "left", "axisA": "top"},
+  "progress": {
+   "note": "Ảnh tĩnh chụp tự động từ mô hình 3D A8 (tag git a8-3d) — nhà dựng tới hết từng đợt, cùng một góc. Màu đỏ: việc làm trong đợt; khối mờ: chưa làm. done = nhà hoàn thành, không tô (hiện khi chưa chọn đợt).",
+   "dir": "anh/tien-do/",
+   "w": 1200,
+   "h": 800,
+   "widths": [600,1200],
+   "items": [
+    {"stage": 1,"id": "dot-1"},
+    {"stage": 2,"id": "dot-2"},
+    {"stage": 3,"id": "dot-3"},
+    {"stage": 4,"id": "dot-4"},
+    {"stage": 5,"id": "dot-5"},
+    {"stage": 6,"id": "dot-6"},
+    {"stage": 7,"id": "dot-7"},
+    {"stage": 8,"id": "dot-8"},
+    {"stage": 9,"id": "dot-9"}
+   ],
+   "done": "hoan-thanh"
+  }
  }
 }

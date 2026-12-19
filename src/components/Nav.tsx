@@ -23,7 +23,7 @@ export function Sidebar({ route }: { route: string }) {
 
 export function MobileNav({ route }: { route: string }) {
   const [more, setMore] = useState(false);
-  const main = ['', 'mo-hinh-3d', 'du-toan', 'lien-he'].map(k => MENU.find(m => m.path === k)!); // thanh dưới điện thoại: 4 mục + Thêm
+  const main = ['', 'sa-ban', 'du-toan', 'lien-he'].map(k => MENU.find(m => m.path === k)!); // thanh dưới điện thoại: 4 mục + Thêm
   const inMore = !main.some(m => m.path === route);
   return <>
     <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-navy/10 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">

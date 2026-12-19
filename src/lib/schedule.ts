@@ -1,7 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { milestones, paymentStages, project, schedule, tasks } from '../data/project';
 import type { ScheduleTask } from '../data/types';
-import { BOXES, type Box } from '../three/spec';
 import { vatAmount, vatRateAt } from './vat';
 
 /* ───────── Ngày (ISO yyyy-mm-dd, tính theo UTC để không lệch múi giờ) */
@@ -55,24 +54,9 @@ export function paymentPlan(start: string, contractBase?: number): PayPlan {
   return { rows, base, vat, gross: base + vat, vatFlat10: Math.round(base * 0.1), finishDate, vatSplit: [...split.values()].sort((a, b) => a.rate - b.rate) };
 }
 
-/* ───────── Mô hình 3D dựng dần: ngày xong của từng khối */
-const buildEnd = new Map<string, number>(); // "<part>@<tầng>" → ngày xong sớm nhất
-for (const t of tasks) for (const k of t.builds) buildEnd.set(k, Math.min(buildEnd.get(k) ?? Infinity, t.end));
-const boxDay = new Map<Box, number>();
-const orphans: string[] = [];
-for (const b of BOXES) {
-  const ds = (b.part ?? []).map(p => buildEnd.get(`${p}@${b.lv}`)).filter((d): d is number => d !== undefined);
-  if (ds.length) boxDay.set(b, Math.min(...ds)); else { boxDay.set(b, 0); orphans.push(`${(b.part ?? ['?']).join('+')}@${b.lv}`); }
-}
-/** Khối đã dựng xong tới hết ngày `day` (null = cả nhà hoàn thành) */
-export const builtBy = (day: number | null) => (b: Box) => day === null || (boxDay.get(b) ?? 0) <= day;
-
-/** Kiểm lịch: mọi khối 3D có công việc dựng, mọi builds trỏ tới cấu kiện có thật, tiến độ khớp hợp đồng */
+/** Kiểm lịch: tiến độ khớp hợp đồng, mốc cuối = bàn giao, Σ đợt = giá HĐ */
 export function scheduleIssues(): string[] {
   const out: string[] = [];
-  const exist = new Set(BOXES.flatMap(b => (b.part ?? []).map(p => `${p}@${b.lv}`)));
-  for (const k of buildEnd.keys()) if (!exist.has(k)) out.push(`builds ${k}: không có khối nào`);
-  for (const o of new Set(orphans)) out.push(`Khối ${o} chưa gán công việc dựng`);
   if (schedule.durationDays !== project.contract.durationDays) out.push('Thời gian ≠ hợp đồng');
   if (milestones.at(-1)?.day !== schedule.durationDays) out.push('Mốc cuối ≠ ngày bàn giao');
   const pp = paymentPlan(schedule.startDateDefault);

@@ -1,6 +1,8 @@
 const P: Record<string, string> = {
   home: 'M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z',
   cube: 'M12 2l9 5v10l-9 5-9-5V7zm0 0v10m0 0l9-5m-9 5L3 7',
+  image: 'M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M15.5 9.5a1.5 1.5 0 1 0 0-.01',
+  zoom: 'M10 17a7 7 0 1 0 0-14 7 7 0 0 0 0 14zm11 4l-6-6M10 7v6M7 10h6',
   table: 'M3 5h18v14H3zM3 10h18M3 15h18M9 5v14',
   calendar: 'M4 6h16v14H4zM4 10h16M8 3v5m8-5v5',
   swap: 'M7 7h13l-4-4m4 14H4l4 4',

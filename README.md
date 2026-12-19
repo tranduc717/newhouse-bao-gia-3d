@@ -1,6 +1,6 @@
-# NEW HOUSE · Báo giá 3D (web)
+# NEW HOUSE · Báo giá xây nhà (web)
 
-Trang báo giá 3D nhà phố Phạm Như Hiền, Đà Nẵng — React 19 + Vite 8 + R3F. Dữ liệu một nguồn: `src/data/project.json` (2.3) + `src/data/d3_du_toan_dinh_muc.json` (D3-1.5).
+Trang báo giá nhà phố Phạm Như Hiền, Đà Nẵng — React 19 + Vite 8 + Tailwind 4 (không còn 3D từ A9). Dữ liệu một nguồn: `src/data/project.json` (2.4) + `src/data/d3_du_toan_dinh_muc.json` (D3-1.5).
 
 ```
 npm ci
@@ -11,4 +11,6 @@ Vercel build = `npm run check && npm run build` (xem `vercel.json`). Bản xem t
 
 **Form Liên hệ (T4):** gửi thẳng vào bảng Supabase `newhouse_leads` (xem `supabase/migrations/20261213_newhouse_leads.sql`). Khách chỉ được thêm dòng, không đọc được. Xem yêu cầu mới: Supabase Dashboard → Table Editor → `newhouse_leads`. Gửi lỗi thì web vẫn soạn sẵn tin nhắn để khách gửi Zalo/SMS.
 
-**Sa bàn 3D (A8):** trang Mô hình 3D hiển thị kiểu sa bàn (`src/three/Diorama.tsx`), ngày/đêm, nút Xem mặt bằng T1/T2/Tum (nội thất `src/three/furniture.ts` đọc `project.json` → `scene.plan.furniture`, gạch `src/three/floors.ts`), nút Chụp ảnh PNG 1080 × 1920 / 1920 × 1080. Ảnh bìa trang Tổng quan: `overview.heroImage` (để trống thì không hiện; luôn ghi "Ảnh minh họa").
+**Sa bàn bằng ảnh (A9):** trang `#sa-ban` (đường cũ `#mo-hinh-3d` tự chuyển) đọc `project.json` → `gallery`: 17 ảnh minh họa trong `public/anh/` (`<id>-800.webp` điện thoại, `<id>-1600.webp` máy tính, `<id>-320.webp` ảnh nhỏ; mỗi file ≤ 250 KB), nhóm Sa bàn · Phố · Mặt bằng · Nội thất, nút Ngày/Đêm, Mặt bằng T1/T2/Tum/Mái có nhãn phòng (vị trí từ `building.rooms` + `gallery.planBox`). Tiến độ dùng 9 ảnh tĩnh + ảnh nhà hoàn thành (`public/anh/tien-do/`), Phương án A/B dùng ảnh tĩnh (`public/anh/phuong-an/`) + ô màu phối màu. Ảnh bìa Tổng quan = `overview.heroImage` (id ảnh), og:image `public/anh/og-bia.jpg`. Thêm/đổi ảnh: nén WebP đúng tên → sửa `gallery.items` → `npm run check` (kiểm file, cỡ, nhãn "Ảnh minh họa", nhãn phòng).
+
+**Mã 3D cũ (A3–A8):** tag git `a8-3d` (commit d9b905e) — `git checkout a8-3d` để chụp lại ảnh tĩnh khi sửa thiết kế. Bộ chuyển dữ liệu 2.3 → 2.4: `tools/a9_data.mjs`.

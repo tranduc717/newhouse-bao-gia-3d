@@ -1,6 +1,5 @@
 import raw from './project.json';
-import type { SceneSpec } from './types';
-import type { AuxRule, ChoiceItem, Contact, Contracts, DesignDocs, EstimateSection, Milestone, PaymentStage, Permit, Room, ScheduleTask, VatPeriod } from './types';
+import type { AuxRule, Gallery, Locations, ChoiceItem, Contact, Contracts, DesignDocs, EstimateSection, Milestone, PaymentStage, Permit, Room, ScheduleTask, VatPeriod } from './types';
 
 export const project = raw;
 export const rooms = raw.building.rooms.items as Room[];
@@ -8,7 +7,7 @@ export const sections = raw.estimate.sections as EstimateSection[];
 export const choiceItems = raw.estimate.choiceItems.items as ChoiceItem[];
 export const choiceMeta = raw.estimate.choiceItems;
 export const auxRule = raw.estimate.choiceItems.auxRule as AuxRule;
-export const zones3d = raw.estimate.zones3d.map as Record<string, string[]>;
+export const locations = raw.estimate.locations as unknown as Locations;
 export const vatSchedule = raw.settings.vat.schedule as VatPeriod[];
 export const grid = raw.building.grid;
 export const levels = raw.building.levels;
@@ -26,6 +25,6 @@ export const warranty = raw.warranty;
 // D5
 export const showNormEstimate = raw.settings.showNormEstimate === true;
 export const quantityUpdate = raw.estimate.quantityUpdate;
-// A8: sa bàn 3D + ảnh bìa
-export const scene = raw.scene as unknown as SceneSpec;
-export const overview = raw.overview as { heroImage: string; heroAlt: string; heroLabel: string };
+// A9: thư viện ảnh sa bàn + ảnh bìa (A8 bỏ 3D)
+export const gallery = raw.gallery as unknown as Gallery;
+export const overview = raw.overview as { heroImage: string; heroAlt: string; heroLabel: string; ogImage: string };

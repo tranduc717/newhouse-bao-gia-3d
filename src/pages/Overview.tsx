@@ -1,4 +1,6 @@
 import { contact, contractor, contracts, overview, project, sections } from '../data/project';
+import { galleryItem } from '../lib/gallery';
+import { GalleryImg } from '../components/Photo';
 import { checkEstimate } from '../lib/estimate';
 import { ddmmyyyy, num, trieu, ty, vnd } from '../lib/format';
 import { vatSchedule } from '../data/project';
@@ -15,17 +17,19 @@ export default function Overview() {
     { k: 'Thời gian thi công', v: `${project.contract.durationDays} ngày`, href: '#tien-do', s: `${num(project.contract.durationMonths, 1)} tháng · ${ps.stages.length} đợt thanh toán` },
     { k: 'Đơn giá phần thô', v: '3,9 tr/m²', s: 'gồm NC hoàn thiện toàn bộ', href: '#du-toan' },
   ];
+  const hero = overview.heroImage ? galleryItem(overview.heroImage) : undefined;
   return <div className="space-y-6 p-4 sm:p-8">
-    {overview.heroImage && <figure className="relative overflow-hidden rounded-3xl bg-beige">
-      <img src={`${import.meta.env.BASE_URL}${overview.heroImage}`} alt={overview.heroAlt} className="aspect-[16/9] w-full object-cover sm:aspect-[21/9]" width={1920} height={1080} decoding="async" />
-      <figcaption className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-medium text-navy shadow">{overview.heroLabel}</figcaption>
-    </figure>}
+    {hero && <a href={`#sa-ban?anh=${hero.id}`} className="relative block overflow-hidden rounded-3xl bg-beige" aria-label={`${overview.heroAlt} — xem thư viện ảnh sa bàn`}>
+      <div className="aspect-[4/3] w-full sm:aspect-[16/9] lg:aspect-[21/9]"><GalleryImg it={hero} sizes="(min-width: 1024px) 960px, 100vw" eager fit="cover" className="object-[50%_60%]" /></div>
+      <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-medium text-navy shadow">{overview.heroLabel}</span>
+      <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-navy/85 px-3 py-1 text-xs font-medium text-white">Xem sa bàn <Icon name="chevron" className="size-3.5" /></span>
+    </a>}
     <section className="overflow-hidden rounded-3xl bg-navy p-6 text-beige sm:p-8">
       <div className="text-xs uppercase tracking-[.2em] text-beige/60">Hồ sơ báo giá · {project.building.grade}</div>
       <h1 className="mt-2 text-2xl font-bold leading-snug text-white sm:text-3xl">Nhà phố 2 tầng + tum, lô 5 × 20 m</h1>
       <p className="mt-1 text-beige/80">{project.site.address}</p>
       <div className="mt-5 flex flex-wrap gap-2">
-        <a href="#mo-hinh-3d" className="btn !border-transparent !bg-brick-deep !text-white"><Icon name="cube" className="size-4" />Xem mô hình 3D</a>
+        <a href="#sa-ban" className="btn !border-transparent !bg-brick-deep !text-white"><Icon name="image" className="size-4" />Xem sa bàn</a>
         <a href="#du-toan" className="btn !border-white/20 !bg-white/10 !text-white"><Icon name="table" className="size-4" />Dự toán chi tiết</a>
         <a href="#tien-do" className="btn !border-white/20 !bg-white/10 !text-white"><Icon name="calendar" className="size-4" />Tiến độ & thanh toán</a>
         <a href="#phuong-an" className="btn !border-white/20 !bg-white/10 !text-white"><Icon name="swap" className="size-4" />Phương án A/B</a>

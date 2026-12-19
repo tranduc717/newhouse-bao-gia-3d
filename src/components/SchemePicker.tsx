@@ -3,7 +3,7 @@ import { colorSchemes, schemes, setScheme, useSchemeId, type SchemeItem } from '
 
 const dotsOf = (items: SchemeItem[]) => ['wallExt', 'accent', 'floor', 'frame'].map(m => items.find(i => i.mat.includes(m))?.hex ?? '#ccc');
 
-/** Chọn phương án phối màu (dùng chung mọi trang 3D). compact = nằm trên khung 3D */
+/** Chọn phương án phối màu (ô màu). compact = dạng gọn trên ảnh */
 export default function SchemePicker({ compact = false }: { compact?: boolean }) {
   const cur = useSchemeId();
   return <div className={`flex gap-1.5 ${compact ? 'overflow-x-auto' : 'flex-wrap'}`}>
