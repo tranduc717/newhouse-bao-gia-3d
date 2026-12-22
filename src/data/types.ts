@@ -45,3 +45,9 @@ export interface Gallery {
   progress: { note: string; dir: string; w: number; h: number; widths: number[]; items: { stage: number; id: string }[]; done: string };
 }
 export interface Locations { note: string; partLabels: Record<string, string>; partLevels: Record<string, LevelKey[]>; map: Record<string, string[]> }
+
+// A10
+export interface PastProject { name: string; place: string; year: number; img?: string }
+export interface About { years: number | null; photo: { dir: string; id: string; w: number; h: number; widths: number[]; alt: string } | null; projects: PastProject[] }
+export interface LegalPart { h: string; t: string[] }
+export interface Legal { updatedAt: string; terms: LegalPart[]; privacy: LegalPart[] }

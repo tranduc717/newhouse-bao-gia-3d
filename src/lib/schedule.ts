@@ -1,29 +1,46 @@
 import { useSyncExternalStore } from 'react';
 import { milestones, paymentStages, project, schedule, tasks } from '../data/project';
 import type { ScheduleTask } from '../data/types';
+import { addDays, dateOfWorkDay, diffDays, inBreak, tetBreaks, type TetBreak } from './calendar.mjs';
 import { vatAmount, vatRateAt } from './vat';
 
 /* ───────── Ngày (ISO yyyy-mm-dd, tính theo UTC để không lệch múi giờ) */
 const toUtc = (iso: string) => { const [y, m, d] = iso.split('-').map(Number); return Date.UTC(y, m - 1, d); };
-export const addDays = (iso: string, n: number) => new Date(toUtc(iso) + n * 864e5).toISOString().slice(0, 10);
-export const diffDays = (a: string, b: string) => Math.round((toUtc(b) - toUtc(a)) / 864e5);
-/** ngày thứ n của công trình (ngày khởi công = ngày 1) → ISO */
-export const dateOfDay = (start: string, day: number) => addDays(start, day - 1);
+export { addDays, diffDays, inBreak };
+export type { TetBreak };
+/** Ngày thi công thứ n (ngày khởi công = 1) → ISO, bỏ qua dải nghỉ Tết đang chọn */
+export const dateOfDay = (start: string, day: number, breaks: TetBreak[] = currentBreaks) => dateOfWorkDay(start, day, breaks);
+/** Thứ tự ngày LỊCH kể từ khởi công (để vẽ Gantt) của ngày thi công thứ n */
+export const calDay = (start: string, day: number) => diffDays(start, dateOfDay(start, day)) + 1;
 export const isIsoDate = (s: string) => /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(toUtc(s));
 export const todayIso = () => { const d = new Date(); return new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())).toISOString().slice(0, 10); };
 export const addMonths = (iso: string, n: number) => { const [y, m, d] = iso.split('-').map(Number); const dt = new Date(Date.UTC(y, m - 1 + n, d)); return dt.toISOString().slice(0, 10); };
 
-/* ───────── Ngày khởi công: mặc định trong project.json, người xem đổi được (nhớ trong trình duyệt nếu được) */
-const KEY = 'newhouse.startDate';
+/* ───────── Ngày khởi công + số ngày nghỉ Tết: mặc định trong project.json, người xem đổi được (nhớ trong trình duyệt nếu được) */
+const KEY = 'newhouse.startDate', KEY_TET = 'newhouse.tetDays';
+export const TET_MAX = 30;
+const load = <T,>(key: string, parse: (v: string) => T | null, def: T): T => { try { const v = localStorage.getItem(key); const x = v === null ? null : parse(v); return x === null ? def : x; } catch { return def; } };
+const save = (key: string, v: string, isDef: boolean) => { try { if (isDef) localStorage.removeItem(key); else localStorage.setItem(key, v); } catch { /* không có storage */ } };
+const okTet = (n: number) => Number.isInteger(n) && n >= 0 && n <= TET_MAX;
+export interface SiteCalendar { start: string; tetDays: number; breaks: TetBreak[] }
+const make = (start: string, tetDays: number): SiteCalendar => ({ start, tetDays, breaks: tetBreaks(schedule.tetDates, tetDays) });
+const DEFAULT_CAL = make(schedule.startDateDefault, schedule.tetBreakDays);
 const listeners = new Set<() => void>();
-let current: string = (() => { try { const v = localStorage.getItem(KEY); if (v && isIsoDate(v)) return v; } catch { /* không có storage */ } return schedule.startDateDefault; })();
+let cal: SiteCalendar = make(load(KEY, v => (isIsoDate(v) ? v : null), schedule.startDateDefault), load(KEY_TET, v => (okTet(Number(v)) ? Number(v) : null), schedule.tetBreakDays));
+let currentBreaks: TetBreak[] = cal.breaks;
+const update = (c: SiteCalendar) => { cal = c; currentBreaks = c.breaks; listeners.forEach(l => l()); };
 export function setStartDate(iso: string) {
   if (!isIsoDate(iso)) return;
-  current = iso;
-  try { if (iso === schedule.startDateDefault) localStorage.removeItem(KEY); else localStorage.setItem(KEY, iso); } catch { /* bỏ qua */ }
-  listeners.forEach(l => l());
+  save(KEY, iso, iso === schedule.startDateDefault); update(make(iso, cal.tetDays));
 }
-export const useStartDate = () => useSyncExternalStore(cb => { listeners.add(cb); return () => listeners.delete(cb); }, () => current, () => schedule.startDateDefault);
+export function setTetDays(n: number) {
+  if (!okTet(n)) return;
+  save(KEY_TET, String(n), n === schedule.tetBreakDays); update(make(cal.start, n));
+}
+/** Lịch đang xem (khởi công + nghỉ Tết). Đối tượng mới mỗi lần đổi → dùng làm phụ thuộc của useMemo */
+export const useCalendar = () => useSyncExternalStore(cb => { listeners.add(cb); return () => listeners.delete(cb); }, () => cal, () => DEFAULT_CAL);
+/** Dải nghỉ Tết rơi vào thời gian thi công (null nếu không vướng) */
+export const breakDuring = (c: SiteCalendar) => c.breaks.find(b => b.to >= c.start && b.from <= dateOfDay(c.start, schedule.durationDays, c.breaks)) ?? null;
 
 /* ───────── Công việc ↔ đợt */
 export const stageOfTask = (t: ScheduleTask) => milestones.find(m => m.day >= t.end)?.stage ?? milestones.length;
@@ -59,6 +76,7 @@ export function scheduleIssues(): string[] {
   const out: string[] = [];
   if (schedule.durationDays !== project.contract.durationDays) out.push('Thời gian ≠ hợp đồng');
   if (milestones.at(-1)?.day !== schedule.durationDays) out.push('Mốc cuối ≠ ngày bàn giao');
+  for (const m of milestones) if (inBreak(dateOfDay(cal.start, m.day), cal.breaks)) out.push(`Mốc đợt ${m.stage} rơi vào nghỉ Tết`);
   const pp = paymentPlan(schedule.startDateDefault);
   if (pp.base !== project.paymentSchedule.base) out.push(`Σ đợt + giữ lại ${pp.base} ≠ ${project.paymentSchedule.base}`);
   return out;

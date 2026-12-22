@@ -1,41 +1,98 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 @import "@fontsource/be-vietnam-pro/400.css";
 @import "@fontsource/be-vietnam-pro/500.css";
 @import "@fontsource/be-vietnam-pro/600.css";
 @import "@fontsource/be-vietnam-pro/700.css";
+@import "@fontsource/be-vietnam-pro/800.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "./theme.css";
+@import "./print.css";
 
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
 @theme {
   --color-navy: #1F3A5F;
-  --color-navy-700: #18304f;
   --color-brick: #C8553D;
-  --color-brick-deep: #B04A33; /* nút chữ trắng — tương phản 5,4:1 (T1) */
-  --color-beige: #F2E8DA;
-  --color-paper: #FBF8F3;
-  --color-ink: #1d232b;
+  --color-brick-deep: #B04A33;
+  --color-beige: #EBE2D2;
+  --color-paper: #F4EEE3;
+  --color-ink: #14263F;
+  --color-ink-2: #3A4A5E;
+  --color-ink-3: #4F5D70;
   --font-sans: "Be Vietnam Pro", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  /* bản vẽ: góc vuông, không bóng */
+  --radius-xs: 0; --radius-sm: 0; --radius-md: 0; --radius-lg: 0; --radius-xl: 0; --radius-2xl: 0; --radius-3xl: 0;
+  --shadow-xs: 0 0 #0000; --shadow-sm: 0 0 #0000; --shadow-md: 0 0 #0000;
 }
 
+:root { --hh: 61px; }                 /* chiều cao thanh đầu trang (cho khối dính bên dưới) */
+@media (min-width: 64rem) { :root { --hh: 73px; } }
 html, body, #root { height: 100%; }
-body { @apply bg-paper text-ink antialiased; -webkit-tap-highlight-color: transparent; }
+html { scroll-padding-top: calc(var(--hh) + 12px); }
+body { @apply text-ink antialiased; background-color: var(--background); -webkit-tap-highlight-color: transparent; }
+/* giấy kẻ ô: lưới lớn 120 px, lưới nhỏ 24 px */
+.paper {
+  background-image:
+    linear-gradient(rgb(31 58 95 / .07) 1px, transparent 1px), linear-gradient(90deg, rgb(31 58 95 / .07) 1px, transparent 1px),
+    linear-gradient(rgb(31 58 95 / .035) 1px, transparent 1px), linear-gradient(90deg, rgb(31 58 95 / .035) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+}
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
 .num { font-variant-numeric: tabular-nums; }
-.grid-bubble { display:inline-grid; place-items:center; width:22px; height:22px; border-radius:999px; background:#fff; border:1.5px solid #1F3A5F; color:#1F3A5F; font: 600 11px "Be Vietnam Pro", sans-serif; }
-.level-tag { background:#1F3A5F; color:#fff; border-radius:4px; padding:1px 5px; font: 500 10px "Be Vietnam Pro", sans-serif; white-space:nowrap; }
-.chip { @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium; }
-.btn { @apply inline-flex items-center gap-1.5 rounded-lg border border-navy/15 bg-white px-3 py-1.5 text-sm font-medium text-navy shadow-sm transition active:scale-[.98]; }
-.btn-on { @apply border-navy bg-navy text-white; }
-.card { @apply rounded-2xl border border-navy/10 bg-white shadow-sm; }
-.input { @apply w-full rounded-lg border border-navy/15 bg-white px-3 py-2 text-sm text-navy outline-none focus:border-brick focus:ring-2 focus:ring-brick/20; }
-.doc { @apply text-[13px] leading-relaxed text-ink; }
-.doc table { @apply my-2 w-full border-collapse text-[12px]; }
-.doc th, .doc td { @apply border border-navy/15 px-1.5 py-1 align-top; }
-.doc th { @apply bg-beige/50 text-left font-semibold; }
-.doc blockquote { @apply my-1 border-l-2 border-navy/10 pl-3; }
-.doc p { @apply my-1.5; }
 
-/* ───────── T1: độ tương phản chữ (WCAG AA ≥ 4,5:1) — lớp ngoài @layer nên đè tiện ích Tailwind.
-   Chữ nhạt navy/40–70 → 75% (≥ 4,8:1 trên nền trắng, giấy, be); chữ đỏ gạch dùng tông đậm (6:1);
-   nền đỏ gạch có chữ trắng đậm thêm một chút (5,4:1). Biểu tượng navy/30–35 giữ nguyên (trang trí). */
-.text-navy\/40, .text-navy\/45, .text-navy\/50, .text-navy\/55, .text-navy\/60, .text-navy\/65, .text-navy\/70 { color: color-mix(in oklab, var(--color-navy) 75%, transparent); }
-.text-brick { color: #A8432D; }
+@layer components {
+  .label-mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; color: var(--muted-foreground); }
+  .card { @apply border border-navy/70 bg-card; }
+  /* .btn / .chip = cùng kiểu với components/ui/button (outline, sm) và badge — các trang A4–A9 còn dùng lớp này */
+  .chip { @apply inline-flex items-center gap-1 px-2 py-0.5 text-[12px] font-medium; }
+  .btn { @apply inline-flex items-center gap-1.5 border border-navy bg-card px-3 py-2 text-sm font-semibold text-navy transition-colors hover:bg-muted; }
+  .btn-on { @apply bg-navy text-primary-foreground hover:bg-navy/90; }
+  .input { @apply w-full border border-input bg-card px-3 py-2.5 text-base text-navy outline-none focus:border-brick focus:ring-2 focus:ring-brick/25 md:text-sm; }
+  .doc { @apply text-[14px] leading-relaxed text-ink; }
+  .doc table { @apply my-2 w-full border-collapse text-[13px]; }
+  .doc th, .doc td { @apply border border-navy/25 px-1.5 py-1 align-top; }
+  .doc th { @apply bg-beige/60 text-left font-semibold; }
+  .doc blockquote { @apply my-1 border border-navy/20 px-3; }
+  .doc p { @apply my-1.5; }
+}
+
+/* đường kích thước: vạch chéo hai đầu */
+.dim { position: relative; height: 1px; background: #1F3A5F; transform-origin: left center; animation: draw .9s ease-out both; }
+.dim::before, .dim::after { content: ""; position: absolute; top: -6px; width: 1px; height: 13px; background: #1F3A5F; transform: rotate(45deg); }
+.dim::before { left: 0; } .dim::after { right: 0; }
+@keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.hatch { background: repeating-linear-gradient(45deg, #C8553D 0 6px, #D9775F 6px 12px); }
+.hatch-tet { background: repeating-linear-gradient(45deg, rgb(200 85 61 / .28) 0 3px, rgb(200 85 61 / .07) 3px 8px); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* ───────── T1: độ tương phản chữ (WCAG AA ≥ 4,5:1) — lớp ngoài @layer nên đè tiện ích Tailwind. */
+.text-navy\/40, .text-navy\/45, .text-navy\/50, .text-navy\/55, .text-navy\/60, .text-navy\/65, .text-navy\/70, .text-navy\/75 { color: #4F5D70; }
+.text-navy\/80, .text-navy\/85 { color: #3A4A5E; }
+.text-brick { color: #A8432E; }
 .bg-brick { background-color: var(--color-brick-deep); }
-.text-beige\/50, .text-beige\/60, .text-beige\/70 { color: color-mix(in oklab, var(--color-beige) 82%, transparent); }

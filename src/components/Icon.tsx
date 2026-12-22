@@ -15,6 +15,7 @@ const P: Record<string, string> = {
   phone: 'M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z',
   chevron: 'M9 6l6 6-6 6',
   eye: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zm10 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  download: 'M12 3v12m0 0l-5-5m5 5l5-5M4 20h16',
   close: 'M6 6l12 12M18 6L6 18',
   check: 'M5 12l5 5 9-10',
   warn: 'M12 3l10 18H2zM12 10v5m0 3v.01',

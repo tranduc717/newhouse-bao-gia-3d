@@ -1,0 +1,26 @@
+/* Theme NEW HOUSE — biến shadcn/ui (định dạng tweakcn: dán khối :root vào tweakcn.com để chỉnh) */
+:root {
+  --background: #F4EEE3;          /* giấy */
+  --foreground: #14263F;          /* mực navy đậm */
+  --card: #FBF8F2;                /* khối nổi */
+  --card-foreground: #14263F;
+  --popover: #FBF8F2;
+  --popover-foreground: #14263F;
+  --primary: #1F3A5F;             /* navy thương hiệu */
+  --primary-foreground: #F4EEE3;
+  --secondary: #EBE2D2;
+  --secondary-foreground: #1F3A5F;
+  --muted: #EFE7D9;
+  --muted-foreground: #4F5D70;
+  --accent: #EFE7D9;
+  --accent-foreground: #1F3A5F;
+  --brand: #B04A33;               /* nền đỏ gạch có chữ trắng (5,4:1) */
+  --brand-foreground: #FFFFFF;
+  --destructive: #B3261E;
+  --border: rgb(31 58 95 / .28);
+  --input: rgb(31 58 95 / .45);
+  --ring: #C8553D;
+  --radius: 0rem;
+  --font-sans: "Be Vietnam Pro", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}

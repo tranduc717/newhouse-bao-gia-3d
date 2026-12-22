@@ -9,6 +9,9 @@ import { go } from '../lib/router';
 import { evaluate, useChoices } from '../lib/choices';
 import { vatSchedule } from '../data/project';
 import Icon from '../components/Icon';
+import { PageHead } from '../components/Ui';
+import PrintButton from '../print/PrintButton';
+import { DuToanDoc } from '../print/docs';
 import VatEstimate from '../components/VatEstimate';
 import NormEstimate from '../components/NormEstimate';
 import { quantityUpdate } from '../data/project';
@@ -36,18 +39,12 @@ export default function EstimatePage() {
 
   return <div>
     {/* ───── Bảng */}
-    <div className="space-y-3 p-3 sm:p-6">
-      <header className="flex flex-wrap items-end justify-between gap-2">
-        <div>
-          <h1 className="text-xl font-bold text-navy">Dự toán chi tiết</h1>
-          <p className="text-xs text-navy/60">{check.lines} dòng · 6 mục A–F · chạm dòng để xem vị trí, mở mặt bằng tầng</p>
-        </div>
-        <span className={`chip ${check.ok ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'}`}>{check.ok ? '✓ Cộng lại khớp từng dòng, tiểu mục, tổng' : `⚠ ${check.issues.join('; ')}`}</span>
-      </header>
+    <div className="space-y-3 px-4 py-6 sm:px-8 sm:py-10">
+      <PageHead title="Dự toán chi tiết" sub={`${check.lines} dòng, 6 mục A–F. Chạm một dòng để xem vị trí và mở mặt bằng tầng.`} ok={check.ok} okText="Cộng lại khớp từng dòng, tiểu mục, tổng" issues={check.issues} right={<PrintButton file="Du toan chi tiet" Doc={DuToanDoc} />} />
 
       <div className="flex flex-wrap items-center gap-1.5">
         {([['all', 'Tất cả'], ['kl', 'KL theo bản vẽ'], ['ab', 'Có phương án A/B'], ['hl', 'Điểm nhấn'], ['vt', 'Có vị trí']] as [Filter, string][]).map(([f, l]) =>
-          <button key={f} onClick={() => setFilter(f)} className={`chip border ${filter === f ? 'border-navy bg-navy text-white' : 'border-navy/15 bg-white text-navy'}`}>{l}</button>)}
+          <button key={f} onClick={() => setFilter(f)} className={`chip border ${filter === f ? 'border-navy bg-navy text-white' : 'border-navy/35 bg-card text-navy'}`}>{l}</button>)}
         <span className="flex-1" />
         <button className="text-xs font-medium text-brick" onClick={() => setOpen(o => o.size === sections.length ? new Set() : new Set(sections.map(s => s.code)))}>{open.size === sections.length ? 'Gập tất cả' : 'Mở tất cả'}</button>
       </div>
@@ -73,7 +70,7 @@ function PlanModal({ plan, onClose, onLevel }: { plan: { code: string; lv: Level
       <div className="text-sm text-navy/80">Vị trí: <b className="text-navy">{w.text}</b></div>
       {w.levels.length > 1 && <div className="flex flex-wrap gap-1.5">{w.levels.map(lv => <button key={lv} className={`btn !py-1 text-xs ${lv === plan.lv ? 'btn-on' : ''}`} onClick={() => onLevel(lv)}>{LEVEL_NAME[lv]}</button>)}</div>}
       <PlanFigure it={it} highlight={w.rooms.length ? w.rooms : undefined} eager />
-      {!w.rooms.some(r => it.level && r.startsWith(it.level.toLowerCase())) && <p className="text-[11px] text-navy/60">Hạng mục theo bộ phận ({w.text}) — xem vị trí trên ảnh, số phòng để tham chiếu.</p>}
+      {!w.rooms.some(r => it.level && r.startsWith(it.level.toLowerCase())) && <p className="text-[12px] text-navy/60">Hạng mục theo bộ phận ({w.text}) — xem vị trí trên ảnh, số phòng để tham chiếu.</p>}
     </div>}
   </Modal>;
 }
@@ -81,10 +78,10 @@ function PlanModal({ plan, onClose, onLevel }: { plan: { code: string; lv: Level
 /** Vị trí của dòng đang chọn + nút mở mặt bằng từng tầng */
 function WhereBox({ it, onPlan }: { it: EstimateItem; onPlan: OpenPlan }) {
   const w = whereOf(it.code);
-  if (!w) return <div className="px-4 py-2 text-[11px] text-navy/60 md:px-3">Dòng này không gắn vị trí riêng (thiết bị rời, vật liệu phụ hoặc khoản chung).</div>;
+  if (!w) return <div className="px-4 py-2 text-[12px] text-navy/60 md:px-3">Dòng này không gắn vị trí riêng (thiết bị rời, vật liệu phụ hoặc khoản chung).</div>;
   return <div className="flex flex-wrap items-center gap-1.5 bg-brick/[.06] px-4 py-2 text-xs md:px-3">
     <Icon name="pin" className="size-4 text-brick" /><span className="text-navy/80">Vị trí:</span><b className="mr-1 text-navy">{w.text}</b>
-    {w.levels.length ? w.levels.map(lv => <button key={lv} onClick={() => onPlan(it.code, lv)} className="chip border border-navy/20 bg-white text-navy"><Icon name="plan" className="size-3.5" />Xem mặt bằng {LEVEL_NAME[lv]}</button>)
+    {w.levels.length ? w.levels.map(lv => <button key={lv} onClick={() => onPlan(it.code, lv)} className="chip border border-navy/40 bg-card text-navy"><Icon name="plan" className="size-3.5" />Xem mặt bằng {LEVEL_NAME[lv]}</button>)
       : <span className="text-navy/60">(phần ngầm — không có ảnh mặt bằng)</span>}
   </div>;
 }
@@ -100,12 +97,12 @@ function Section({ s, open, onToggle, selected, onPick, filter, onPlan }: { s: E
       <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-navy text-sm font-bold text-white">{s.code}</span>
       <span className="min-w-0 flex-1">
         <span className="block font-semibold text-navy">{s.name}</span>
-        <span className="block text-[11px] text-navy/60">{filter === 'all' ? `${count} dòng` : `${shown}/${count} dòng`}{s.note ? ` · ${s.note}` : ''}{!inc && ' · miễn phí, không cộng vào tổng'}</span>
+        <span className="block text-[12px] text-navy/60">{filter === 'all' ? `${count} dòng` : `${shown}/${count} dòng`}{s.note ? ` · ${s.note}` : ''}{!inc && ' · miễn phí, không cộng vào tổng'}</span>
       </span>
-      <span className={`num text-right text-sm font-semibold ${inc ? 'text-navy' : 'text-navy/40 line-through'}`}>{vnd(s.subtotal)}<span className="block text-[10px] font-normal text-navy/50 no-underline sm:hidden">{trieu(s.subtotal)}</span></span>
+      <span className={`num text-right text-sm font-semibold ${inc ? 'text-navy' : 'text-navy/40 line-through'}`}>{vnd(s.subtotal)}<span className="block text-[11px] font-normal text-navy/50 no-underline sm:hidden">{trieu(s.subtotal)}</span></span>
       <Icon name="chevron" className={`size-4 shrink-0 text-navy/50 transition ${open ? 'rotate-90' : ''}`} />
     </button>
-    {open && <div className="border-t border-navy/10">
+    {open && <div className="border-t border-navy/25">
       {blocks.map((b, bi) => {
         const items = b.items.filter(i => passes(i, filter));
         if (!items.length) return null;
@@ -113,17 +110,17 @@ function Section({ s, open, onToggle, selected, onPick, filter, onPlan }: { s: E
           {b.head && <div className="flex items-baseline justify-between gap-2 bg-beige/60 px-4 py-1.5 text-xs font-semibold text-navy"><span>{b.head.code} · {b.head.name}</span><span className="num whitespace-nowrap">{vnd(b.head.subtotal)}</span></div>}
           {/* bảng (≥ md) */}
           <table className="hidden w-full text-sm md:table">
-            <thead className="text-[11px] text-navy/50"><tr className="border-b border-navy/5">
+            <thead className="text-[12px] text-navy/50"><tr className="border-b border-navy/15">
               <th className="w-16 px-3 py-1.5 text-left font-medium">Mã</th><th className="px-2 py-1.5 text-left font-medium">Hạng mục</th>
               <th className="w-24 px-2 py-1.5 text-right font-medium">Khối lượng</th><th className="w-24 px-2 py-1.5 text-right font-medium">Đơn giá</th>
               <th className="w-28 px-3 py-1.5 text-right font-medium">Thành tiền</th></tr></thead>
             <tbody>{items.map(it => <Fragment key={it.code}><Row it={it} sel={selected === it.code} onPick={onPick} inc={inc} />{selected === it.code && <tr><td colSpan={5} className="p-0"><WhereBox it={it} onPlan={onPlan} /></td></tr>}</Fragment>)}</tbody>
           </table>
           {/* thẻ (điện thoại) */}
-          <div className="divide-y divide-navy/5 md:hidden">{items.map(it => <Fragment key={it.code}><CardRow it={it} sel={selected === it.code} onPick={onPick} inc={inc} />{selected === it.code && <WhereBox it={it} onPlan={onPlan} />}</Fragment>)}</div>
+          <div className="divide-y divide-navy/15 md:hidden">{items.map(it => <Fragment key={it.code}><CardRow it={it} sel={selected === it.code} onPick={onPick} inc={inc} />{selected === it.code && <WhereBox it={it} onPlan={onPlan} />}</Fragment>)}</div>
         </div>;
       })}
-      {s.items?.[0]?.normReference && <div className="border-t border-navy/10 bg-beige/40 px-4 py-2 text-xs text-navy/80">
+      {s.items?.[0]?.normReference && <div className="border-t border-navy/25 bg-beige/40 px-4 py-2 text-xs text-navy/80">
         Tham khảo: {s.items[0].normReference.label} ≈ <b className="num">{trieu(s.items[0].normReference.amount_approx)}</b> — NEW HOUSE miễn phí khi nhận thi công.
       </div>}
     </div>}
@@ -133,12 +130,12 @@ function Section({ s, open, onToggle, selected, onPick, filter, onPlan }: { s: E
 function Extra({ it }: { it: EstimateItem }) {
   const ch = choiceOf(it);
   return <>
-    {it.material && <div className="mt-0.5 text-[11px] text-navy/60">{it.material}</div>}
+    {it.material && <div className="mt-0.5 text-[12px] text-navy/60">{it.material}</div>}
     {it.qtyContract !== undefined && it.qty !== it.qtyContract && <div className="mt-1"><span className="chip bg-amber-50 text-amber-800">KL theo bản vẽ · HĐ {num(it.qtyContract, 2)} {unitLabel(it.unit)} <span className="num">({signed(it.amount - (it.amountContract ?? it.amount))})</span></span></div>}
-    {it.qtyNote && <div className="mt-0.5 text-[11px] italic text-navy/50">{it.qtyNote}</div>}
+    {it.qtyNote && <div className="mt-0.5 text-[12px] italic text-navy/50">{it.qtyNote}</div>}
     {ch && <AbChips ch={ch} />}
     {it.addedAt && <div className="mt-1"><span className="chip bg-amber-50 text-amber-800">Đã vào giá từ {ddmmyyyy(it.addedAt)}</span></div>}
-    {it.note && !it.addedAt && <div className="mt-0.5 text-[11px] italic text-navy/50">{it.note}</div>}
+    {it.note && !it.addedAt && <div className="mt-0.5 text-[12px] italic text-navy/50">{it.note}</div>}
   </>;
 }
 
@@ -147,16 +144,16 @@ function AbChips({ ch }: { ch: ChoiceItem }) {
   const s = useChoices();
   const side = s.side[ch.id], q = ch.quotes[s.quote[ch.id]];
   const open = (e: React.SyntheticEvent) => { e.stopPropagation(); e.preventDefault(); go(`phuong-an?ab=${ch.id}`); };
-  return <div className="mt-1 flex flex-wrap items-center gap-1 text-[11px]">
-    <span role="link" tabIndex={0} onClick={open} onKeyDown={e => { if (e.key === 'Enter') open(e); }} className={`chip cursor-pointer ${side === 'A' ? 'bg-navy text-white' : 'border border-navy/25 text-navy/70'}`}>A · {ch.optionA.label}</span>
-    <span role="link" tabIndex={0} onClick={open} onKeyDown={e => { if (e.key === 'Enter') open(e); }} className={`chip cursor-pointer ${side === 'B' ? 'bg-brick text-white' : 'border border-dashed border-navy/30 text-navy/70'}`}>B · {side === 'B' ? `báo giá ${s.quote[ch.id] + 1}` : `${ch.quotes.length} báo giá`} <span className="num">{signedTr(side === 'B' ? q.delta : ch.optionB.delta ?? 0)}</span></span>
+  return <div className="mt-1 flex flex-wrap items-center gap-1 text-[12px]">
+    <span role="link" tabIndex={0} onClick={open} onKeyDown={e => { if (e.key === 'Enter') open(e); }} className={`chip cursor-pointer ${side === 'A' ? 'bg-navy text-white' : 'border border-navy/45 text-navy/70'}`}>A · {ch.optionA.label}</span>
+    <span role="link" tabIndex={0} onClick={open} onKeyDown={e => { if (e.key === 'Enter') open(e); }} className={`chip cursor-pointer ${side === 'B' ? 'bg-brick text-white' : 'border border-dashed border-navy/50 text-navy/70'}`}>B · {side === 'B' ? `báo giá ${s.quote[ch.id] + 1}` : `${ch.quotes.length} báo giá`} <span className="num">{signedTr(side === 'B' ? q.delta : ch.optionB.delta ?? 0)}</span></span>
     <span role="link" tabIndex={0} onClick={open} onKeyDown={e => { if (e.key === 'Enter') open(e); }} className="cursor-pointer font-medium text-brick">So sánh →</span>
   </div>;
 }
 
 function Row({ it, sel, onPick, inc }: { it: EstimateItem; sel: boolean; onPick: (c: string) => void; inc: boolean }) {
   const has3d = !!locations.map[it.code];
-  return <tr onClick={() => onPick(it.code)} className={`cursor-pointer border-b border-navy/5 align-top transition last:border-0 ${sel ? 'bg-brick/10' : it.kind === 'adjust' ? 'bg-amber-50/60' : 'hover:bg-beige/40'} ${it.amount === 0 ? 'text-navy/75' : ''}`}>
+  return <tr onClick={() => onPick(it.code)} className={`cursor-pointer border-b border-navy/15 align-top transition last:border-0 ${sel ? 'bg-brick/10' : it.kind === 'adjust' ? 'bg-amber-50/60' : 'hover:bg-beige/40'} ${it.amount === 0 ? 'text-navy/75' : ''}`}>
     <td className="px-3 py-2 text-xs font-semibold text-navy"><span className="flex items-center gap-1">{it.highlighted && <span className="size-1.5 rounded-full bg-brick" title="Điểm nhấn" />}{it.code}</span></td>
     <td className="px-2 py-2"><div className="flex items-start gap-1.5"><span className="flex-1 text-navy">{it.name}</span>{has3d && <Icon name="pin" className={`mt-0.5 size-4 shrink-0 ${sel ? 'text-brick' : 'text-navy/35'}`} />}</div><Extra it={it} /></td>
     <td className="num px-2 py-2 text-right text-xs whitespace-nowrap">{qtyText(it)}</td>
@@ -169,13 +166,13 @@ function CardRow({ it, sel, onPick, inc }: { it: EstimateItem; sel: boolean; onP
   const has3d = !!locations.map[it.code];
   return <button onClick={() => onPick(it.code)} className={`block w-full px-4 py-3 text-left transition ${sel ? 'bg-brick/10' : it.kind === 'adjust' ? 'bg-amber-50/60' : 'active:bg-beige/50'} ${it.amount === 0 ? 'bg-navy/[.02]' : ''}`}>
     <div className="flex items-start gap-2">
-      <span className="mt-0.5 w-12 shrink-0 text-[11px] font-semibold text-navy">{it.code}{it.highlighted && <span className="ml-1 inline-block size-1.5 rounded-full bg-brick align-middle" />}</span>
+      <span className="mt-0.5 w-12 shrink-0 text-[12px] font-semibold text-navy">{it.code}{it.highlighted && <span className="ml-1 inline-block size-1.5 rounded-full bg-brick align-middle" />}</span>
       <span className="min-w-0 flex-1 text-sm leading-snug text-navy">{it.name}</span>
       {has3d && <Icon name="pin" className={`size-4 shrink-0 ${sel ? 'text-brick' : 'text-navy/35'}`} />}
     </div>
     <div className="ml-14"><Extra it={it} />
       <div className="mt-1 flex items-baseline justify-between gap-2">
-        <span className="num text-[11px] text-navy/60">{qtyText(it)}{it.unit !== '%' && <> × {vnd(it.unitPrice)}</>}</span>
+        <span className="num text-[12px] text-navy/60">{qtyText(it)}{it.unit !== '%' && <> × {vnd(it.unitPrice)}</>}</span>
         <span className={`num text-sm font-semibold ${inc ? 'text-navy' : 'text-navy/40 line-through'}`}>{vnd(it.amount)}</span>
       </div>
     </div>

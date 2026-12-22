@@ -1,7 +1,8 @@
-import { lazy, Suspense, useEffect } from 'react';
+import { lazy, Suspense, useEffect, useRef } from 'react';
 import { useRoute } from './lib/router';
-import { MobileHeader, MobileNav, Sidebar } from './components/Nav';
-import RightPanel from './components/RightPanel';
+import { LazyMotion, domAnimation, useReducedMotion } from 'motion/react';
+import * as m from 'motion/react-m';
+import { Header, MobileNav } from './components/Nav';
 import Footer from './components/Footer';
 import Overview from './pages/Overview';
 import Placeholder from './pages/Placeholder';
@@ -18,30 +19,36 @@ const ContractsPage = lazy(() => import('./pages/ContractsPage'));
 const MaterialsPage = lazy(() => import('./pages/MaterialsPage'));
 const WarrantyPage = lazy(() => import('./pages/WarrantyPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
+const LegalPage = lazy(() => import('./pages/LegalPage'));
 
 const PAGES: Record<string, React.ComponentType> = {
   '': Overview, 'sa-ban': SaBanPage, 'mo-hinh-3d': SaBanPage, 'du-toan': EstimatePage, 'tien-do': SchedulePage, 'phuong-an': ChoicesPage,
   'cong-trinh': SitePage, 'ho-so': DesignPage, 'xin-phep': PermitPage, 'hop-dong': ContractsPage, 'vat-tu': MaterialsPage,
-  'bao-hanh': WarrantyPage, 'lien-he': ContactPage,
+  'bao-hanh': WarrantyPage, 'lien-he': ContactPage, 'dieu-khoan': LegalPage,
 };
-/** Trang rộng: không có cột phải, nội dung tràn hết bề ngang */
-const WIDE = new Set(['sa-ban', 'mo-hinh-3d', 'tien-do', 'phuong-an', 'hop-dong']);
 
 export default function App() {
   const route = useRoute();
-  useEffect(() => { if (route === 'mo-hinh-3d') { window.location.replace('#sa-ban'); return; } window.scrollTo(0, 0); const m = MENU.find(x => x.path === route); document.title = `${m?.label ?? 'NEW HOUSE'} · NEW HOUSE báo giá xây nhà`; }, [route]);
-  const wide = WIDE.has(route);
+  const still = useReducedMotion();
+  const first = useRef(true);
+  useEffect(() => {
+    if (route === 'mo-hinh-3d') { window.location.replace('#sa-ban'); return; }
+    first.current = false; window.scrollTo(0, 0);
+    const it = MENU.find(x => x.path === route);
+    document.title = `${it?.label ?? (route === 'dieu-khoan' ? 'Điều khoản và bảo mật' : 'NEW HOUSE')} · NEW HOUSE báo giá xây nhà`;
+  }, [route]);
   const Page = PAGES[route];
-  return <div className="flex min-h-dvh">
-    <Sidebar route={route} />
-    <div className="flex min-w-0 flex-1 flex-col pb-16 lg:pb-0">
-      <MobileHeader />
-      <main className={`flex-1 ${wide ? '' : 'mx-auto w-full max-w-5xl'}`}>
-        <Suspense fallback={<div className="grid min-h-dvh place-items-center text-navy/60">Đang tải…</div>}>{Page ? <Page /> : <Placeholder route={route} />}</Suspense>
+  return <LazyMotion features={domAnimation} strict>
+    <div className="paper flex min-h-dvh flex-col pb-14 lg:pb-0">
+      <Header route={route} />
+      <main className="mx-auto w-full max-w-[1240px] flex-1">
+        <Suspense fallback={<div className="label-mono grid min-h-dvh place-items-center">Đang tải…</div>}>
+          {/* chuyển trang: chỉ mờ dần, không dịch chuyển; trang đầu hiện ngay */}
+          <m.div key={route} initial={first.current || still ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.25 }}>{Page ? <Page /> : <Placeholder route={route} />}</m.div>
+        </Suspense>
       </main>
       <Footer />
+      <MobileNav route={route} />
     </div>
-    {!wide && route !== 'lien-he' && <RightPanel />}
-    <MobileNav route={route} />
-  </div>;
+  </LazyMotion>;
 }

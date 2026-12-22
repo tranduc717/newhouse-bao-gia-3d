@@ -1,11 +1,11 @@
 import { useMemo } from 'react';
-import { paymentPlan, showVat, useStartDate } from '../lib/schedule';
+import { paymentPlan, showVat, useCalendar } from '../lib/schedule';
 import { ddmmyyyy, vnd } from '../lib/format';
 
 /** VAT dự kiến theo ngày hóa đơn từng đợt (settings.vat.showOnWeb). compact = cột phải. */
 export default function VatEstimate({ compact = false }: { compact?: boolean }) {
-  const start = useStartDate();
-  const plan = useMemo(() => paymentPlan(start), [start]);
+  const cal = useCalendar(), start = cal.start;
+  const plan = useMemo(() => paymentPlan(start), [cal]);
   if (!showVat) return null;
   const split = plan.vatSplit.map(v => `${v.rate}%`).join(' + ');
   if (compact) return <div className="text-xs text-navy/70">

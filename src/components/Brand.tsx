@@ -1,9 +1,9 @@
-export default function Brand({ light = false, small = false }: { light?: boolean; small?: boolean }) {
-  return <div className="flex items-center gap-2.5">
-    <img src={light ? 'brand/newhouse-icon-light.svg' : 'brand/newhouse-icon.svg'} alt="" className={small ? 'size-8' : 'size-10'} />
-    <div className="leading-tight">
-      <div className={`font-bold tracking-wide ${light ? 'text-beige' : 'text-navy'} ${small ? 'text-base' : 'text-lg'}`}>NEW <span className="text-brick">HOUSE</span></div>
-      <div className={`text-[11px] ${light ? 'text-beige/70' : 'text-navy/60'}`}>Thiết kế · Xây dựng</div>
-    </div>
-  </div>;
+export default function Brand({ small = false }: { small?: boolean }) {
+  return <span className="flex items-center gap-2.5 text-left">
+    <img src="brand/newhouse-icon.svg" alt="" width={40} height={40} className={small ? 'size-9' : 'size-10'} />
+    <span className="leading-tight">
+      <span className={`block font-extrabold tracking-[.06em] text-navy ${small ? 'text-base' : 'text-lg'}`}>NEW <span className="text-brick">HOUSE</span></span>
+      <span className="label-mono block !tracking-normal">Thiết kế · Xây dựng</span>
+    </span>
+  </span>;
 }

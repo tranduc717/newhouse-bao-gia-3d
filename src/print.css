@@ -1,0 +1,40 @@
+/* Trang in A4 (nút "Tải PDF"): khi #print-root có mặt thì chỉ in khối này */
+#print-root { display: none; }
+@page { size: A4 portrait; margin: 11mm 12mm 13mm; @bottom-right { content: "Trang " counter(page) "/" counter(pages); font: 8pt "IBM Plex Mono", monospace; color: #4F5D70; } }
+@media print {
+  html, body, #root { height: auto; }
+  body { background: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .paper { background-image: none; }
+  body:has(#print-root) > *:not(#print-root) { display: none !important; }
+  #print-root { display: block; color: #14263F; font: 9.5pt/1.45 "Be Vietnam Pro", sans-serif; }
+  #print-root table { width: 100%; border-collapse: collapse; }
+  #print-root .sheet > thead > tr > td { padding: 0 0 4mm; }
+  #print-root .sheet > tfoot > tr > td { padding: 3mm 0 0; }
+  #print-root .sheet > tbody > tr > td { padding: 0; }
+  #print-root .phead { display: flex; justify-content: space-between; align-items: center; gap: 8mm; border-bottom: 1.5pt solid #1F3A5F; padding-bottom: 2.5mm; }
+  #print-root .pbrand { display: flex; align-items: center; gap: 3mm; font-weight: 800; font-size: 13pt; letter-spacing: .05em; color: #1F3A5F; line-height: 1.15; }
+  #print-root .pbrand img { width: 12mm; height: 12mm; }
+  #print-root .pbrand small, #print-root .mono { font: 7.5pt/1.4 "IBM Plex Mono", monospace; letter-spacing: 0; color: #4F5D70; }
+  #print-root .pfoot { border-top: .75pt solid #1F3A5F; padding-top: 1.5mm; font: 7.5pt "IBM Plex Mono", monospace; color: #4F5D70; }
+  #print-root h1 { font-size: 18pt; font-weight: 800; line-height: 1.2; margin: 0 0 3mm; }
+  #print-root h2 { font-size: 11pt; font-weight: 700; color: #1F3A5F; margin: 5mm 0 1.5mm; break-after: avoid; }
+  #print-root p { margin: 1.5mm 0; }
+  #print-root .tb { display: grid; grid-template-columns: repeat(3, 1fr); border: 1pt solid #1F3A5F; margin-bottom: 3mm; }
+  #print-root .tb > div { padding: 1.5mm 2.5mm; border-right: .5pt solid #1F3A5F; border-bottom: .5pt solid #1F3A5F; font-weight: 600; }
+  #print-root .tb .mono { display: block; text-transform: uppercase; font-weight: 400; }
+  #print-root .pt th { background: #1F3A5F; color: #fff; font-size: 8pt; font-weight: 600; text-align: left; padding: 1.2mm 1.6mm; border: .5pt solid #1F3A5F; }
+  #print-root .pt td { border: .5pt solid #A9B4C2; padding: 1.1mm 1.6mm; vertical-align: top; font-size: 8.5pt; line-height: 1.38; }
+  #print-root .pt tr { break-inside: avoid; }
+  #print-root .pt .sec td { background: #EBE2D2; font-weight: 700; color: #1F3A5F; break-after: avoid; }
+  #print-root .pt .sub td { background: #F7F2E9; font-weight: 600; }
+  #print-root .pt .tot td { border-top: 1.25pt solid #1F3A5F; font-weight: 700; }
+  #print-root .pt .r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  #print-root .pt th.r { white-space: normal; }
+  #print-root .pt i { display: block; font-size: 7.5pt; color: #4F5D70; font-style: normal; }
+  #print-root .hl { color: #A8432E; }
+  #print-root .sum { margin: 3mm 0 0 auto; width: 120mm; }
+  #print-root .sum td { padding: 1mm 0; border-bottom: .5pt dashed #A9B4C2; }
+  #print-root .sum td:last-child { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+  #print-root .sum .big td { border-bottom: 1.25pt solid #1F3A5F; font-size: 11.5pt; font-weight: 800; }
+  #print-root .note { font-size: 8pt; color: #3A4A5E; }
+}

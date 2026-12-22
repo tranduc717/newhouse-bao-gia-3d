@@ -13,13 +13,13 @@ export default function DesignPage() {
   const [q, setQ] = useState('');
   const hits = useMemo(() => { const n = norm(q.trim()); return n ? dd.sets.map(s => ({ ...s, sheets: s.sheets.filter(b => norm(`${b.no} ${b.name}`).includes(n)) })) : null; }, [q]);
   const sets = hits ?? dd.sets;
-  return <div className="space-y-4 p-3 sm:p-6">
+  return <div className="space-y-4 px-4 py-6 sm:px-8 sm:py-10">
     <PageHead title="Hồ sơ thiết kế" sub={`${dd.sets.length} bộ bản vẽ · ${total} bản vẽ · kiến trúc, kết cấu, điện nước, điều hòa, tín hiệu`} ok okText={`${total} bản vẽ trong danh mục`} />
 
     <section className="grid gap-3 sm:grid-cols-3">
-      <div className="card p-4"><div className="text-xs text-navy/60">Giá trị thiết kế (mục A dự toán)</div><div className="num mt-1 text-lg font-bold text-navy line-through decoration-brick/60">{vnd(dd.free.amount)}</div><div className="num text-[11px] text-navy/60">{dd.free.qty} m² × {vnd(dd.free.unitPrice)} · <b className="text-brick">{dd.free.text}</b></div></div>
-      <div className="card p-4"><div className="text-xs text-navy/60">Theo định mức nhà nước (tham khảo)</div><div className="num mt-1 text-lg font-bold text-navy">≈ {trieu(dd.normValue.amount)}</div><div className="text-[11px] text-navy/60">{dd.normValue.text}</div></div>
-      <div className="card p-4"><div className="text-xs text-navy/60">Thời gian thiết kế</div><div className="num mt-1 text-lg font-bold text-navy">10 + 20 ngày</div><div className="text-[11px] text-navy/60">phương án sơ bộ 10 ngày; bản vẽ thi công 20 ngày từ ngày chủ nhà duyệt phương án</div></div>
+      <div className="card p-4"><div className="text-xs text-navy/60">Giá trị thiết kế (mục A dự toán)</div><div className="num mt-1 text-lg font-bold text-navy line-through decoration-brick/60">{vnd(dd.free.amount)}</div><div className="num text-[12px] text-navy/60">{dd.free.qty} m² × {vnd(dd.free.unitPrice)} · <b className="text-brick">{dd.free.text}</b></div></div>
+      <div className="card p-4"><div className="text-xs text-navy/60">Theo định mức nhà nước (tham khảo)</div><div className="num mt-1 text-lg font-bold text-navy">≈ {trieu(dd.normValue.amount)}</div><div className="text-[12px] text-navy/60">{dd.normValue.text}</div></div>
+      <div className="card p-4"><div className="text-xs text-navy/60">Thời gian thiết kế</div><div className="num mt-1 text-lg font-bold text-navy">10 + 20 ngày</div><div className="text-[12px] text-navy/60">phương án sơ bộ 10 ngày; bản vẽ thi công 20 ngày từ ngày chủ nhà duyệt phương án</div></div>
     </section>
 
     <Card title="Sản phẩm thiết kế bàn giao" sub="Theo Phụ lục 4 HĐ chìa khóa trao tay (HĐ trọn gói, khoán thô: thiết kế bản vẽ thi công miễn phí)" right={<a href="#xin-phep" className="text-xs font-medium text-brick">Các bước xin phép →</a>}>
@@ -27,7 +27,7 @@ export default function DesignPage() {
         {dd.deliverables.map((d, i) => <li key={d.id} className="flex gap-3 rounded-xl bg-beige/40 p-3">
           <span className="grid size-7 shrink-0 place-items-center rounded-full bg-navy text-xs font-bold text-white">{i + 1}</span>
           <div className="min-w-0 flex-1 text-sm"><div className="text-navy">{d.name}</div>
-            <div className="mt-0.5 text-[11px] text-navy/60"><b className="num text-navy">{String(d.days).padStart(2, '0')} ngày</b> từ {d.from}{d.note ? ` · ${d.note}` : ''}</div></div>
+            <div className="mt-0.5 text-[12px] text-navy/60"><b className="num text-navy">{String(d.days).padStart(2, '0')} ngày</b> từ {d.from}{d.note ? ` · ${d.note}` : ''}</div></div>
         </li>)}
       </ol>
     </Card>
@@ -40,17 +40,17 @@ export default function DesignPage() {
       <div className="space-y-2">
         {sets.map(s => {
           const on = hits ? s.sheets.length > 0 : open === s.code;
-          return <div key={s.code} className="overflow-hidden rounded-xl border border-navy/10">
+          return <div key={s.code} className="overflow-hidden rounded-xl border border-navy/25">
             <button onClick={() => setOpen(o => (o === s.code ? null : s.code))} className="flex w-full items-center gap-3 px-3 py-2.5 text-left" aria-expanded={on}>
-              <span className="grid h-7 min-w-9 shrink-0 place-items-center rounded-md bg-navy px-1.5 text-[11px] font-bold text-white">{s.code}</span>
-              <span className="min-w-0 flex-1"><span className="block text-sm font-semibold text-navy">{s.name}</span><span className="block truncate text-[11px] text-navy/55">{s.file} · {s.sheets.length} bản vẽ{hits ? ' khớp' : ''}</span></span>
+              <span className="grid h-7 min-w-9 shrink-0 place-items-center rounded-md bg-navy px-1.5 text-[12px] font-bold text-white">{s.code}</span>
+              <span className="min-w-0 flex-1"><span className="block text-sm font-semibold text-navy">{s.name}</span><span className="block truncate text-[12px] text-navy/55">{s.file} · {s.sheets.length} bản vẽ{hits ? ' khớp' : ''}</span></span>
               <Icon name="chevron" className={`size-4 shrink-0 text-navy/50 transition ${on ? 'rotate-90' : ''}`} />
             </button>
-            {on && <ul className="divide-y divide-navy/5 border-t border-navy/10">
-              {s.sheets.map(b => <li key={b.no} className="flex items-baseline gap-2 px-3 py-1.5 text-[13px]">
-                <span className="num w-14 shrink-0 text-[11px] font-semibold text-navy">{b.no}</span>
+            {on && <ul className="divide-y divide-navy/15 border-t border-navy/25">
+              {s.sheets.map(b => <li key={b.no} className="flex items-baseline gap-2 px-3 py-1.5 text-[14px]">
+                <span className="num w-14 shrink-0 text-[12px] font-semibold text-navy">{b.no}</span>
                 <span className="min-w-0 flex-1 text-navy/85">{b.name}</span>
-                <span className="shrink-0 text-[10px] text-navy/45">{KIND[b.kind] ?? ''}{b.scale ? ` · ${b.scale}` : ''}</span>
+                <span className="shrink-0 text-[11px] text-navy/45">{KIND[b.kind] ?? ''}{b.scale ? ` · ${b.scale}` : ''}</span>
               </li>)}
             </ul>}
           </div>;
@@ -59,8 +59,8 @@ export default function DesignPage() {
     </Card>
 
     <Card title="Hồ sơ bàn giao khi hoàn thành">
-      <ul className="space-y-1 text-[13px] text-navy/85">{dd.handover.map(t => <li key={t} className="flex gap-2"><Icon name="check" className="mt-0.5 size-4 shrink-0 text-emerald-600" />{t}</li>)}</ul>
-      <p className="mt-2 text-[11px] text-navy/55">{dd.copyright}</p>
+      <ul className="space-y-1 text-[14px] text-navy/85">{dd.handover.map(t => <li key={t} className="flex gap-2"><Icon name="check" className="mt-0.5 size-4 shrink-0 text-emerald-600" />{t}</li>)}</ul>
+      <p className="mt-2 text-[12px] text-navy/55">{dd.copyright}</p>
     </Card>
   </div>;
 }

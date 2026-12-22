@@ -1,5 +1,6 @@
 // Kiểm cộng project.json: dòng, tiểu mục, tổng, HĐ, 9 đợt, vị trí dòng, tiến độ, A/B, phối màu, hồ sơ, xin phép, 4 HĐ (A7), việc 17 + dự toán định mức (D5)
 import fs from 'node:fs';
+import { addDays, dateOfWorkDay, diffDays, inBreak, tetBreaks } from '../src/lib/calendar.mjs';
 const p = JSON.parse(fs.readFileSync(new URL('../src/data/project.json', import.meta.url)));
 const errs = []; let lines = 0;
 const signedVN = n => (n > 0 ? '+' : '') + n.toLocaleString('vi-VN');
@@ -47,6 +48,41 @@ for (const t of sc.tasks) {
     if (!/^(room|part|level):/.test(base)) errs.push(`${t.id}: vùng ${k} sai cú pháp`); }
 }
 for (const s of ps.stages) if (!perStage[s.stage]) errs.push(`Đợt ${s.stage} không có công việc`);
+// ── A10: khởi công + nghỉ Tết — mốc không rơi vào dải Tết, đủ 135 ngày thi công, VAT theo ngày hóa đơn
+{
+  const iso = /^\d{4}-\d{2}-\d{2}$/;
+  if (!iso.test(sc.startDateDefault)) errs.push('schedule.startDateDefault sai dạng ngày');
+  if (sc.startDateDefault <= p.meta.updatedAt) errs.push(`Khởi công dự kiến ${sc.startDateDefault} đã qua (dữ liệu ngày ${p.meta.updatedAt})`);
+  if (!(Number.isInteger(sc.tetBreakDays) && sc.tetBreakDays >= 0 && sc.tetBreakDays <= 30)) errs.push(`schedule.tetBreakDays ${sc.tetBreakDays} sai`);
+  // Mùng 1 Tết (âm lịch VN, UTC+7): sóc 06/02/2027 22:56 · 26/01/2028 22:12 · 13/02/2029 17:31
+  const TET = { 2027: '2027-02-06', 2028: '2028-01-26', 2029: '2029-02-13' };
+  for (const [y, d] of Object.entries(TET)) if (!sc.tetDates.some(t => t.date === d)) errs.push(`tetDates thiếu mùng 1 năm ${y}: ${d}`);
+  const rateAt = d => p.settings.vat.schedule.find(v => d >= v.validFrom && (v.validTo === null || d <= v.validTo)).ratePercent;
+  let n = 0;
+  const test = (start, days) => {
+    n++; const br = tetBreaks(sc.tetDates, days); let prev = '';
+    for (const m of sc.milestones) { const d = dateOfWorkDay(start, m.day, br);
+      if (inBreak(d, br)) errs.push(`Khởi công ${start}, nghỉ ${days}: mốc đợt ${m.stage} (${d}) rơi vào nghỉ Tết`);
+      if (d <= prev) errs.push(`Khởi công ${start}, nghỉ ${days}: mốc đợt ${m.stage} không tăng dần`); prev = d; }
+    let work = 0; for (let d = start; d <= prev; d = addDays(d, 1)) if (!inBreak(d, br)) work++;
+    if (work !== sc.durationDays) errs.push(`Khởi công ${start}, nghỉ ${days}: ${work} ngày thi công ≠ ${sc.durationDays}`);
+  };
+  test(sc.startDateDefault, sc.tetBreakDays);
+  for (let d = '2026-12-01'; d <= '2028-12-31'; d = addDays(d, 3)) for (const k of [0, 7, sc.tetBreakDays, 14, 30]) test(d, k);
+  // mẫu tính tay: 04/01/2027, nghỉ 10 ngày (03–12/02) → đợt 3 (ngày 38) = 20/02, bàn giao 28/05/2027
+  const b10 = tetBreaks(sc.tetDates, 10);
+  if (b10[0].from !== '2027-02-03' || b10[0].to !== '2027-02-12') errs.push(`Dải Tết 2027 10 ngày sai: ${b10[0].from}–${b10[0].to}`);
+  if (dateOfWorkDay('2027-01-04', 38, b10) !== '2027-02-20' || dateOfWorkDay('2027-01-04', 135, b10) !== '2027-05-28') errs.push('Lùi mốc sau Tết sai mẫu tính tay');
+  const br = tetBreaks(sc.tetDates, sc.tetBreakDays), at = k => dateOfWorkDay(sc.startDateDefault, k, br), fin = at(sc.durationDays);
+  const vat = ps.stages.reduce((a, s, i) => a + Math.round(s.amount * rateAt(at(sc.milestones[i].day)) / 100), 0) + Math.round(ps.retention.amount * rateAt(fin) / 100);
+  console.log(`A10: khởi công ${sc.startDateDefault} · nghỉ Tết ${sc.tetBreakDays} ngày (${br.map(b => `${b.from}→${b.to}`)[0]}) · bàn giao ${fin} (${diffDays(sc.startDateDefault, fin) + 1} ngày lịch) · VAT ${vat.toLocaleString('vi-VN')} → sau VAT ${(ps.base + vat).toLocaleString('vi-VN')} · thử ${n} lịch, không mốc nào rơi vào Tết`);
+  // người phụ trách, công trình đã làm, điều khoản
+  const ab = p.about; if (p.settings.showPastProjects && !ab.projects.length) errs.push('showPastProjects bật nhưng about.projects rỗng');
+  if (ab.photo) for (const w of ab.photo.widths) { const f = new URL(`../public/${ab.photo.dir}${ab.photo.id}-${w}.webp`, import.meta.url); if (!fs.existsSync(f)) errs.push(`Thiếu ảnh người phụ trách ${w}`); else if (fs.statSync(f).size > 120 * 1024) errs.push(`Ảnh người phụ trách ${w} > 120 KB`); }
+  if (ab.years !== null && !(Number.isInteger(ab.years) && ab.years > 0)) errs.push('about.years sai');
+  if (!p.legal?.terms?.length || !p.legal?.privacy?.length) errs.push('Thiếu điều khoản / bảo mật (legal)');
+  if (p.process.some(x => !x.short)) errs.push('process thiếu short');
+}
 // ── Phương án A/B (A6)
 const ci = p.estimate.choiceItems; const lineMap = {}; const sec_ = c => p.estimate.sections.find(s => s.code === c).subtotal;
 for (const sec of p.estimate.sections) for (const it of (sec.groups ? sec.groups.flatMap(g => g.items) : sec.items)) lineMap[it.code] = it;
@@ -222,5 +258,5 @@ console.log(`Dòng: ${lines} · Tổng: ${total.toLocaleString('vi-VN')} · HĐ:
     console.log(`Sa bàn ảnh: ${g.items.length} ảnh (${g.groups.map(x => `${x.name} ${g.items.filter(i => i.group === x.id).length}`).join(' · ')}) · ${Math.round(bytes / 1024)} KB cả 2 cỡ · tiến độ ${g.progress.items.length} ảnh · A/B ${ci.items.length} hạng mục`);
   }
 }
-console.log(errs.length ? 'LỖI:\n' + errs.join('\n') : 'ĐẠT: mọi dòng, tiểu mục, tổng, HĐ, 9 đợt, vị trí dòng, tiến độ, phương án A/B, phối màu, hồ sơ, xin phép, 4 hợp đồng, việc 17, dự toán định mức, ảnh sa bàn khớp');
+console.log(errs.length ? 'LỖI:\n' + errs.slice(0, 60).join('\n') : 'ĐẠT: mọi dòng, tiểu mục, tổng, HĐ, 9 đợt, vị trí dòng, tiến độ, nghỉ Tết, phương án A/B, phối màu, hồ sơ, xin phép, 4 hợp đồng, việc 17, dự toán định mức, ảnh sa bàn khớp');
 process.exit(errs.length ? 1 : 0);
