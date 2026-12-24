@@ -93,7 +93,7 @@ Diện tích sàn xây dựng: **S = 215 m²** theo hồ sơ thiết kế, gồm
 - Yêu cầu mỹ thuật theo thiết kế thi công.
 ## Điều 2. Thời gian và tiến độ thực hiện hợp đồng
 Thời gian thi công phần thô và hoàn thiện: **4,5 tháng (135 ngày)**, kể từ ngày khởi công đến ngày hoàn thành, nghiệm thu bàn giao công trình (bao gồm cả thứ Bảy và Chủ nhật; không tính các ngày nghỉ Tết Nguyên đán, tối đa 10 ngày, lịch nghỉ do hai bên thống nhất bằng văn bản), theo bảng tiến độ đính kèm.
-Ngày khởi công: ....../01/2027. Ngày hoàn thành: ....../....../20......
+Ngày khởi công: dự kiến 15/02/2027. Ngày hoàn thành: ....../....../20......
 Sau khi ký hợp đồng, Bên B lập tiến độ chi tiết cho từng giai đoạn thi công và thống nhất với Bên A.
 Bên B có trách nhiệm thi công ngay sau khi ký hợp đồng và nhận bàn giao mặt bằng, bảo đảm đúng thời gian thi công theo hợp đồng. Trường hợp Bên B thi công chậm vượt quá 10% tổng thời gian thi công (tương đương 13,5 ngày) thì Bên A phạt Bên B 2% giá hợp đồng trước thuế GTGT. Trường hợp chậm tiến độ do thay đổi thiết kế, thay đổi yêu cầu kỹ thuật, do Bên A chậm thực hiện các thủ tục nghiệm thu, tạm ứng, thanh toán, hoặc do sự kiện bất khả kháng thì phải được hai bên xác nhận bằng văn bản và ghi vào nhật ký thi công; khi đó Bên B được kéo dài thời gian thi công đúng bằng thời gian đã được xác nhận.
 ## Điều 3. Quyền và nghĩa vụ của Bên A

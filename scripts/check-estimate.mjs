@@ -165,7 +165,10 @@ for (const c of ct.items) {
   else { const md = fs.readFileSync(new URL(`../public/${c.doc}`, import.meta.url), 'utf8');
     if (!md.includes('XXXXX')) errs.push(`${c.doc}: không thấy tên chủ nhà đã ẩn XXXXX`);
     for (const m of md.match(/\d[\d .]{7,}\d/g) ?? []) { const d = m.replace(/[ .]/g, ''); if (d.length >= 9 && d !== '0908652469' && !/^(\d{1,3}\.)+\d{3}$/.test(m.trim())) errs.push(`${c.doc}: số lạ ${m}`); }
-    if (/thửa|tờ bản đồ/i.test(md)) errs.push(`${c.doc}: có số thửa/tờ`); }
+    if (/thửa|tờ bản đồ/i.test(md)) errs.push(`${c.doc}: có số thửa/tờ`);
+    // ngày khởi công dự kiến trong mẫu HĐ phải trùng trang Tiến độ (chốt 24/12/2026)
+    const kc = md.match(/Ngày khởi công:[^\n]*?dự kiến (\d{2}\/\d{2}\/\d{4})/)?.[1], web = p.schedule.startDateDefault.split('-').reverse().join('/');
+    if (kc !== web) errs.push(`${c.doc}: khởi công ${kc ?? 'không ghi'} ≠ trang Tiến độ ${web}`); }
 }
 const tg = ct.items.find(c => c.id === 'tron-goi'); eq(tg.base, p.contract.value, 'HĐ trọn gói = contract.value');
 tg.payments.stages.forEach((s, i) => eq(s.amount, ps.stages[i].amount, `trọn gói đợt ${i + 1} = paymentSchedule`));
