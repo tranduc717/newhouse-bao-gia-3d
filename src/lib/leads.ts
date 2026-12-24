@@ -23,6 +23,8 @@ export async function sendLead(vals: Record<string, string>, page: string): Prom
       signal: ctl.signal,
     });
     if (res.ok) return { ok: true };
+    if (res.status === 429) return { ok: false, reason: 'đã gửi nhiều lần, chờ một lúc hoặc nhắn Zalo' };
+    if (res.status === 422) return { ok: false, reason: 'nội dung có đường link, vui lòng bỏ link' };
     return { ok: false, reason: `máy chủ trả lỗi ${res.status}` };
   } catch (e) {
     return { ok: false, reason: (e as Error).name === 'AbortError' ? 'quá thời gian chờ' : 'không kết nối được' };

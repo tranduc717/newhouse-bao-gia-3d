@@ -1,5 +1,5 @@
 {
- "schemaVersion": "2.7",
+ "schemaVersion": "2.8",
  "meta": {
   "id": "nha-o-gia-dinh-3-tang-dn-2026",
   "title": "Báo giá thi công nhà ở gia đình 2 tầng + tum – Đà Nẵng",
@@ -9,7 +9,7 @@
   "purpose": "Trang mẫu quảng cáo công khai – thông tin cá nhân chủ nhà và nhà thầu gốc đã ẩn",
   "createdAt": "2026-11-20",
   "updatedAt": "2026-12-24",
-  "session": "A10b",
+  "session": "T3",
   "sources": ["HỢP ĐỒNG THI CÔNG (PDF)", "DỰ TOÁN CHI TIẾT (PNG)", "XIN PHÉP XÂY DỰNG (PDF)", "KIẾN TRÚC / KẾT CẤU / MEP (PDF)"],
   "changelog": [
    {"session": "A1", "date": "2026-11-20", "text": "Nhập 56 dòng dự toán, hợp đồng, 9 đợt thanh toán, bảo hành, vật tư"},
@@ -104,6 +104,11 @@
     "session": "A10b",
     "date": "2026-12-24",
     "text": "v2.7: ghi chú nội bộ ẩn khỏi web (…Internal), viết lại cho khách; mẫu HĐ năm 2027, khởi công …/01/2027 (3 mẫu). Số liệu không đổi."
+   },
+   {
+    "session": "T3",
+    "date": "2026-12-24",
+    "text": "v2.8: settings.site (url + indexable) dùng cho og:image, canonical, robots, sitemap; câu đồng ý và bảo mật ghi rõ chuyển qua dịch vụ email (Resend) và Zalo. Số liệu không đổi."
    }
   ]
  },
@@ -133,7 +138,8 @@
   "showNormEstimate": true,
   "showNormEstimateNote": "Bật từ D5 (07/12/2026): khung \"Dự toán định mức tham khảo\" ở trang Dự toán + Tổng quan, đọc src/data/d3_du_toan_dinh_muc.json (= Project D3/D3_du_toan_dinh_muc.json, schema D3-1.5). Cập nhật D3 thì chép đè file này rồi npm run check.",
   "showDataIssues": false,
-  "showPastProjects": false
+  "showPastProjects": false,
+  "site": {"url": "https://newhouse-bao-gia-3d.vercel.app", "indexable": false}
  },
  "privacy": {
   "maskedFields": [
@@ -2217,7 +2223,7 @@
   "form": {
    "status": "Đã gửi tới NEW HOUSE. Chúng tôi sẽ gọi lại theo số anh/chị để lại để hẹn khảo sát.",
    "table": "newhouse_leads",
-   "consent": "Tôi đồng ý để NEW HOUSE dùng thông tin trên để liên hệ tư vấn, báo giá. NEW HOUSE không chia sẻ thông tin cho bên thứ ba.",
+   "consent": "Tôi đồng ý để NEW HOUSE dùng thông tin trên để liên hệ tư vấn, báo giá. Thông tin được chuyển qua dịch vụ email và Zalo để báo cho NEW HOUSE, không dùng để quảng cáo.",
    "fields": [
     {"name": "ho_ten", "label": "Họ tên", "type": "text", "required": true,"placeholder": "Anh/chị …"},
     {"name": "dien_thoai", "label": "Số điện thoại / Zalo", "type": "tel", "required": true,"placeholder": "09xx xxx xxx", "pattern": "^(0|\\+84)\\d{9}$"},
@@ -2243,7 +2249,7 @@
    ],
    "endpoint": {"url": "https://uxjzvsftxyabftjgnvzz.supabase.co", "publishableKey": "sb_publishable_ijB9Wl5wt2eab3p2fKWJsQ_R9R1v9S-"},
    "fallback": "Chưa gửi được (mạng yếu hoặc máy chủ bận). Anh/chị chép nội dung bên dưới gửi qua Zalo, SMS hoặc gọi thẳng cho NEW HOUSE.",
-   "privacyNote": "Thông tin anh/chị gửi chỉ NEW HOUSE xem được, dùng để liên hệ tư vấn, báo giá."
+   "privacyNote": "Thông tin anh/chị gửi chỉ dùng để NEW HOUSE liên hệ tư vấn, báo giá."
   }
  },
  "normEstimate": {
@@ -2348,7 +2354,7 @@
   "projects": []
  },
  "legal": {
-  "updatedAt": "2026-12-23",
+  "updatedAt": "2026-12-24",
   "terms": [
    {"h": "Trang này là gì", "t": ["Đây là hồ sơ báo giá mẫu của NEW HOUSE cho một nhà phố tại Đà Nẵng. Thông tin cá nhân của chủ nhà, số thửa, số tờ bản đồ đã được ẩn."]},
    {
@@ -2372,19 +2378,27 @@
   "privacy": [
    {
     "h": "Thông tin NEW HOUSE nhận",
-    "t": ["Chỉ những gì anh/chị tự điền và bấm gửi ở form Liên hệ: {fields}. Bắt buộc: {required}.", "Kèm theo là thời điểm gửi, trang đang xem và việc anh/chị đã đồng ý."]
+    "t": [
+     "Chỉ những gì anh/chị tự điền và bấm gửi ở form Liên hệ: {fields}. Bắt buộc: {required}.",
+     "Kèm theo là thời điểm gửi, trang đang xem và việc anh/chị đã đồng ý.",
+     "Để chặn tin rác, máy chủ giữ mã băm của địa chỉ mạng và số điện thoại (không đọc ngược trực tiếp ra nội dung gốc). Mã cũ hơn 24 giờ được xóa khi có lượt gửi tiếp theo."
+    ]
    },
    {"h": "Dùng để làm gì", "t": ["Gọi lại, hẹn khảo sát, tư vấn và lập báo giá. NEW HOUSE không bán và không chia sẻ cho bên khác để quảng cáo."]},
    {
     "h": "Lưu ở đâu, ai xem được",
     "t": [
-     "Dữ liệu lưu trên dịch vụ cơ sở dữ liệu Supabase (máy chủ Singapore); trang web chạy trên Vercel. Hai đơn vị này cung cấp hạ tầng kỹ thuật.",
-     "Người gửi chỉ gửi được, không ai đọc lại được qua trang web. Chỉ NEW HOUSE xem được danh sách."
+     "Dữ liệu lưu trên dịch vụ cơ sở dữ liệu Supabase (máy chủ Singapore); trang web chạy trên Vercel.",
+     "Khi anh/chị bấm gửi, máy chủ tự báo cho NEW HOUSE qua 2 kênh: email (dịch vụ gửi thư Resend, hộp thư Gmail) và Zalo (Zalo Bot). Nội dung báo gồm họ tên, số điện thoại và nhu cầu anh/chị đã điền, nên các đơn vị này có xử lý thông tin để chuyển tin. Máy chủ email có thể đặt ngoài Việt Nam.",
+     "Người gửi chỉ gửi được, không ai đọc lại được qua trang web. Danh sách khách do NEW HOUSE quản lý."
     ]
    },
    {
     "h": "Lưu bao lâu",
-    "t": ["Trong thời gian tư vấn, báo giá và thực hiện hợp đồng nếu có. Anh/chị yêu cầu xóa lúc nào thì NEW HOUSE xóa theo thời hạn luật định, trừ phần pháp luật buộc phải giữ."]
+    "t": [
+     "Trong thời gian tư vấn, báo giá và thực hiện hợp đồng nếu có. Anh/chị yêu cầu xóa lúc nào thì NEW HOUSE xóa theo thời hạn luật định, trừ phần pháp luật buộc phải giữ.",
+     "Yêu cầu xóa áp dụng cho cả bản trong cơ sở dữ liệu, email và tin nhắn Zalo mà NEW HOUSE đang giữ."
+    ]
    },
    {
     "h": "Quyền của anh/chị",

@@ -11,7 +11,14 @@ export function NumberTicker({ value, startValue = 0, className }: { value: numb
   const mv = useMotionValue(startValue);
   const spring = useSpring(mv, { damping: 30, stiffness: 200 });
   const seen = useInView(ref, { once: true });
-  useEffect(() => { if (seen && !still) mv.set(value); }, [seen, still, mv, value]);
+  // chờ trang tải xong mới đếm, không tranh máy với ảnh bìa
+  useEffect(() => {
+    if (!seen || still) return;
+    let t = 0;
+    const go = () => { t = window.setTimeout(() => mv.set(value), 300); };
+    if (document.readyState === 'complete') go(); else window.addEventListener('load', go, { once: true });
+    return () => { window.clearTimeout(t); window.removeEventListener('load', go); };
+  }, [seen, still, mv, value]);
   useEffect(() => spring.on('change', v => { if (ref.current) ref.current.textContent = vnd(Math.abs(v - value) < value * 1e-3 ? value : v); }), [spring, value]);
   return <><span ref={ref} aria-hidden className={cn('num', className)}>{vnd(still ? value : startValue)}</span><span className="sr-only">{vnd(value)}</span></>;
 }

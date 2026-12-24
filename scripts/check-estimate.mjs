@@ -181,6 +181,14 @@ for (const row of ct.matrix) for (const id of cIds) { const v = row[id]; if (!v 
 const fNames = new Set(); for (const f of p.contact.form.fields) { if (fNames.has(f.name)) errs.push(`form trùng ${f.name}`); fNames.add(f.name); }
 if (!p.contact.form.fields.some(f => f.required && f.type === 'tel')) errs.push('form thiếu điện thoại bắt buộc');
 { const fm = p.contact.form; if (!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(fm.endpoint?.url ?? '') || !/^sb_publishable_/.test(fm.endpoint?.publishableKey ?? '')) errs.push('form: thiếu endpoint Supabase hoặc khóa không phải publishable'); if (fm.table !== 'newhouse_leads') errs.push(`form: bảng ${fm.table} khác newhouse_leads (migration T4)`); }
+// ── T3: địa chỉ web một chỗ, chế độ công khai khớp vercel.json, bảo mật nêu đủ kênh, không lộ khóa
+{ const st = p.settings.site, vj = fs.readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'), ht = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  if (!/^https:\/\/[a-z0-9.-]+$/.test(st?.url ?? '')) errs.push('settings.site.url phải dạng https://ten-mien (không có / ở cuối)');
+  if (st.indexable === vj.includes('X-Robots-Tag')) errs.push(`settings.site.indexable = ${st.indexable} không khớp X-Robots-Tag trong vercel.json`);
+  if (/content="https:|href="https:/.test(ht)) errs.push('index.html ghi cứng địa chỉ web → dùng %SITE_URL%');
+  const pv = JSON.stringify(p.legal.privacy) + p.contact.form.consent; for (const k of ['Supabase', 'Vercel', 'Resend', 'Zalo Bot', 'email và Zalo']) if (!pv.includes(k)) errs.push(`Bảo mật thiếu "${k}"`);
+  const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(new URL(`${e.name}/`, d)) : [new URL(e.name, d)]);
+  for (const d of ['../src/', '../supabase/', '../public/hop-dong/']) for (const f of walk(new URL(d, import.meta.url))) if (/\bre_[A-Za-z0-9]{8,}_|\bsb_secret_|\beyJ[A-Za-z0-9_-]{20,}|\b\d{8,}:[A-Za-z0-9_-]{20,}/.test(fs.readFileSync(f, 'utf8'))) errs.push(`Có khóa bí mật trong ${f.pathname}`); }
 p.process.forEach(s => { if (!s.href) errs.push(`process ${s.step} thiếu href`); });
 // ── D5: việc 17 (KL C, D theo K8, giữ đơn giá + giá trọn gói) và dự toán định mức D3
 const d3 = JSON.parse(fs.readFileSync(new URL('../src/data/d3_du_toan_dinh_muc.json', import.meta.url)));

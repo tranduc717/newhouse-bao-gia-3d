@@ -1,3 +1,3 @@
 User-agent: *
 Disallow: /
-# T1 (07/12/2026): ban xem thu tren Vercel - chua cho tim kiem. T3 gan ten mien: doi thanh "Allow: /" + them Sitemap.
+# File nay bi ghi de khi build theo settings.site trong src/data/project.json

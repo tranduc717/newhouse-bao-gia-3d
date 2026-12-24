@@ -96,3 +96,6 @@ body { @apply text-ink antialiased; background-color: var(--background); -webkit
 .text-navy\/80, .text-navy\/85 { color: #3A4A5E; }
 .text-brick { color: #A8432E; }
 .bg-brick { background-color: var(--color-brick-deep); }
+
+/* Khối dưới màn hình đầu: trình duyệt chỉ dựng khi cuộn gần tới (giảm việc lúc mở trang) */
+@media screen { .defer-paint { content-visibility: auto; contain-intrinsic-size: auto 900px; } }

@@ -75,7 +75,7 @@ export default function Overview() {
     </section>
 
     {/* ───── 01 */}
-    <section className="space-y-6 pt-16 lg:pt-20">
+    <section className="defer-paint space-y-6 pt-16 lg:pt-20">
       <SecHead n="01">Quy trình {project.process.length} bước</SecHead>
       <ol className="grid border-t border-navy sm:grid-cols-3 lg:grid-cols-6">
         {project.process.map(p => <li key={p.step} className="border-b border-navy/30 sm:border-0"><a href={`#${p.href}`} className="group flex h-full gap-4 py-4 pr-4 sm:flex-col sm:gap-2.5 sm:py-6">
@@ -86,7 +86,7 @@ export default function Overview() {
     </section>
 
     {/* ───── 02 */}
-    <section className="space-y-8 pt-14 lg:pt-20">
+    <section className="defer-paint space-y-8 pt-14 lg:pt-20">
       <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-12">
         <div className="space-y-5">
           <SecHead n="02">Giá trị hợp đồng</SecHead>
@@ -116,7 +116,7 @@ export default function Overview() {
     </section>
 
     {/* ───── 03 */}
-    <section className="space-y-6 pt-14 lg:pt-20">
+    <section className="defer-paint space-y-6 pt-14 lg:pt-20">
       <SecHead n="03">Tiến độ và {project.paymentSchedule.stages.length} đợt thanh toán</SecHead>
       <div className="grid grid-cols-2 gap-px border border-navy bg-navy/35 sm:grid-cols-5 lg:grid-cols-10">
         {plan.rows.map(r => <a key={r.key} href="#tien-do" className="flex flex-col gap-1 bg-card px-3 py-3.5 transition-colors hover:bg-muted">
@@ -129,7 +129,7 @@ export default function Overview() {
     </section>
 
     {/* ───── 04 */}
-    <section className="grid items-center gap-6 pt-14 lg:grid-cols-[1.6fr_1fr] lg:gap-10 lg:pt-20">
+    <section className="defer-paint grid items-center gap-6 pt-14 lg:grid-cols-[1.6fr_1fr] lg:gap-10 lg:pt-20">
       <div className="space-y-4 lg:order-2">
         <SecHead n="04">Sa bàn ngôi nhà</SecHead>
         <p className="text-base leading-relaxed text-ink-2">{gallery.items.length} ảnh minh họa làm theo bản vẽ kiến trúc: sa bàn, phối cảnh phố ngày và đêm, mặt bằng từng tầng, nội thất.</p>
@@ -139,6 +139,6 @@ export default function Overview() {
     </section>
 
     {/* ───── 05 */}
-    {showAbout && <div className="pt-14 lg:pt-20"><AboutCard n="05" /></div>}
+    {showAbout && <div className="defer-paint pt-14 lg:pt-20"><AboutCard n="05" /></div>}
   </div>;
 }
