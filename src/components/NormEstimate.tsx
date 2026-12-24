@@ -1,6 +1,7 @@
 import { project } from '../data/project';
-import { norm, normHistory, normMatches, sectionName } from '../lib/norm';
-import { ddmmyyyy, num, signed, signedTr, trieu, vnd } from '../lib/format';
+import { norm, normMatches, sectionName } from '../lib/norm';
+import { num, signed, signedTr, trieu, vnd } from '../lib/format';
+const normEstimate = project.normEstimate;
 
 const t = norm.tong;
 const pct = (x: number, d = 1) => `${num(x * 100, d)}%`;
@@ -59,7 +60,7 @@ export default function NormEstimate({ compact = false }: { compact?: boolean })
           <span className="chip bg-sky-50 text-sky-800">Tham khảo · {norm.tinh} khu vực {norm.khuVuc}</span>
           <h2 id="norm-title" className="mt-1.5 font-semibold text-navy">{norm.hienThi.tieuDe}</h2>
         </div>
-        {!normMatches && <span className="chip bg-red-50 text-red-700">⚠ Số D3 không khớp giá HĐ / tiểu mục</span>}
+        {!normMatches && <span className="chip bg-red-50 text-red-700">⚠ Số định mức không khớp giá HĐ / tiểu mục</span>}
       </div>
       <Bars />
       <p className="text-[13.5px] leading-relaxed text-navy/80">{norm.hienThi.cau}</p>
@@ -83,11 +84,8 @@ export default function NormEstimate({ compact = false }: { compact?: boolean })
           <details className="rounded-lg bg-beige/50 p-2.5 text-[13.5px]">
             <summary className="cursor-pointer font-medium text-navy">Nguồn, giả định</summary>
             <ul className="mt-2 list-disc space-y-0.5 pl-4 text-navy/75">
-              <li>Khối lượng: {norm.nguon.khoiLuong}</li><li>Định mức: {norm.nguon.dinhMuc}</li><li>Giá: {norm.nguon.gia}</li>
-              <li>Tổng hợp: {norm.nguon.tongHop}; QLDA, tư vấn: {norm.nguon.qldaTv}</li>
-              {norm.thamSo.giaDinh.map(g => <li key={g}>{g}</li>)}
+              {[...normEstimate.public.sources, ...normEstimate.public.assumptions].map(g => <li key={g}>{g}</li>)}
             </ul>
-            <p className="mt-1.5 text-[12px] text-navy/55">Các bản trước: {normHistory.map(h => `${h.id.replace('v1', 'v1.')} ${trieu(h.Gxd_duPhong)}`).join(' · ')} → bản hiện hành {norm.schema.replace('D3-', 'v')} ({ddmmyyyy(norm.ngay)}) {trieu(t.Gxd_duPhong)}.</p>
           </details>
         </>}
       <p className="text-[12px] italic text-navy/55">{norm.hienThi.luuY} Chênh tổng {signed(t.chenh_Gxd_duPhong_vs_HD)} đ.</p>

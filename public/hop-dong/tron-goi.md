@@ -1,9 +1,9 @@
 ::c **CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM**
 ::c **Độc lập – Tự do – Hạnh phúc**
 ::c ───────────
-::r *Đà Nẵng, ngày ...... tháng ...... năm 2026*
+::r *Đà Nẵng, ngày ...... tháng ...... năm 2027*
 # HỢP ĐỒNG THI CÔNG XÂY DỰNG CÔNG TRÌNH
-::c *Số: ....../2026/HĐTCXD-NH*
+::c *Số: ....../2027/HĐTCXD-NH*
 **Công trình:** NHÀ Ở GIA ĐÌNH
 **Địa điểm:** Đường Phạm Như Hiền, P. Ngũ Hành Sơn, TP. Đà Nẵng
 > - Căn cứ Luật Xây dựng số 135/2025/QH15 ngày 10/12/2025 của Quốc hội;
@@ -12,7 +12,7 @@
 > - Căn cứ Nghị định số 210/2026/NĐ-CP ngày 15/6/2026 của Chính phủ quy định chi tiết và hướng dẫn thi hành một số điều của Luật Xây dựng về hợp đồng xây dựng;
 > - Căn cứ hồ sơ thiết kế xây dựng công trình và Bảng tính dự toán xây dựng đã được hai bên thống nhất;
 > - Căn cứ nhu cầu và khả năng thực hiện của hai bên.
-Hôm nay, ngày ...... tháng ...... năm 2026, tại ......................................., chúng tôi gồm có:
+Hôm nay, ngày ...... tháng ...... năm 2027, tại ......................................., chúng tôi gồm có:
 **BÊN GIAO THẦU (BÊN A): CHỦ ĐẦU TƯ**
 | Số CCCD | xxxxxx Ngày cấp: xxxxxx |
 |---|---|
@@ -93,7 +93,7 @@ Diện tích sàn xây dựng: **S = 215 m²** theo hồ sơ thiết kế, gồm
 - Yêu cầu mỹ thuật theo thiết kế thi công.
 ## Điều 2. Thời gian và tiến độ thực hiện hợp đồng
 Thời gian thi công phần thô và hoàn thiện: **4,5 tháng (135 ngày)**, kể từ ngày khởi công đến ngày hoàn thành, nghiệm thu bàn giao công trình (bao gồm cả thứ Bảy và Chủ nhật), theo bảng tiến độ đính kèm.
-Ngày khởi công: ....../....../2026. Ngày hoàn thành: ....../....../20......
+Ngày khởi công: ....../01/2027. Ngày hoàn thành: ....../....../20......
 Sau khi ký hợp đồng, Bên B lập tiến độ chi tiết cho từng giai đoạn thi công và thống nhất với Bên A.
 Bên B có trách nhiệm thi công ngay sau khi ký hợp đồng và nhận bàn giao mặt bằng, bảo đảm đúng thời gian thi công theo hợp đồng. Trường hợp Bên B thi công chậm vượt quá 10% tổng thời gian thi công (tương đương 13,5 ngày) thì Bên A phạt Bên B 2% giá hợp đồng trước thuế GTGT. Trường hợp chậm tiến độ do thay đổi thiết kế, thay đổi yêu cầu kỹ thuật, do Bên A chậm thực hiện các thủ tục nghiệm thu, tạm ứng, thanh toán, hoặc do sự kiện bất khả kháng thì phải được hai bên xác nhận bằng văn bản và ghi vào nhật ký thi công; khi đó Bên B được kéo dài thời gian thi công đúng bằng thời gian đã được xác nhận.
 ## Điều 3. Quyền và nghĩa vụ của Bên A

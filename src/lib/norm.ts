@@ -15,9 +15,6 @@ export const norm = d3 as unknown as {
   hienThi: { tieuDe: string; cau: string; luuY: string };
 } & Record<string, unknown>;
 
-/** Các bản D3 trước (v14 → v10) để so */
-export const normHistory = Object.entries(d3 as Record<string, unknown>)
-  .filter(([k]) => /^v1\d$/.test(k)).map(([k, v]) => ({ id: k, ...(v as NormVersion) }));
 export const sectionName = (m: string) => sections.find(s => s.code === m)?.name ?? m;
 /** Đối chiếu nhanh: số D3 khớp giá HĐ và tiểu mục web */
 export const normMatches = norm.tong.hopDong === project.contract.value && norm.soHopDong.every(r => r.hd === sections.find(s => s.code === r.muc)?.subtotal);

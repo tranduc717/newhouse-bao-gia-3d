@@ -1,5 +1,6 @@
 // Kiểm cộng project.json: dòng, tiểu mục, tổng, HĐ, 9 đợt, vị trí dòng, tiến độ, A/B, phối màu, hồ sơ, xin phép, 4 HĐ (A7), việc 17 + dự toán định mức (D5)
 import fs from 'node:fs';
+import { INTERNAL, publicNorm, publicProject } from './public-data.mjs';
 import { addDays, dateOfWorkDay, diffDays, inBreak, tetBreaks } from '../src/lib/calendar.mjs';
 const p = JSON.parse(fs.readFileSync(new URL('../src/data/project.json', import.meta.url)));
 const errs = []; let lines = 0;
@@ -82,6 +83,19 @@ for (const s of ps.stages) if (!perStage[s.stage]) errs.push(`Đợt ${s.stage} 
   if (ab.years !== null && !(Number.isInteger(ab.years) && ab.years > 0)) errs.push('about.years sai');
   if (!p.legal?.terms?.length || !p.legal?.privacy?.length) errs.push('Thiếu điều khoản / bảo mật (legal)');
   if (p.process.some(x => !x.short)) errs.push('process thiếu short');
+}
+// ── A10b: dữ liệu công khai không còn dấu vết nội bộ; mẫu HĐ năm 2027
+{
+  let n = 0;
+  const walk = (v, path) => { if (typeof v === 'string') { n++; if (INTERNAL.test(v)) errs.push(`Ghi chú nội bộ lọt lên web: ${path} = "${v.slice(0, 90)}" → đổi chữ hoặc đặt khóa …Internal`); } else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) walk(x, `${path}.${k}`); };
+  walk(publicProject(p), 'project');
+  walk(publicNorm(JSON.parse(fs.readFileSync(new URL('../src/data/d3_du_toan_dinh_muc.json', import.meta.url), 'utf8'))), 'd3');
+  for (const c of p.contracts.items) {
+    const md = fs.readFileSync(new URL(`../public/${c.doc}`, import.meta.url), 'utf8');
+    if (/năm 2026\b|\.\/2026|Số: \.+\/2026/.test(md) || c.no.includes('/2026/')) errs.push(`${c.id}: mẫu HĐ còn để trống theo năm 2026`);
+    if (INTERNAL.test(md)) errs.push(`${c.id}: mẫu HĐ còn ghi chú nội bộ`);
+  }
+  console.log(`A10b: quét ${n} chuỗi dữ liệu công khai, không còn ghi chú nội bộ`);
 }
 // ── Phương án A/B (A6)
 const ci = p.estimate.choiceItems; const lineMap = {}; const sec_ = c => p.estimate.sections.find(s => s.code === c).subtotal;

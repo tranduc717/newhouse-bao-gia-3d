@@ -1,10 +1,10 @@
 ::c **CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM**
 ::c **Độc lập – Tự do – Hạnh phúc**
 ::c ───────────
-::r *Đà Nẵng, ngày ...... tháng ...... năm 2026*
+::r *Đà Nẵng, ngày ...... tháng ...... năm 2027*
 # HỢP ĐỒNG THI CÔNG XÂY DỰNG
 ::c **KHOÁN NHÂN CÔNG THEO ĐƠN GIÁ CỐ ĐỊNH**
-::c *Số: ....../2026/HĐNC-NH*
+::c *Số: ....../2027/HĐNC-NH*
 **Công trình:** NHÀ Ở GIA ĐÌNH
 **Địa điểm:** Đường Phạm Như Hiền, P. Ngũ Hành Sơn, TP. Đà Nẵng
 > - Căn cứ Luật Xây dựng số 135/2025/QH15 ngày 10/12/2025 của Quốc hội;
@@ -13,7 +13,7 @@
 > - Căn cứ Nghị định số 210/2026/NĐ-CP ngày 15/6/2026 của Chính phủ quy định chi tiết và hướng dẫn thi hành một số điều của Luật Xây dựng về hợp đồng xây dựng;
 > - Căn cứ hồ sơ thiết kế xây dựng công trình (kiến trúc, kết cấu, điện nước) đã được hai bên thống nhất;
 > - Căn cứ nhu cầu và khả năng thực hiện của hai bên.
-Hôm nay, ngày ...... tháng ...... năm 2026, tại ......................................., chúng tôi gồm có:
+Hôm nay, ngày ...... tháng ...... năm 2027, tại ......................................., chúng tôi gồm có:
 **BÊN GIAO THẦU (BÊN A): CHỦ ĐẦU TƯ**
 | Số CCCD | xxxxxx Ngày cấp: xxxxxx |
 |---|---|
@@ -61,7 +61,7 @@ Hôm nay, ngày ...... tháng ...... năm 2026, tại ..........................
 | 7 | Bàn giao | Vận hành điện, nước, thoát nước; vệ sinh thô; bản vẽ ghi nhận tuyến ống, dây thực tế |
 **3. Khối lượng nghiệm thu** được đo theo kích thước thực tế thi công đúng thiết kế; phần làm vượt thiết kế không được Bên A yêu cầu bằng văn bản thì không tính. Diện tích sàn quy đổi của nhóm A đo theo kích thước phủ bì sàn trên bản vẽ.
 ## Điều 3. Thời gian và tiến độ
-Thời gian thi công: **4,5 tháng (135 ngày)** kể từ ngày khởi công đến ngày nghiệm thu bàn giao (gồm cả thứ Bảy, Chủ nhật). Ngày khởi công: ....../....../2026. Ngày hoàn thành: ....../....../20......
+Thời gian thi công: **4,5 tháng (135 ngày)** kể từ ngày khởi công đến ngày nghiệm thu bàn giao (gồm cả thứ Bảy, Chủ nhật). Ngày khởi công: ....../01/2027. Ngày hoàn thành: ....../....../20......
 Bên B lập tiến độ chi tiết và **kế hoạch cung ứng vật tư** (loại, khối lượng, ngày cần có tại công trường) gửi Bên A trong 03 ngày kể từ ngày ký. Bên B báo nhu cầu vật tư cho từng đợt trước ít nhất 03 ngày.
 Bên B chậm tiến độ quá 10% tổng thời gian thi công (13,5 ngày) do lỗi của mình thì bị phạt 2% giá trị hợp đồng tạm tính trước thuế GTGT. Thời gian thi công được kéo dài tương ứng khi chậm do: Bên A cấp vật tư, thiết bị không đúng kế hoạch đã thống nhất; thay đổi thiết kế; Bên A chậm nghiệm thu, thanh toán; sự kiện bất khả kháng. Các trường hợp này phải được hai bên xác nhận bằng văn bản và ghi vào nhật ký thi công.
 ## Điều 4. Quyền và nghĩa vụ của Bên A

@@ -1,10 +1,10 @@
 ::c **CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM**
 ::c **Độc lập – Tự do – Hạnh phúc**
 ::c ───────────
-::r *Đà Nẵng, ngày ...... tháng ...... năm 2026*
+::r *Đà Nẵng, ngày ...... tháng ...... năm 2027*
 # HỢP ĐỒNG CHÌA KHÓA TRAO TAY
 ::c **THIẾT KẾ – XIN PHÉP – THI CÔNG XÂY DỰNG NHÀ Ở**
-::c *Số: ....../2026/HĐCKTT-NH*
+::c *Số: ....../2027/HĐCKTT-NH*
 **Công trình:** NHÀ Ở GIA ĐÌNH
 **Địa điểm:** Đường Phạm Như Hiền, P. Ngũ Hành Sơn, TP. Đà Nẵng
 > - Căn cứ Luật Xây dựng số 135/2025/QH15 ngày 10/12/2025 của Quốc hội;
@@ -14,7 +14,7 @@
 > - Căn cứ Nghị định số 217/2026/NĐ-CP ngày 19/6/2026 của Chính phủ quy định chi tiết một số điều của Luật Xây dựng về quản lý hoạt động xây dựng;
 > - Căn cứ yêu cầu của Bên A về quy mô, công năng công trình, phương án kiến trúc sơ bộ và Bảng tính dự toán xây dựng đã được hai bên thống nhất;
 > - Căn cứ nhu cầu và khả năng thực hiện của hai bên.
-Hôm nay, ngày ...... tháng ...... năm 2026, tại ......................................., chúng tôi gồm có:
+Hôm nay, ngày ...... tháng ...... năm 2027, tại ......................................., chúng tôi gồm có:
 **BÊN GIAO THẦU (BÊN A): CHỦ ĐẦU TƯ**
 | Số CCCD | xxxxxx Ngày cấp: xxxxxx |
 |---|---|

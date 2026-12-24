@@ -1,6 +1,6 @@
 # NEW HOUSE · Báo giá xây nhà (web)
 
-Trang báo giá nhà phố Phạm Như Hiền, Đà Nẵng — React 19 + Vite 8 + Tailwind 4 + shadcn/ui + Motion (không còn 3D từ A9). Dữ liệu một nguồn: `src/data/project.json` (2.6) + `src/data/d3_du_toan_dinh_muc.json` (D3-1.5).
+Trang báo giá nhà phố Phạm Như Hiền, Đà Nẵng — React 19 + Vite 8 + Tailwind 4 + shadcn/ui + Motion (không còn 3D từ A9). Dữ liệu một nguồn: `src/data/project.json` (2.7) + `src/data/d3_du_toan_dinh_muc.json` (D3-1.5).
 
 ```
 npm ci
@@ -22,3 +22,5 @@ Vercel build = `npm run check && npm run build` (xem `vercel.json`). Bản xem t
 **Tải PDF (A10):** `src/print/` — trang in A4 + `window.print()`, ở Dự toán, Tiến độ, Phương án A/B, Vật tư. Không đặt tên lớp trùng tiện ích Tailwind (vd `grid`) trong bảng in.
 
 **Người phụ trách, điều khoản (A10):** `about` (ảnh, số năm; `projects` + `settings.showPastProjects` để bật "công trình đã làm"), `legal` → trang `#dieu-khoan`. Bộ chuyển dữ liệu 2.4 → 2.5: `tools/a10_data.mjs`.
+
+**Ghi chú nội bộ không lên web (A10b):** khóa tên kết thúc bằng `Internal` (vd `noteInternal`) và các phần lịch sử (changelog, bảng gốc…) bị bỏ khi build bởi `scripts/public-data.mjs` (gọi trong `vite.config.ts`). `npm run check` báo lỗi nếu chữ công khai còn "anh chốt", "việc 17", "Phiên A2", mã K8/D3…

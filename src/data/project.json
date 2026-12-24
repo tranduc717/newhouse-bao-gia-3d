@@ -1,5 +1,5 @@
 {
- "schemaVersion": "2.6",
+ "schemaVersion": "2.7",
  "meta": {
   "id": "nha-o-gia-dinh-3-tang-dn-2026",
   "title": "Báo giá thi công nhà ở gia đình 2 tầng + tum – Đà Nẵng",
@@ -9,7 +9,7 @@
   "purpose": "Trang mẫu quảng cáo công khai – thông tin cá nhân chủ nhà và nhà thầu gốc đã ẩn",
   "createdAt": "2026-11-20",
   "updatedAt": "2026-12-24",
-  "session": "A9c",
+  "session": "A10b",
   "sources": ["HỢP ĐỒNG THI CÔNG (PDF)", "DỰ TOÁN CHI TIẾT (PNG)", "XIN PHÉP XÂY DỰNG (PDF)", "KIẾN TRÚC / KẾT CẤU / MEP (PDF)"],
   "changelog": [
    {"session": "A1", "date": "2026-11-20", "text": "Nhập 56 dòng dự toán, hợp đồng, 9 đợt thanh toán, bảo hành, vật tư"},
@@ -99,7 +99,12 @@
     "date": "2026-12-23",
     "text": "v2.5: khởi công dự kiến 15/02/2027 + nghỉ Tết 10 ngày (schedule.tetBreakDays, tetDates) — 135 ngày thi công không đổi; about (người phụ trách, projects ẩn); legal (điều khoản, bảo mật form); process.short. Số liệu giá không đổi."
    },
-   {"session": "A9c", "date": "2026-12-24", "text": "v2.6: 12 ảnh tiến độ mới thay 9 ảnh tạm (đợt 1: 1A, 1B; đợt 2: 2A, 2B, 2C) + 5 ảnh từ trên cao cho đợt 1–2. Số liệu không đổi."}
+   {"session": "A9c", "date": "2026-12-24", "text": "v2.6: 12 ảnh tiến độ mới thay 9 ảnh tạm (đợt 1: 1A, 1B; đợt 2: 2A, 2B, 2C) + 5 ảnh từ trên cao cho đợt 1–2. Số liệu không đổi."},
+   {
+    "session": "A10b",
+    "date": "2026-12-24",
+    "text": "v2.7: ghi chú nội bộ ẩn khỏi web (…Internal), viết lại cho khách; mẫu HĐ năm 2027, khởi công …/01/2027 (3 mẫu). Số liệu không đổi."
+   }
   ]
  },
  "brand": {
@@ -297,7 +302,8 @@
         "qty": 63.5,
         "unitPrice": 1200000,
         "amount": 76200000,
-        "note": "Đã chốt 26/11/2026: lan can sân thượng Tum cao 1 m; tường bao sàn mái cao 0,8 m (đỉnh +11.900)"
+        "note": "Lan can sân thượng cao 1 m; tường bao sàn mái cao 0,8 m",
+        "noteInternal": "Đã chốt 26/11/2026: lan can sân thượng Tum cao 1 m; tường bao sàn mái cao 0,8 m (đỉnh +11.900)"
        },
        {"code": "B.II.4", "name": "Nhân công lát gạch nền sân sau tầng 1 (0,6x5m)", "unit": "m2", "qty": 3,"unitPrice": 120000,"amount": 360000},
        {"code": "B.II.5", "name": "Nhân công lát gạch nền sân thượng tầng 2 (1,8x5m)", "unit": "m2", "qty": 9,"unitPrice": 120000,"amount": 1080000},
@@ -308,7 +314,7 @@
         "qty": 58,
         "unitPrice": 120000,
         "amount": 6960000,
-        "note": "Bảng gốc bỏ sót dòng này khỏi tiểu mục II (108.120.000). Phiên A2: đã cộng vào B.II → 115.080.000"
+        "noteInternal": "Bảng gốc bỏ sót dòng này khỏi tiểu mục II (108.120.000). Phiên A2: đã cộng vào B.II → 115.080.000"
        },
        {"code": "B.II.7", "name": "Nhân công ốp đá tổ ong mảng tường trang trí (theo m2 thực tế)", "unit": "m2", "qty": 0,"unitPrice": 150000,"amount": 0},
        {"code": "B.II.8", "name": "Nhân công ốp gạch tường (theo m2 thực tế)", "unit": "m2", "qty": 0,"unitPrice": 120000,"amount": 0}
@@ -320,7 +326,7 @@
     "code": "C",
     "name": "Phần hoàn thiện",
     "subtotal": 540733250,
-    "note": "Khối lượng theo bản vẽ (K8) – đơn giá hợp đồng – chủng loại thực tế; dòng C.ĐC giữ giá trọn gói",
+    "note": "Khối lượng theo bản vẽ, đơn giá theo hợp đồng",
     "items": [
      {
       "code": "C.1",
@@ -429,7 +435,8 @@
       "amount": 103200000,
       "material": "Sơn chống thấm ngoài Jotun: 2 lớp lót kiềm + 2 lớp màu; sơn + bột trét Jotun (3 lớp: 1 lót kiềm giúp bám dính, chống thấm + 2 lớp phủ màu)",
       "choiceItem": "ab4",
-      "qtyNote": "K8: 1063,166 m² tường sơn — khác đơn vị (HĐ tính theo m² sàn) nên giữ 215 m² sàn"
+      "qtyNote": "Tính theo m² sàn xây dựng",
+      "qtyNoteInternal": "K8: 1063,166 m² tường sơn — khác đơn vị (HĐ tính theo m² sàn) nên giữ 215 m² sàn"
      },
      {
       "code": "C.10",
@@ -491,8 +498,9 @@
       "qty": 0.03,
       "unitPrice": 495275000,
       "amount": 14858250,
-      "note": "3% × 495.275.000 = Σ thành tiền C.1–C.12 theo khối lượng hợp đồng (giá trọn gói) — giữ nguyên khi cập nhật KL theo bản vẽ; bảng gốc không gồm Conwood C.13",
-      "base": 495275000
+      "note": "3% × 495.275.000 (thành tiền C.1–C.12 theo hợp đồng)",
+      "base": 495275000,
+      "noteInternal": "3% × 495.275.000 = Σ thành tiền C.1–C.12 theo khối lượng hợp đồng (giá trọn gói) — giữ nguyên khi cập nhật KL theo bản vẽ; bảng gốc không gồm Conwood C.13"
      },
      {
       "code": "C.ĐC",
@@ -502,9 +510,11 @@
       "unitPrice": 28840990,
       "amount": 28840990,
       "kind": "adjust",
-      "note": "Khối lượng các dòng trên đã cập nhật theo bản vẽ (bóc tách K8), giữ nguyên đơn giá hợp đồng. Dòng này bù phần chênh để giá trọn gói không đổi (anh chốt 02/12 và 03/12/2026 — việc 17)."
+      "note": "Khối lượng các dòng trên theo bản vẽ, đơn giá theo hợp đồng. Dòng này bù phần chênh để giá trọn gói không đổi.",
+      "noteInternal": "Khối lượng các dòng trên đã cập nhật theo bản vẽ (bóc tách K8), giữ nguyên đơn giá hợp đồng. Dòng này bù phần chênh để giá trọn gói không đổi (anh chốt 02/12 và 03/12/2026 — việc 17)."
      }
-    ]
+    ],
+    "noteInternal": "Khối lượng theo bản vẽ (K8) – đơn giá hợp đồng – chủng loại thực tế; dòng C.ĐC giữ giá trọn gói"
    },
    {
     "code": "D",
@@ -639,8 +649,9 @@
         "qty": 0.05,
         "unitPrice": 60470000,
         "amount": 3023500,
-        "note": "5% x 60.470.000 (bảng gốc tính trên D.W.1–D.W.9, không gồm máy bơm); không tính trên các dòng bổ sung D.W.12–14",
-        "base": 60470000
+        "note": "5% × 60.470.000 (thành tiền D.W.1–D.W.9 theo hợp đồng)",
+        "base": 60470000,
+        "noteInternal": "5% x 60.470.000 (bảng gốc tính trên D.W.1–D.W.9, không gồm máy bơm); không tính trên các dòng bổ sung D.W.12–14"
        },
        {
         "code": "D.W.12",
@@ -650,10 +661,10 @@
         "unitPrice": 3000000,
         "amount": 3000000,
         "material": "Caesar",
-        "note": "Bổ sung 25/11/2026 (hợp đồng P1)",
         "qtyContract": 1,
         "amountContract": 3000000,
-        "qtySource": "K8"
+        "qtySource": "K8",
+        "noteInternal": "Bổ sung 25/11/2026 (hợp đồng P1)"
        },
        {
         "code": "D.W.13",
@@ -663,7 +674,7 @@
         "unitPrice": 1500000,
         "amount": 1500000,
         "material": "Caesar",
-        "note": "Bổ sung 25/11/2026 (hợp đồng P1)"
+        "noteInternal": "Bổ sung 25/11/2026 (hợp đồng P1)"
        },
        {
         "code": "D.W.14",
@@ -673,10 +684,10 @@
         "unitPrice": 2500000,
         "amount": 7500000,
         "material": "Rossi (Tân Á Đại Thành)",
-        "note": "Bổ sung 25/11/2026 (hợp đồng P1): bản vẽ có 03 BNN nhưng dự toán gốc thiếu",
         "qtyContract": 3,
         "amountContract": 7500000,
-        "qtySource": "K8"
+        "qtySource": "K8",
+        "noteInternal": "Bổ sung 25/11/2026 (hợp đồng P1): bản vẽ có 03 BNN nhưng dự toán gốc thiếu"
        }
       ]
      },
@@ -693,12 +704,14 @@
         "unitPrice": 1145705,
         "amount": 1145705,
         "kind": "adjust",
-        "note": "Khối lượng các dòng trên đã cập nhật theo bản vẽ (bóc tách K8), giữ nguyên đơn giá hợp đồng. Dòng này bù phần chênh để giá trọn gói không đổi (anh chốt 02/12 và 03/12/2026 — việc 17)."
+        "note": "Khối lượng các dòng trên theo bản vẽ, đơn giá theo hợp đồng. Dòng này bù phần chênh để giá trọn gói không đổi.",
+        "noteInternal": "Khối lượng các dòng trên đã cập nhật theo bản vẽ (bóc tách K8), giữ nguyên đơn giá hợp đồng. Dòng này bù phần chênh để giá trọn gói không đổi (anh chốt 02/12 và 03/12/2026 — việc 17)."
        }
       ]
      }
     ],
-    "note": "Số lượng theo bản vẽ điện, nước (K7/K8) – đơn giá hợp đồng; dòng D.ĐC giữ giá trọn gói"
+    "note": "Số lượng theo bản vẽ điện, nước; đơn giá theo hợp đồng",
+    "noteInternal": "Số lượng theo bản vẽ điện, nước (K7/K8) – đơn giá hợp đồng; dòng D.ĐC giữ giá trọn gói"
    },
    {
     "code": "E",
@@ -713,9 +726,9 @@
       "qty": 25,
       "unitPrice": 1500000,
       "amount": 37500000,
-      "note": "Đưa vào giá theo hợp đồng chốt 26/11/2026 (trước đó phiên A2 để = 0)",
       "highlighted": true,
-      "addedAt": "2026-11-26"
+      "addedAt": "2026-11-26",
+      "noteInternal": "Đưa vào giá theo hợp đồng chốt 26/11/2026 (trước đó phiên A2 để = 0)"
      },
      {"code": "E.3", "name": "Tôn chống thấm sàn mái", "unit": "m2", "qty": 25,"unitPrice": 500000,"amount": 12500000},
      {
@@ -734,8 +747,8 @@
       "qty": 2.88,
       "unitPrice": 2100000,
       "amount": 6048000,
-      "note": "Bảng gốc hiển thị 2,9 (làm tròn); thành tiền 6.048.000 tương ứng 2,88 m2",
-      "highlighted": true
+      "highlighted": true,
+      "noteInternal": "Bảng gốc hiển thị 2,9 (làm tròn); thành tiền 6.048.000 tương ứng 2,88 m2"
      },
      {"code": "E.6", "name": "Cổng cơ khí (tùy theo thiết kế)", "unit": "gói", "qty": 1,"unitPrice": 15000000,"amount": 15000000,"material": "Sắt hộp sơn màu theo thiết kế"}
     ]
@@ -756,11 +769,12 @@
    "priceNote": "Giá B là giá bán lẻ/thi công trọn gói trên web T11–12/2026, đã quy về chưa VAT (÷ 1,08) để so cùng mặt bằng với A; báo giá chính thức khi chủ nhà chọn.",
    "auxRule": {
     "default": true,
-    "text": "Tính lại vật liệu phụ theo tỷ lệ bảng gốc (anh chốt 02/12/2026 — mặc định bật): C.14 = 3% chênh lệch các dòng C.1–C.12; D.W.11 = 5% chênh lệch các dòng D.W.1–D.W.9",
+    "text": "Tính lại vật liệu phụ theo lựa chọn: C.14 = 3% các dòng C.1–C.12; D.W.11 = 5% các dòng D.W.1–D.W.9",
     "lines": {
      "C.14": {"rate": 0.03,"of": ["C.1", "C.2", "C.3", "C.4", "C.5", "C.6", "C.7", "C.8", "C.9", "C.10", "C.11", "C.12"]},
      "D.W.11": {"rate": 0.05,"of": ["D.W.1", "D.W.2", "D.W.3", "D.W.4", "D.W.5", "D.W.6", "D.W.7", "D.W.8", "D.W.9"]}
-    }
+    },
+    "textInternal": "Tính lại vật liệu phụ theo tỷ lệ bảng gốc (anh chốt 02/12/2026 — mặc định bật): C.14 = 3% chênh lệch các dòng C.1–C.12; D.W.11 = 5% chênh lệch các dòng D.W.1–D.W.9"
    },
    "totals": {"optionA": 413346650,"optionBDefault": 238575537,"delta": -174771113},
    "items": [
@@ -1454,7 +1468,8 @@
   ],
   "chosen": "s1",
   "chosenAt": "2026-12-06",
-  "chosenNote": "NEW HOUSE chốt phương án 1 (Hiện đại trắng – ghi) cho công trình này ngày 06/12/2026; chủ nhà vẫn xem được cả 3 phương án."
+  "chosenNote": "NEW HOUSE đề xuất phương án 1 (Hiện đại trắng – ghi) cho công trình này. Chủ nhà xem và chọn được cả 3 phương án.",
+  "chosenNoteInternal": "NEW HOUSE chốt phương án 1 (Hiện đại trắng – ghi) cho công trình này ngày 06/12/2026; chủ nhà vẫn xem được cả 3 phương án."
  },
  "schedule": {
   "note": "Tiến độ dự kiến 135 ngày (gồm thứ Bảy, Chủ nhật) chia 20 tuần, 9 mốc thanh toán theo paymentSchedule. day = ngày thứ n kể từ ngày khởi công (ngày khởi công = ngày 1). Công việc thuộc đợt có mốc đầu tiên ≥ ngày kết thúc. zones = vị trí công việc (cú pháp như estimate.locations, thêm part:<tên>@<tầng>), hiện dạng chữ. Ảnh nhà dựng tới hết từng đợt: gallery.progress.",
@@ -1663,9 +1678,10 @@
    "step": 1,
    "name": "Xin phép xây dựng",
    "doc": "XIN PHÉP XÂY DỰNG.pdf",
-   "note": "Nhà nội thành Đà Nẵng phải xin giấy phép xây dựng (chốt 01/12/2026)",
+   "note": "Nhà nội thành Đà Nẵng phải xin giấy phép xây dựng",
    "href": "xin-phep",
-   "short": "Xin phép"
+   "short": "Xin phép",
+   "noteInternal": "Nhà nội thành Đà Nẵng phải xin giấy phép xây dựng (chốt 01/12/2026)"
   },
   {"step": 2,"name": "Thiết kế kiến trúc, kết cấu, MEP", "doc": "KIẾN TRÚC.pdf, KẾT CẤU.pdf, MEP - ĐIỆN - NƯỚC - WIFI.pdf", "href": "ho-so", "short": "Thiết kế"},
   {"step": 3,"name": "Báo giá dự toán chi tiết", "doc": "DỰ TOÁN CHI TIẾT .png", "href": "du-toan", "short": "Dự toán"},
@@ -1674,7 +1690,7 @@
   {"step": 6,"name": "Nghiệm thu, bàn giao, bảo hành", "href": "bao-hanh", "short": "Bàn giao"}
  ],
  "designDocs": {
-  "note": "Hồ sơ thiết kế bản vẽ thi công của công trình mẫu (3 bộ, 83 bản vẽ + 3 bìa). Bản vẽ gốc đã che khung tên, chữ ký, tên đơn vị thiết kế trước khi đăng; web chỉ hiện danh mục. Số KT, MEP đánh tạm theo thứ tự trang (khung tên để trống).",
+  "note": "Hồ sơ thiết kế bản vẽ thi công của công trình mẫu (3 bộ, 83 bản vẽ + 3 bìa). Web hiện danh mục; bản vẽ đầy đủ giao cho chủ nhà khi ký hợp đồng.",
   "free": {"amount": 30100000,"unit": "m2", "qty": 215,"unitPrice": 140000,"text": "Miễn phí khi NEW HOUSE nhận thi công (mục A dự toán)"},
   "normValue": {"amount": 62000000,"text": "Giá trị thiết kế BVTC theo định mức PL VIII TT 36/2026, công trình cấp IV (tham khảo)"},
   "deliverables": [
@@ -1815,7 +1831,8 @@
      {"no": "MEP-30", "name": "Sơ đồ nguyên lý hệ thống tín hiệu (rack 9U, wifi, TV, camera)", "scale": null,"kind": "so_do"}
     ]
    }
-  ]
+  ],
+  "noteInternal": "Hồ sơ thiết kế bản vẽ thi công của công trình mẫu (3 bộ, 83 bản vẽ + 3 bìa). Bản vẽ gốc đã che khung tên, chữ ký, tên đơn vị thiết kế trước khi đăng; web chỉ hiện danh mục. Số KT, MEP đánh tạm theo thứ tự trang (khung tên để trống)."
  },
  "permit": {
   "required": true,
@@ -1912,7 +1929,7 @@
   "confirmed": {"date": "2026-12-06", "by": "UBND phường Ngũ Hành Sơn", "text": "Đã hỏi UBND phường Ngũ Hành Sơn (06/12/2026): công trình phải xin giấy phép xây dựng."}
  },
  "contracts": {
-  "note": "4 hình thức hợp đồng NEW HOUSE soạn cho công trình mẫu (bản P1b 01/12/2026). Giá trước VAT theo HĐ; VAT trong HĐ tạm tính 10%, thực tế tính theo ngày lập hóa đơn từng đợt (8% đến 31/12/2026, 10% từ 01/01/2027). Căn cứ: Luật Xây dựng 135/2025/QH15, NĐ 210/2026/NĐ-CP về hợp đồng xây dựng.",
+  "note": "4 hình thức hợp đồng NEW HOUSE soạn cho công trình mẫu. Giá trước VAT theo HĐ; VAT trong HĐ tạm tính 10%, thực tế tính theo ngày lập hóa đơn từng đợt (8% đến 31/12/2026, 10% từ 01/01/2027). Căn cứ: Luật Xây dựng 135/2025/QH15, NĐ 210/2026/NĐ-CP về hợp đồng xây dựng.",
   "vatRateContract": 10,
   "maskNote": "Bản mẫu đã ẩn thông tin cá nhân: tên chủ nhà = XXXXX; CCCD, địa chỉ, điện thoại, tài khoản = xxxxxx; số hợp đồng, ngày ký để trống.",
   "items": [
@@ -1920,7 +1937,7 @@
     "id": "tron-goi",
     "name": "Thi công trọn gói",
     "short": "Trọn gói",
-    "no": "....../2026/HĐTCXD-NH",
+    "no": "....../2027/HĐTCXD-NH",
     "recommended": true,
     "tagline": "NEW HOUSE lo toàn bộ vật tư, nhân công phần thô + hoàn thiện; một giá chốt",
     "priceType": "Giá trọn gói — không đổi trong suốt hợp đồng (điểm a khoản 2 Điều 6 NĐ 210/2026)",
@@ -1987,7 +2004,7 @@
     "id": "chia-khoa",
     "name": "Chìa khóa trao tay",
     "short": "Chìa khóa",
-    "no": "....../2026/HĐCKTT-NH",
+    "no": "....../2027/HĐCKTT-NH",
     "tagline": "Như trọn gói + NEW HOUSE thiết kế, xin giấy phép, bàn giao hồ sơ hoàn công",
     "priceType": "Giá trọn gói (điểm h khoản 2 Điều 8 + điểm a khoản 2 Điều 6 NĐ 210/2026)",
     "fixed": true,
@@ -2052,7 +2069,7 @@
     "id": "khoan-tho",
     "name": "Khoán thô + nhân công hoàn thiện",
     "short": "Khoán thô",
-    "no": "....../2026/HĐTH-NH",
+    "no": "....../2027/HĐTH-NH",
     "tagline": "NEW HOUSE cấp vật tư thô + làm toàn bộ nhân công; chủ nhà tự mua vật tư hoàn thiện, thiết bị",
     "priceType": "Đơn giá cố định — thanh toán theo khối lượng thực tế nghiệm thu (điểm b khoản 2 Điều 6 NĐ 210/2026)",
     "fixed": false,
@@ -2115,7 +2132,7 @@
     "id": "khoan-nc",
     "name": "Khoán nhân công",
     "short": "Khoán NC",
-    "no": "....../2026/HĐNC-NH",
+    "no": "....../2027/HĐNC-NH",
     "tagline": "NEW HOUSE làm nhân công + dụng cụ, cốp pha, giàn giáo; chủ nhà cấp toàn bộ vật tư, thiết bị",
     "priceType": "Đơn giá cố định — thanh toán theo khối lượng thực tế nghiệm thu (điểm b khoản 2 Điều 6 NĐ 210/2026)",
     "fixed": false,
@@ -2181,7 +2198,8 @@
    {"item": "Điện, nước thi công", "tron-goi": ["B"],"chia-khoa": ["B"],"khoan-tho": ["A"],"khoan-nc": ["A"]},
    {"item": "Bản vẽ hoàn công, hồ sơ bàn giao", "tron-goi": ["-"],"chia-khoa": ["B"],"khoan-tho": ["B", "Ghi nhận tuyến điện nước"],"khoan-nc": ["B", "Ghi nhận tuyến điện nước"]}
   ],
-  "matrixNote": "Theo nội dung từng hợp đồng (Điều 1, các phụ lục vật tư, phân định trách nhiệm). Ô “Điện, nước thi công” của HĐ trọn gói, chìa khóa: chi phí nằm trong giá trọn gói của Bên B."
+  "matrixNote": "Theo nội dung từng hợp đồng (Điều 1, các phụ lục vật tư, phân định trách nhiệm). Ô “Điện, nước thi công” của HĐ trọn gói, chìa khóa: chi phí nằm trong giá trọn gói của Bên B.",
+  "noteInternal": "4 hình thức hợp đồng NEW HOUSE soạn cho công trình mẫu (bản P1b 01/12/2026). Giá trước VAT theo HĐ; VAT trong HĐ tạm tính 10%, thực tế tính theo ngày lập hóa đơn từng đợt (8% đến 31/12/2026, 10% từ 01/01/2027). Căn cứ: Luật Xây dựng 135/2025/QH15, NĐ 210/2026/NĐ-CP về hợp đồng xây dựng."
  },
  "contact": {
   "phone": "0908 652 469",
@@ -2233,7 +2251,22 @@
   "schema": "D3-1.5",
   "date": "2026-12-07",
   "source": "Project D3/D3_du_toan_dinh_muc.json (phiên D3.5)",
-  "compareBasis": "Từng mục B–F: thành tiền HĐ (trọn gói) so với GXDTT định mức (đã gồm chi phí chung, thu nhập chịu thuế tính trước; chưa gồm nhà tạm, dự phòng, VAT). Tổng: Gxd + dự phòng so với giá HĐ."
+  "compareBasis": "Từng mục B–F: thành tiền HĐ (trọn gói) so với GXDTT định mức (đã gồm chi phí chung, thu nhập chịu thuế tính trước; chưa gồm nhà tạm, dự phòng, VAT). Tổng: Gxd + dự phòng so với giá HĐ.",
+  "public": {
+   "note": "Nguồn, giả định viết cho khách đọc; bản đầy đủ có mã phiên ở D3 (nguon, thamSo.giaDinh) không đưa lên web.",
+   "sources": [
+    "Khối lượng: đo theo bản vẽ kiến trúc, kết cấu, điện nước",
+    "Định mức: Thông tư 38/2026, Phụ lục II và III",
+    "Giá: nhân công QĐ 1394/QĐ-SXD, ca máy QĐ 1393/QĐ-SXD, vật liệu Thông báo 21084/SXD-QLCL của Sở Xây dựng Đà Nẵng (khu vực IIa); vật tư chưa có giá công bố lấy theo báo giá thị trường; hoàn thiện, thiết bị theo đơn giá hợp đồng",
+    "Tổng hợp chi phí: Thông tư 36/2026, Phụ lục II và III; quản lý dự án, tư vấn theo Phụ lục VIII Thông tư 38/2026, nhà cấp IV"
+   ],
+   "assumptions": [
+    "Dự phòng khối lượng 3%",
+    "Chỉ số giá năm liền kề 1,0529 (QĐ 1213/QĐ-SXD, quý III/2026)",
+    "Đổ đất thừa cách công trình 5 km",
+    "Một số vật tư phụ lấy giá ước tính, khoảng 0,1% giá vật liệu"
+   ]
+  }
  },
  "overview": {
   "heroImage": "at1-pho-ban-ngay",

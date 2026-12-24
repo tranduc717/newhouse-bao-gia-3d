@@ -188,25 +188,20 @@ function ChoiceNote() {
 }
 
 function Totals({ total }: { total: number }) {
-  const adj = project.estimate.adjustments;
   return <section className="card space-y-2 p-4 text-sm">
     <div className="flex justify-between gap-2"><span>Tổng dự toán <span className="text-navy/50">(B + C + D + E + F; mục A miễn phí)</span></span><b className="num">{vnd(total)}</b></div>
     <div className="flex justify-between gap-2 text-base"><span className="font-semibold text-navy">Giá hợp đồng trọn gói</span><b className="num text-brick">{vnd(project.contract.value)} đ</b></div>
     <div className="text-xs text-navy/60">{project.contract.valueInWords} · làm tròn tới hàng trăm nghìn · chưa gồm VAT ({vatSchedule.map(v => `${v.ratePercent}% ${v.validTo ? `hóa đơn đến ${ddmmyyyy(v.validTo)}` : `từ ${ddmmyyyy(v.validFrom)}`}`).join(', ')}, theo ngày hóa đơn từng đợt)</div>
     <VatEstimate />
     <ChoiceNote />
-    <details className="rounded-lg bg-beige/50 p-2 text-xs text-navy/80">
-      <summary className="cursor-pointer font-medium text-navy">So với bảng gốc {vnd(project.estimate.originalSheet.total)}</summary>
-      <ul className="mt-1 space-y-0.5">{adj.map(a => <li key={a.code} className="flex justify-between gap-2"><span>{a.code}: {a.text}</span><b className="num whitespace-nowrap">+{vnd(a.delta)}</b></li>)}</ul>
-    </details>
   </section>;
 }
 
-/** Việc 17: KL dòng C, D theo bản vẽ (K8), giữ đơn giá + giá trọn gói */
+/** KL dòng C, D theo bản vẽ (K8), giữ đơn giá + giá trọn gói */
 function QtyNotice({ onShow }: { onShow: () => void }) {
   const q = quantityUpdate; const n = sections.flatMap(sectionItems).filter(i => i.qtyContract !== undefined && i.qty !== i.qtyContract).length;
   return <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3 text-xs leading-relaxed text-navy/85">
-    <b className="text-navy">Khối lượng mục C, D đã cập nhật theo bản vẽ</b> ({n} dòng, bóc tách K8) — giữ nguyên đơn giá hợp đồng; dòng <b>C.ĐC</b> <span className="num">+{vnd(q.adjustments['C.ĐC'])}</span> và <b>D.ĐC</b> <span className="num">+{vnd(q.adjustments['D.ĐC'])}</span> bù phần chênh nên <b>giá trọn gói không đổi</b>. Sơn C.9 giữ m² sàn (bản vẽ tính m² tường).
+    <b className="text-navy">Khối lượng mục C, D đã cập nhật theo bản vẽ</b> ({n} dòng) — giữ nguyên đơn giá hợp đồng; dòng <b>C.ĐC</b> <span className="num">+{vnd(q.adjustments['C.ĐC'])}</span> và <b>D.ĐC</b> <span className="num">+{vnd(q.adjustments['D.ĐC'])}</span> bù phần chênh nên <b>giá trọn gói không đổi</b>. Sơn C.9 giữ m² sàn (bản vẽ tính m² tường).
     <button onClick={onShow} className="ml-1 font-medium text-brick">Xem các dòng →</button>
   </div>;
 }

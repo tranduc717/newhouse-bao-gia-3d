@@ -1,10 +1,10 @@
 ::c **CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM**
 ::c **Độc lập – Tự do – Hạnh phúc**
 ::c ───────────
-::r *Đà Nẵng, ngày ...... tháng ...... năm 2026*
+::r *Đà Nẵng, ngày ...... tháng ...... năm 2027*
 # HỢP ĐỒNG THI CÔNG XÂY DỰNG
 ::c **KHOÁN PHẦN THÔ VÀ NHÂN CÔNG HOÀN THIỆN**
-::c *Số: ....../2026/HĐTH-NH*
+::c *Số: ....../2027/HĐTH-NH*
 **Công trình:** NHÀ Ở GIA ĐÌNH
 **Địa điểm:** Đường Phạm Như Hiền, P. Ngũ Hành Sơn, TP. Đà Nẵng
 > - Căn cứ Luật Xây dựng số 135/2025/QH15 ngày 10/12/2025 của Quốc hội;
@@ -13,7 +13,7 @@
 > - Căn cứ Nghị định số 210/2026/NĐ-CP ngày 15/6/2026 của Chính phủ quy định chi tiết và hướng dẫn thi hành một số điều của Luật Xây dựng về hợp đồng xây dựng;
 > - Căn cứ hồ sơ thiết kế xây dựng công trình (kiến trúc, kết cấu, điện nước) và Bảng tính dự toán xây dựng đã được hai bên thống nhất;
 > - Căn cứ nhu cầu và khả năng thực hiện của hai bên.
-Hôm nay, ngày ...... tháng ...... năm 2026, tại ......................................., chúng tôi gồm có:
+Hôm nay, ngày ...... tháng ...... năm 2027, tại ......................................., chúng tôi gồm có:
 **BÊN GIAO THẦU (BÊN A): CHỦ ĐẦU TƯ**
 | Số CCCD | xxxxxx Ngày cấp: xxxxxx |
 |---|---|
@@ -56,7 +56,7 @@ Hôm nay, ngày ...... tháng ...... năm 2026, tại ..........................
 **3. Vật tư do Bên A cấp:** Bên B thông báo nhu cầu (loại, khối lượng, ngày cần) trước ít nhất 05 ngày; nhận, kiểm đếm có biên bản; bảo quản và sử dụng đúng mục đích. Hư hỏng, mất mát do lỗi bảo quản hoặc hao hụt vượt mức cho phép (gạch ốp lát khổ ≤ 600 mm: 3%; khổ lớn hơn và đá granite: 5%; sơn, bột bả: 3%) thì Bên B bồi thường theo giá mua có hóa đơn.
 **4. Nghiệm thu trước khi che khuất** (điểm c khoản 2 Điều 9 Nghị định số 210/2026/NĐ-CP): Bên B báo trước 01 ngày; chưa có biên bản nghiệm thu thì không thi công che lấp. Các mốc bắt buộc: (1) hố móng, cốt thép móng; (2) cốt thép, cốp pha từng sàn trước khi đổ bê tông; (3) xây tô; (4) điện nước âm, có thử áp lực đường cấp nước, chụp ảnh lưu hồ sơ; (5) chống thấm, có ngâm thử 24 giờ; (6) ốp lát, sơn bả, lắp đặt thiết bị; (7) nghiệm thu bàn giao, vận hành điện nước.
 ## Điều 3. Thời gian và tiến độ
-Thời gian thi công: **4,5 tháng (135 ngày)** kể từ ngày khởi công đến ngày nghiệm thu bàn giao (gồm cả thứ Bảy, Chủ nhật). Ngày khởi công: ....../....../2026. Ngày hoàn thành: ....../....../20......
+Thời gian thi công: **4,5 tháng (135 ngày)** kể từ ngày khởi công đến ngày nghiệm thu bàn giao (gồm cả thứ Bảy, Chủ nhật). Ngày khởi công: ....../01/2027. Ngày hoàn thành: ....../....../20......
 Bên B chậm tiến độ quá 10% tổng thời gian thi công (13,5 ngày) do lỗi của mình thì bị phạt 2% giá trị hợp đồng tạm tính trước thuế GTGT. Thời gian được kéo dài tương ứng khi chậm do Bên A cấp vật tư hoàn thiện không đúng thời hạn đã được thông báo, thay đổi thiết kế, Bên A chậm nghiệm thu, thanh toán hoặc do bất khả kháng; các trường hợp này phải được hai bên xác nhận bằng văn bản và ghi vào nhật ký thi công.
 ## Điều 4. Quyền và nghĩa vụ của Bên A
 - Cung cấp vật tư, thiết bị hoàn thiện đúng chủng loại, đủ số lượng, đúng thời hạn Bên B đã thông báo; giao nhận có biên bản.
