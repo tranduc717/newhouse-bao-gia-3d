@@ -36,13 +36,15 @@ export interface Contact { phone: string; phoneE164: string; zalo: string; zaloS
 
 // A9: thư viện ảnh sa bàn (project.json → gallery)
 export interface GalleryItem { id: string; group: string; caption: string; w: number; h: number; widths: number[]; level?: LevelKey }
+/** Ảnh tiến độ: label = tên ảnh (1A, 2B, 3…); day = ngày thi công của ảnh (0 = trước khởi công); top = ảnh cùng lúc nhìn từ trên cao */
+export interface ProgressItem { stage: number; id: string; label: string; day: number; caption: string; top?: string }
 export interface Gallery {
   note: string; label: string; dir: string;
   groups: { id: string; name: string }[];
   items: GalleryItem[];
   dayNight: { day: string; night: string };
   planBox: { left: number; top: number; width: number; height: number; lotLength_m: number; lotWidth_m: number; front: 'left'; axisA: 'top' };
-  progress: { note: string; dir: string; w: number; h: number; widths: number[]; items: { stage: number; id: string }[]; done: string };
+  progress: { note: string; dir: string; w: number; h: number; widths: number[]; items: ProgressItem[]; done: string };
 }
 export interface Locations { note: string; partLabels: Record<string, string>; partLevels: Record<string, LevelKey[]>; map: Record<string, string[]> }
 

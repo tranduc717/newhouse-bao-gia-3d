@@ -240,9 +240,20 @@ console.log(`Dòng: ${lines} · Tổng: ${total.toLocaleString('vi-VN')} · HĐ:
     const b = g.planBox; if (!(b.left > 0 && b.top > 0 && b.left + b.width < 1 && b.top + b.height < 1)) errs.push('gallery.planBox ra ngoài ảnh');
     for (const r of p.building.rooms.items) if (!(r.y[0] >= 0 && r.y[1] <= b.lotLength_m && r.x[0] >= 0 && r.x[1] <= b.lotWidth_m)) errs.push(`Phòng ${r.id} ra ngoài lô — nhãn lệch ảnh`);
     for (const k of ['day', 'night']) if (!ids.has(g.dayNight[k])) errs.push(`gallery.dayNight.${k} không có ảnh`);
-    if (g.progress.items.length !== ps.stages.length) errs.push('Ảnh tiến độ ≠ số đợt');
-    g.progress.items.forEach((x, i) => { if (x.stage !== i + 1) errs.push(`Ảnh tiến độ ${i + 1} sai đợt`); for (const w of g.progress.widths) file(`${g.progress.dir}${x.id}-${w}.webp`, LIM_S, `Ảnh tiến độ đợt ${x.stage}`); });
-    for (const w of g.progress.widths) file(`${g.progress.dir}${g.progress.done}-${w}.webp`, LIM_S, 'Ảnh nhà hoàn thành');
+    { // A9c: 12 ảnh cùng góc (1A, 1B · 2A, 2B, 2C · 3–9) + 5 ảnh từ trên cao cho đợt 1–2; ảnh cuối mỗi đợt = ngày mốc
+      const pg = g.progress, IDS = ['1a', '1b', '2a', '2b', '2c', '3', '4', '5', '6', '7', '8', '9'].map(x => `dot-${x}`);
+      if (JSON.stringify(pg.items.map(x => x.id)) !== JSON.stringify(IDS)) errs.push(`Ảnh tiến độ phải đúng thứ tự ${IDS.join(', ')}`);
+      if (Math.abs(pg.w / pg.h - 16 / 9) > 0.001) errs.push('Ảnh tiến độ phải khổ 16:9');
+      pg.items.forEach((x, i) => {
+        if (x.label.toLowerCase() !== x.id.slice(4) || x.stage !== parseInt(x.label)) errs.push(`Ảnh tiến độ ${x.id}: sai đợt/nhãn`);
+        if (!x.caption) errs.push(`Ảnh tiến độ ${x.id}: thiếu chú thích`);
+        if (i && x.day <= pg.items[i - 1].day) errs.push(`Ảnh tiến độ ${x.id}: ngày không tăng`);
+        if (pg.items[i + 1]?.stage !== x.stage && x.day !== sc.milestones.find(m => m.stage === x.stage)?.day) errs.push(`Ảnh tiến độ ${x.id}: ngày ≠ mốc đợt ${x.stage}`);
+        if ((x.stage <= 2) !== !!x.top || (x.top && x.top !== `${x.id}-can`)) errs.push(`Ảnh tiến độ ${x.id}: ảnh từ trên cao chỉ và phải có ở đợt 1–2`);
+        for (const id of [x.id, x.top].filter(Boolean)) for (const w of pg.widths) file(`${pg.dir}${id}-${w}.webp`, LIM_S, `Ảnh tiến độ ${id}`);
+      });
+      if (!pg.items.some(x => x.id === pg.done && x.stage === ps.stages.length)) errs.push('Ảnh nhà hoàn thành phải là ảnh đợt cuối');
+    }
     for (const c of ci.items) { const v = c.visual; if (!v?.img) { errs.push(`${c.id}: thiếu visual.img`); continue; }
       for (const id of [v.img, v.imgB].filter(Boolean)) for (const w of id.startsWith('ab5') ? [600, 900] : [600, 1200]) file(`${ci.visualDir}${id}-${w}.webp`, LIM_S, `Ảnh A/B ${c.id}`); }
     const loc = p.estimate.locations;
@@ -255,7 +266,7 @@ console.log(`Dòng: ${lines} · Tổng: ${total.toLocaleString('vi-VN')} · HĐ:
     file(p.overview.ogImage, 300 * 1024, 'og:image');
     const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
     if (!html.includes(`/${p.overview.ogImage}"`)) errs.push('index.html thiếu og:image = overview.ogImage');
-    console.log(`Sa bàn ảnh: ${g.items.length} ảnh (${g.groups.map(x => `${x.name} ${g.items.filter(i => i.group === x.id).length}`).join(' · ')}) · ${Math.round(bytes / 1024)} KB cả 2 cỡ · tiến độ ${g.progress.items.length} ảnh · A/B ${ci.items.length} hạng mục`);
+    console.log(`Sa bàn ảnh: ${g.items.length} ảnh (${g.groups.map(x => `${x.name} ${g.items.filter(i => i.group === x.id).length}`).join(' · ')}) · ${Math.round(bytes / 1024)} KB cả 2 cỡ · tiến độ ${g.progress.items.length} ảnh + ${g.progress.items.filter(x => x.top).length} từ trên cao · A/B ${ci.items.length} hạng mục`);
   }
 }
 console.log(errs.length ? 'LỖI:\n' + errs.slice(0, 60).join('\n') : 'ĐẠT: mọi dòng, tiểu mục, tổng, HĐ, 9 đợt, vị trí dòng, tiến độ, nghỉ Tết, phương án A/B, phối màu, hồ sơ, xin phép, 4 hợp đồng, việc 17, dự toán định mức, ảnh sa bàn khớp');

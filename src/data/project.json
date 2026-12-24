@@ -1,5 +1,5 @@
 {
- "schemaVersion": "2.5",
+ "schemaVersion": "2.6",
  "meta": {
   "id": "nha-o-gia-dinh-3-tang-dn-2026",
   "title": "Báo giá thi công nhà ở gia đình 2 tầng + tum – Đà Nẵng",
@@ -8,8 +8,8 @@
   "currency": "VND",
   "purpose": "Trang mẫu quảng cáo công khai – thông tin cá nhân chủ nhà và nhà thầu gốc đã ẩn",
   "createdAt": "2026-11-20",
-  "updatedAt": "2026-12-23",
-  "session": "A10",
+  "updatedAt": "2026-12-24",
+  "session": "A9c",
   "sources": ["HỢP ĐỒNG THI CÔNG (PDF)", "DỰ TOÁN CHI TIẾT (PNG)", "XIN PHÉP XÂY DỰNG (PDF)", "KIẾN TRÚC / KẾT CẤU / MEP (PDF)"],
   "changelog": [
    {"session": "A1", "date": "2026-11-20", "text": "Nhập 56 dòng dự toán, hợp đồng, 9 đợt thanh toán, bảo hành, vật tư"},
@@ -98,7 +98,8 @@
     "session": "A10",
     "date": "2026-12-23",
     "text": "v2.5: khởi công dự kiến 15/02/2027 + nghỉ Tết 10 ngày (schedule.tetBreakDays, tetDates) — 135 ngày thi công không đổi; about (người phụ trách, projects ẩn); legal (điều khoản, bảo mật form); process.short. Số liệu giá không đổi."
-   }
+   },
+   {"session": "A9c", "date": "2026-12-24", "text": "v2.6: 12 ảnh tiến độ mới thay 9 ảnh tạm (đợt 1: 1A, 1B; đợt 2: 2A, 2B, 2C) + 5 ảnh từ trên cao cho đợt 1–2. Số liệu không đổi."}
   ]
  },
  "brand": {
@@ -2284,23 +2285,26 @@
   "dayNight": {"day": "at1-pho-ban-ngay", "night": "at2-pho-ban-dem"},
   "planBox": {"left": 0.2536,"top": 0.4063,"width": 0.6318,"height": 0.2049,"lotLength_m": 20,"lotWidth_m": 5,"front": "left", "axisA": "top"},
   "progress": {
-   "note": "Ảnh tĩnh chụp tự động từ mô hình 3D A8 (tag git a8-3d) — nhà dựng tới hết từng đợt, cùng một góc. Màu đỏ: việc làm trong đợt; khối mờ: chưa làm. done = nhà hoàn thành, không tô (hiện khi chưa chọn đợt).",
+   "note": "Ảnh minh họa làm bằng AI từ mô hình SketchUp (NHA-DAI-NGA_TIENDO.skp), soát khớp mô hình 24/12/2026. 12 ảnh trùng khung; ảnh cuối mỗi đợt = lúc đạt mốc. top = cùng lúc đó nhìn từ trên cao (đợt 1–2). done = ảnh hiện khi chưa chọn đợt.",
    "dir": "anh/tien-do/",
    "w": 1200,
-   "h": 800,
+   "h": 675,
    "widths": [600,1200],
    "items": [
-    {"stage": 1,"id": "dot-1"},
-    {"stage": 2,"id": "dot-2"},
-    {"stage": 3,"id": "dot-3"},
-    {"stage": 4,"id": "dot-4"},
-    {"stage": 5,"id": "dot-5"},
-    {"stage": 6,"id": "dot-6"},
-    {"stage": 7,"id": "dot-7"},
-    {"stage": 8,"id": "dot-8"},
-    {"stage": 9,"id": "dot-9"}
+    {"stage": 1,"id": "dot-1a", "label": "1A", "day": 0,"caption": "Lô đất còn cỏ, bốn cọc mốc ranh", "top": "dot-1a-can"},
+    {"stage": 1,"id": "dot-1b", "label": "1B", "day": 2,"caption": "Dọn mặt bằng, định vị tim trục, lán trại, tập kết vật tư", "top": "dot-1b-can"},
+    {"stage": 2,"id": "dot-2a", "label": "2A", "day": 6,"caption": "Đào xong hố móng", "top": "dot-2a-can"},
+    {"stage": 2,"id": "dot-2b", "label": "2B", "day": 18,"caption": "Móng băng, tường bó nền; bể tự hoại và hố ga chưa đậy nắp", "top": "dot-2b-can"},
+    {"stage": 2,"id": "dot-2c", "label": "2C", "day": 20,"caption": "Lấp đất, đậy nắp bể tự hoại và hố ga, đắp cát nền", "top": "dot-2c-can"},
+    {"stage": 3,"id": "dot-3", "label": "3", "day": 38,"caption": "Cột tầng 1, đổ xong sàn tầng 2"},
+    {"stage": 4,"id": "dot-4", "label": "4", "day": 55,"caption": "Cột tầng 2, đổ xong sàn tầng tum"},
+    {"stage": 5,"id": "dot-5", "label": "5", "day": 70,"caption": "Đổ xong sàn mái, xây xong tường tầng 1"},
+    {"stage": 6,"id": "dot-6", "label": "6", "day": 88,"caption": "Tô xong tường tầng 1, tầng 2; tường tum đã xây"},
+    {"stage": 7,"id": "dot-7", "label": "7", "day": 105,"caption": "Tô xong tầng tum; chống thấm, ốp lát"},
+    {"stage": 8,"id": "dot-8", "label": "8", "day": 122,"caption": "Sơn nước, lắp cửa, lan can, mái che, bồn nước"},
+    {"stage": 9,"id": "dot-9", "label": "9", "day": 135,"caption": "Hoàn thành, bàn giao nhà"}
    ],
-   "done": "hoan-thanh"
+   "done": "dot-9"
   }
  },
  "about": {

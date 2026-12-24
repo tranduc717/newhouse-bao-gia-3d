@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { gallery, milestones, paymentStages, project, schedule, tasks, vatSchedule } from '../data/project';
 import { imgUrl, srcSet, whereOfKeys } from '../lib/gallery';
-import type { ScheduleTask } from '../data/types';
+import type { ProgressItem, ScheduleTask } from '../data/types';
 import { TET_MAX, breakDuring, calDay, dateOfDay, diffDays, milestoneDay, paymentPlan, scheduleIssues, setStartDate, setTetDays, stageOfTask, stageStartDay, tasksOfStage, todayIso, useCalendar, type PayPlan, type PayRow, type SiteCalendar } from '../lib/schedule';
 import { checkEstimate } from '../lib/estimate';
 import { ddmmyyyy, vnd } from '../lib/format';
@@ -11,8 +11,13 @@ import { Input } from '../components/ui/input';
 import PrintButton from '../print/PrintButton';
 import { TienDoDoc } from '../print/docs';
 
-type Sel = { k: 'stage'; n: number } | { k: 'task'; id: string } | null;
+/** img = thứ tự ảnh trong gallery.progress.items (đợt 1, 2 có nhiều ảnh) */
+type Sel = { k: 'stage'; n: number; img: number } | { k: 'task'; id: string } | null;
 const N = milestones.length;
+const PG = gallery.progress, SHOTS = PG.items;
+const lastShot = (n: number) => SHOTS.map(x => x.stage).lastIndexOf(n);
+/** Ảnh hợp với một việc: ảnh đầu tiên của đợt chụp từ ngày xong việc trở đi */
+const shotOfTask = (t: ScheduleTask) => { const n = stageOfTask(t), i = SHOTS.findIndex(x => x.stage === n && x.day >= t.end); return i < 0 ? lastShot(n) : i; };
 const dm = (iso: string) => { const [, m, d] = iso.split('-'); return `${d}/${m}`; };
 const taskById = (id: string) => tasks.find(t => t.id === id)!;
 const rateCls = (r: number) => (r < 10 ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-800');
@@ -23,51 +28,58 @@ export default function SchedulePage() {
   const [sel, setSel] = useState<Sel>(null);
   const [showImg, setShowImg] = useState(true);
   const [playing, setPlaying] = useState(false);
+  const [high, setHigh] = useState(false); // xem từ trên cao (đợt 1–2)
   const issues = useMemo(() => [...scheduleIssues(), ...checkEstimate().issues], [cal]);
 
   const selTask = sel?.k === 'task' ? taskById(sel.id) : null;
   const selStage = sel?.k === 'stage' ? sel.n : selTask ? stageOfTask(selTask) : null;
   const where = useMemo(() => (selTask ? whereOfKeys(selTask.zones) : null), [selTask]);
 
-  const pickStage = (n: number) => { setPlaying(false); setSel(s => (s?.k === 'stage' && s.n === n ? null : { k: 'stage', n })); if (!showImg) setShowImg(true); };
+  const shot = sel?.k === 'stage' ? sel.img : selTask ? shotOfTask(selTask) : null;
+  const at = (i: number): Sel => ({ k: 'stage', n: SHOTS[i].stage, img: i });
+
+  const pickStage = (n: number) => { setPlaying(false); setSel(s => (s?.k === 'stage' && s.n === n ? null : at(lastShot(n)))); if (!showImg) setShowImg(true); };
   const pickTask = (id: string) => { setPlaying(false); setSel(s => (s?.k === 'task' && s.id === id ? null : { k: 'task', id })); if (!showImg) setShowImg(true); };
-  const step = (d: number) => { setPlaying(false); setSel({ k: 'stage', n: Math.min(N, Math.max(1, (selStage ?? (d > 0 ? 0 : N + 1)) + d)) }); };
+  const pickShot = (i: number) => { setPlaying(false); setSel(at(i)); };
+  const step = (d: number) => pickShot(Math.min(SHOTS.length - 1, Math.max(0, (shot ?? (d > 0 ? -1 : SHOTS.length)) + d)));
 
   useEffect(() => {
     if (!playing) return;
     const id = window.setInterval(() => setSel(s => {
-      const n = s?.k === 'stage' ? s.n + 1 : 1;
-      if (n > N) { setPlaying(false); return s; }
-      return { k: 'stage', n };
-    }), 1600);
+      const i = s?.k === 'stage' ? s.img + 1 : 0;
+      if (i >= SHOTS.length) { setPlaying(false); return s; }
+      return at(i);
+    }), 1800);
     return () => window.clearInterval(id);
   }, [playing]);
-  const play = () => { if (playing) { setPlaying(false); return; } setShowImg(true); setSel({ k: 'stage', n: 1 }); setPlaying(true); };
+  const play = () => { if (playing) { setPlaying(false); return; } setShowImg(true); setHigh(false); setSel(at(0)); setPlaying(true); };
 
   return <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(320px,36%)] lg:gap-6 lg:px-8 lg:py-10">
-    {/* ───── Ảnh tĩnh: nhà dựng tới hết đợt đang chọn (chụp từ mô hình A8) */}
-    <div className="sticky top-[var(--hh)] z-20 border-b border-navy/25 bg-paper lg:order-2 lg:top-[calc(var(--hh)+1.5rem)] lg:h-[400px] lg:rounded-2xl lg:border lg:bg-[#f6f1e8]">
-      <div className={`relative overflow-hidden transition-[height] lg:h-full ${showImg ? 'h-[36dvh]' : 'h-0'} lg:!h-full`}>
-        {showImg && <StageImage stage={selStage} />}
-        <div className="absolute left-2 top-2 flex gap-1">
-          <button className="btn !px-2 !py-1 text-xs" onClick={() => step(-1)} aria-label="Đợt trước"><Icon name="chevron" className="size-4 rotate-180" /></button>
-          <button className={`btn !px-2 !py-1 text-xs ${playing ? 'btn-on' : ''}`} onClick={play}>{playing ? 'Dừng' : 'Phát 9 đợt'}</button>
-          <button className="btn !px-2 !py-1 text-xs" onClick={() => step(1)} aria-label="Đợt sau"><Icon name="chevron" className="size-4" /></button>
-        </div>
-        <div className="pointer-events-none absolute inset-x-2 bottom-2 flex justify-center">
-          <div className="pointer-events-auto max-w-full rounded-xl bg-card/95 px-3 py-2 text-xs shadow backdrop-blur">
-            {sel ? <div className="flex items-start gap-2">
-              <div className="min-w-0">
-                {selTask
-                  ? <><div className="truncate font-semibold text-navy">{selTask.name}</div>
-                    <div className="num text-navy/70">Ngày {selTask.start}–{selTask.end} · {ddmmyyyy(dateOfDay(start, selTask.start))} → {ddmmyyyy(dateOfDay(start, selTask.end))} · thuộc đợt {stageOfTask(selTask)}</div>
-                    {where && <div className="truncate text-navy/70">Vị trí: {where.text}</div>}</>
-                  : <><div className="font-semibold text-navy">Hết đợt {selStage} · ngày {milestoneDay(selStage!)} · <span className="num">{ddmmyyyy(dateOfDay(start, milestoneDay(selStage!)))}</span></div>
-                    <div className="text-navy/70"><span className="font-medium text-brick">Tô đỏ</span>: {tasksOfStage(selStage!).length} việc làm trong đợt · khối mờ: chưa làm</div></>}
-              </div>
-              <button onClick={() => { setPlaying(false); setSel(null); }} aria-label="Bỏ chọn"><Icon name="close" className="size-4 text-navy/60" /></button>
-            </div> : <span className="text-navy/70">Nhà hoàn thành · chạm một <b>đợt</b> hoặc <b>công việc</b> để xem nhà dựng tới đâu</span>}
+    {/* ───── Ảnh sa bàn: nhà dựng tới đâu ở đợt đang chọn (12 ảnh cùng góc + 5 ảnh từ trên cao) */}
+    <div className="sticky top-[var(--hh)] z-20 border-b border-navy/25 bg-paper lg:order-2 lg:top-[calc(var(--hh)+1.5rem)] lg:self-start lg:border lg:bg-card">
+      <div className={`${showImg ? '' : 'hidden'} lg:block`}>
+        <div className="flex items-center gap-1 px-2 py-1.5">
+          <button className="btn !px-2 !py-1 text-xs" onClick={() => step(-1)} aria-label="Ảnh trước"><Icon name="chevron" className="size-4 rotate-180" /></button>
+          <button className={`btn whitespace-nowrap !px-2 !py-1 text-xs ${playing ? 'btn-on' : ''}`} onClick={play}>{playing ? 'Dừng' : 'Phát 9 đợt'}</button>
+          <button className="btn !px-2 !py-1 text-xs" onClick={() => step(1)} aria-label="Ảnh sau"><Icon name="chevron" className="size-4" /></button>
+          <div className="ml-auto flex gap-1" role="group" aria-label="Các ảnh trong đợt">
+            {shot !== null && SHOTS.filter(x => x.stage === SHOTS[shot].stage).length > 1 && SHOTS.map((x, i) => x.stage === SHOTS[shot].stage
+              && <button key={x.id} className={`btn num !px-2.5 !py-1 text-xs ${i === shot ? 'btn-on' : ''}`} aria-pressed={i === shot} aria-label={`Ảnh ${x.label}: ${x.caption}`} onClick={() => pickShot(i)}>{x.label}</button>)}
           </div>
+        </div>
+        <StageImage it={shot === null ? null : SHOTS[shot]} next={shot === null ? null : SHOTS[shot + 1] ?? null} high={high} onHigh={setHigh} />
+        <div className="min-h-[52px] px-3 py-2 text-xs">
+          {sel && shot !== null ? <div className="flex items-start gap-2">
+            <div className="min-w-0 flex-1">
+              {selTask
+                ? <><div className="truncate font-semibold text-navy">{selTask.name}</div>
+                  <div className="num text-navy/70">Ngày {selTask.start}–{selTask.end} · {ddmmyyyy(dateOfDay(start, selTask.start))} → {ddmmyyyy(dateOfDay(start, selTask.end))} · thuộc đợt {stageOfTask(selTask)}</div>
+                  {where && <div className="truncate text-navy/70">Vị trí: {where.text}</div>}</>
+                : <><div className="font-semibold text-navy">{SHOTS[shot].label !== String(SHOTS[shot].stage) && `${SHOTS[shot].label} · `}{SHOTS[shot].caption}</div>
+                  <div className="num text-navy/70">{shot === lastShot(SHOTS[shot].stage) ? `Hết đợt ${SHOTS[shot].stage} · ` : `Trong đợt ${SHOTS[shot].stage} · `}{SHOTS[shot].day ? `ngày ${SHOTS[shot].day} · ${ddmmyyyy(dateOfDay(start, SHOTS[shot].day))}` : 'trước ngày khởi công'}</div></>}
+            </div>
+            <button className="-m-1 p-1" onClick={() => { setPlaying(false); setSel(null); }} aria-label="Bỏ chọn"><Icon name="close" className="size-4 text-navy/60" /></button>
+          </div> : <span className="text-navy/70">Nhà hoàn thành. Chạm một <b>đợt</b> hoặc <b>công việc</b> để xem nhà dựng tới đâu.</span>}
         </div>
       </div>
       <button onClick={() => setShowImg(v => !v)} className="flex w-full items-center justify-center gap-1 py-1 text-[12px] font-medium text-navy/70 lg:hidden">
@@ -88,14 +100,25 @@ export default function SchedulePage() {
   </div>;
 }
 
-/* ───────── Ảnh nhà dựng tới hết đợt (gallery.progress) — cùng một góc nhìn, ảnh tĩnh nhẹ */
-const PG = gallery.progress;
-function StageImage({ stage }: { stage: number | null }) {
-  const id = stage ? PG.items.find(x => x.stage === stage)!.id : PG.done;
-  return <div className="relative grid h-full w-full place-items-center overflow-hidden bg-[#f6f1e8]">
-    <img key={id} src={imgUrl(PG.dir, id, PG.widths[0])} srcSet={srcSet(PG.dir, id, PG.widths)} sizes="(min-width: 1024px) 36vw, 100vw" width={PG.w} height={PG.h}
-      alt={stage ? `Ảnh minh họa: nhà dựng tới hết đợt ${stage}` : 'Ảnh minh họa: nhà hoàn thành'} className="h-full w-full object-contain" decoding="async" />
-    <span className="pointer-events-none absolute right-2 top-2 bg-card/90 px-2 py-0.5 text-[12px] font-medium text-navy shadow">{gallery.label} · {stage ? `đợt ${stage}/${PG.items.length}` : 'hoàn thành'}</span>
+/* ───────── Ảnh tiến độ (gallery.progress): 12 ảnh trùng khung nên chuyển mờ dần; đợt 1–2 có thêm góc từ trên cao */
+function StageImage({ it, next, high, onHigh }: { it: ProgressItem | null; next: ProgressItem | null; high: boolean; onHigh: (v: boolean) => void }) {
+  const top = high && !!it?.top;
+  const id = it ? (top ? it.top! : it.id) : PG.done;
+  const [under, setUnder] = useState<string | null>(null); // ảnh đã hiện xong, nằm dưới trong lúc ảnh mới hiện dần
+  const [ready, setReady] = useState<string | null>(null);
+  const sizes = '(min-width: 1024px) 36vw, 100vw';
+  const nextId = next && (top ? next.top ?? next.id : next.id);
+  useEffect(() => { if (ready !== id || !nextId) return; const im = new Image(); im.sizes = sizes; im.srcset = srcSet(PG.dir, nextId, PG.widths); }, [ready, id, nextId]);
+  useEffect(() => { if (ready !== id) return; const t = window.setTimeout(() => setUnder(id), 450); return () => window.clearTimeout(t); }, [ready, id]);
+  const src = (x: string) => ({ src: imgUrl(PG.dir, x, PG.widths[0]), srcSet: srcSet(PG.dir, x, PG.widths), sizes, width: PG.w, height: PG.h });
+  return <div className="relative mx-auto aspect-video max-h-[32dvh] max-w-full overflow-hidden bg-muted lg:max-h-none">
+    {under && under !== id && <img {...src(under)} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover" />}
+    <img key={id} {...src(id)} onLoad={() => setReady(id)} decoding="async"
+      alt={it ? `Ảnh minh họa${top ? ' nhìn từ trên cao' : ''}, đợt ${it.stage}: ${it.caption}` : 'Ảnh minh họa: nhà hoàn thành'}
+      className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-[400ms] motion-reduce:transition-none ${ready === id || !under ? 'opacity-100' : 'opacity-0'}`} />
+    <span className="pointer-events-none absolute right-2 top-2 bg-card/90 px-2 py-0.5 text-[12px] font-medium text-navy shadow">{gallery.label} · {it ? `đợt ${it.stage}/${N}` : 'hoàn thành'}</span>
+    {it?.top && <button className={`btn absolute bottom-2 left-2 !px-2.5 !py-1.5 text-xs shadow ${top ? 'btn-on' : ''}`} aria-pressed={top} onClick={() => onHigh(!top)}>
+      <Icon name="eye" className="size-4" />{top ? 'Về góc thường' : 'Xem từ trên cao'}</button>}
   </div>;
 }
 

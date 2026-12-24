@@ -1,6 +1,6 @@
 # NEW HOUSE · Báo giá xây nhà (web)
 
-Trang báo giá nhà phố Phạm Như Hiền, Đà Nẵng — React 19 + Vite 8 + Tailwind 4 + shadcn/ui + Motion (không còn 3D từ A9). Dữ liệu một nguồn: `src/data/project.json` (2.5) + `src/data/d3_du_toan_dinh_muc.json` (D3-1.5).
+Trang báo giá nhà phố Phạm Như Hiền, Đà Nẵng — React 19 + Vite 8 + Tailwind 4 + shadcn/ui + Motion (không còn 3D từ A9). Dữ liệu một nguồn: `src/data/project.json` (2.6) + `src/data/d3_du_toan_dinh_muc.json` (D3-1.5).
 
 ```
 npm ci
@@ -11,7 +11,7 @@ Vercel build = `npm run check && npm run build` (xem `vercel.json`). Bản xem t
 
 **Form Liên hệ (T4):** gửi thẳng vào bảng Supabase `newhouse_leads` (xem `supabase/migrations/20261213_newhouse_leads.sql`). Khách chỉ được thêm dòng, không đọc được. Xem yêu cầu mới: Supabase Dashboard → Table Editor → `newhouse_leads`. Gửi lỗi thì web vẫn soạn sẵn tin nhắn để khách gửi Zalo/SMS.
 
-**Sa bàn bằng ảnh (A9):** trang `#sa-ban` (đường cũ `#mo-hinh-3d` tự chuyển) đọc `project.json` → `gallery`: 17 ảnh minh họa trong `public/anh/` (`<id>-800.webp` điện thoại, `<id>-1600.webp` máy tính, `<id>-320.webp` ảnh nhỏ; mỗi file ≤ 250 KB), nhóm Sa bàn · Phố · Mặt bằng · Nội thất, nút Ngày/Đêm, Mặt bằng T1/T2/Tum/Mái có nhãn phòng (vị trí từ `building.rooms` + `gallery.planBox`). Tiến độ dùng 9 ảnh tĩnh + ảnh nhà hoàn thành (`public/anh/tien-do/`), Phương án A/B dùng ảnh tĩnh (`public/anh/phuong-an/`) + ô màu phối màu. Ảnh bìa Tổng quan = `overview.heroImage` (id ảnh), og:image `public/anh/og-bia.jpg`. Thêm/đổi ảnh: nén WebP đúng tên → sửa `gallery.items` → `npm run check` (kiểm file, cỡ, nhãn "Ảnh minh họa", nhãn phòng).
+**Sa bàn bằng ảnh (A9):** trang `#sa-ban` (đường cũ `#mo-hinh-3d` tự chuyển) đọc `project.json` → `gallery`: 17 ảnh minh họa trong `public/anh/` (`<id>-800.webp` điện thoại, `<id>-1600.webp` máy tính, `<id>-320.webp` ảnh nhỏ; mỗi file ≤ 250 KB), nhóm Sa bàn · Phố · Mặt bằng · Nội thất, nút Ngày/Đêm, Mặt bằng T1/T2/Tum/Mái có nhãn phòng (vị trí từ `building.rooms` + `gallery.planBox`). Tiến độ dùng 12 ảnh cùng góc (1A, 1B, 2A–2C, 3–9) + 5 ảnh từ trên cao cho đợt 1–2 (`gallery.progress`, `public/anh/tien-do/`, làm bằng `tools/a9c_anh_tien_do/td.py`), Phương án A/B dùng ảnh tĩnh (`public/anh/phuong-an/`) + ô màu phối màu. Ảnh bìa Tổng quan = `overview.heroImage` (id ảnh), og:image `public/anh/og-bia.jpg`. Thêm/đổi ảnh: nén WebP đúng tên → sửa `gallery.items` → `npm run check` (kiểm file, cỡ, nhãn "Ảnh minh họa", nhãn phòng).
 
 **Mã 3D cũ (A3–A8):** commit d9b905e = nhánh GitHub `luu-a8-3d` (tag `a8-3d` chưa đẩy được qua proxy phiên A9 — tạo bằng `git tag a8-3d d9b905e && git push origin a8-3d`) — `git checkout luu-a8-3d` để chụp lại ảnh tĩnh khi sửa thiết kế. Bộ chuyển dữ liệu 2.3 → 2.4: `tools/a9_data.mjs`.
 
