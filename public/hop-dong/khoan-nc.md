@@ -61,7 +61,7 @@ Hôm nay, ngày ...... tháng ...... năm 2027, tại ..........................
 | 7 | Bàn giao | Vận hành điện, nước, thoát nước; vệ sinh thô; bản vẽ ghi nhận tuyến ống, dây thực tế |
 **3. Khối lượng nghiệm thu** được đo theo kích thước thực tế thi công đúng thiết kế; phần làm vượt thiết kế không được Bên A yêu cầu bằng văn bản thì không tính. Diện tích sàn quy đổi của nhóm A đo theo kích thước phủ bì sàn trên bản vẽ.
 ## Điều 3. Thời gian và tiến độ
-Thời gian thi công: **4,5 tháng (135 ngày)** kể từ ngày khởi công đến ngày nghiệm thu bàn giao (gồm cả thứ Bảy, Chủ nhật). Ngày khởi công: ....../01/2027. Ngày hoàn thành: ....../....../20......
+Thời gian thi công: **4,5 tháng (135 ngày)** kể từ ngày khởi công đến ngày nghiệm thu bàn giao (gồm cả thứ Bảy, Chủ nhật; không tính các ngày nghỉ Tết Nguyên đán, tối đa 10 ngày, lịch nghỉ do hai bên thống nhất bằng văn bản). Ngày khởi công: ....../01/2027. Ngày hoàn thành: ....../....../20......
 Bên B lập tiến độ chi tiết và **kế hoạch cung ứng vật tư** (loại, khối lượng, ngày cần có tại công trường) gửi Bên A trong 03 ngày kể từ ngày ký. Bên B báo nhu cầu vật tư cho từng đợt trước ít nhất 03 ngày.
 Bên B chậm tiến độ quá 10% tổng thời gian thi công (13,5 ngày) do lỗi của mình thì bị phạt 2% giá trị hợp đồng tạm tính trước thuế GTGT. Thời gian thi công được kéo dài tương ứng khi chậm do: Bên A cấp vật tư, thiết bị không đúng kế hoạch đã thống nhất; thay đổi thiết kế; Bên A chậm nghiệm thu, thanh toán; sự kiện bất khả kháng. Các trường hợp này phải được hai bên xác nhận bằng văn bản và ghi vào nhật ký thi công.
 ## Điều 4. Quyền và nghĩa vụ của Bên A
@@ -93,11 +93,11 @@ Bên B chậm tiến độ quá 10% tổng thời gian thi công (13,5 ngày) do
 - Trước thuế GTGT: *Năm trăm chín mươi tư triệu, chín trăm chín mươi nghìn đồng.*
 - Thuế GTGT: *Năm mươi chín triệu, bốn trăm chín mươi chín nghìn đồng.*
 - Sau thuế GTGT: *Sáu trăm năm mươi tư triệu, bốn trăm tám mươi chín nghìn đồng.*
-Giá trị quyết toán = **khối lượng thực tế hoàn thành được nghiệm thu × đơn giá cố định**, cộng phát sinh được chấp thuận (nếu có). Thuế suất GTGT áp dụng theo thời điểm lập hóa đơn từng lần thanh toán.
+Giá trị quyết toán = **khối lượng thực tế hoàn thành được nghiệm thu × đơn giá cố định**, cộng phát sinh được chấp thuận (nếu có). Thuế suất GTGT áp dụng theo thời điểm lập hóa đơn từng lần thanh toán (theo quy định hiện hành, thuế suất 8% áp dụng cho hóa đơn lập đến hết ngày 31/12/2026, thuế suất 10% cho hóa đơn lập từ ngày 01/01/2027). Hóa đơn tạm ứng lập khi Bên B nhận tiền; khoản giữ lại 2% lập hóa đơn cùng lần thanh toán cuối.
 **3. Khối lượng tăng, giảm và công việc mới** (Điều 23, Điều 24 Nghị định số 210/2026/NĐ-CP, hai bên thỏa thuận áp dụng):
 - Khối lượng thực tế của công việc đã có đơn giá được thanh toán theo đơn giá tại Phụ lục 1, kể cả khi tăng hoặc giảm so với khối lượng tạm tính.
 - Nếu khối lượng một công việc tăng hoặc giảm quá 20% so với Phụ lục 1 do Bên A thay đổi thiết kế, hai bên có quyền thỏa thuận đơn giá mới cho phần khối lượng chênh lệch.
-- Công việc mới chưa có đơn giá: hai bên thống nhất mô tả, khối lượng, đơn giá bằng văn bản **trước khi thi công**, trừ trường hợp khẩn cấp để bảo đảm an toàn. Đơn giá mới tham chiếu đơn giá nhân công xây dựng do Sở Xây dựng TP. Đà Nẵng công bố tại thời điểm thực hiện và mặt bằng giá thị trường.
+- Công việc mới chưa có đơn giá: hai bên thống nhất mô tả, khối lượng, đơn giá bằng văn bản **trước khi thi công**, trừ trường hợp khẩn cấp để bảo đảm an toàn. Đơn giá mới tham chiếu đơn giá nhân công xây dựng do Sở Xây dựng TP. Đà Nẵng công bố tại thời điểm thực hiện (hiện hành: Quyết định số 1394/QĐ-SXD ngày 25/11/2026 của Sở Xây dựng TP. Đà Nẵng) và mặt bằng giá thị trường.
 **4. Tạm ứng.** Sau khi ký hợp đồng và Bên B tập kết nhân lực, dụng cụ, Bên A tạm ứng **10% giá hợp đồng tạm tính trước thuế** (59.499.000 đ), không tính lãi. Tạm ứng được thu hồi bằng cách khấu trừ 10% giá trị mỗi lần thanh toán cho đến khi thu hồi đủ (Điều 12 Nghị định số 210/2026/NĐ-CP).
 **5. Các lần thanh toán** theo khối lượng đã nghiệm thu:
 | **Lần** | **Mốc nghiệm thu** | **Giá trị được thanh toán** |
@@ -129,7 +129,7 @@ Bên B bảo hành **chất lượng thi công** (không bảo hành chất lư�
 | **Mã** | **Nội dung công việc** | **ĐVT** | **KL** | **Đơn giá (đ)** | **Thành tiền (đ)** | **Ghi chú** |
 |---|---|---|---|---|---|---|
 | **A** | **NHÂN CÔNG PHẦN THÔ (tính theo m² sàn quy đổi, đã gồm nhân công điện nước âm)** | | | | **453.530.000** | |
-| A.1 | Phần móng: định vị, đào móng thủ công kết hợp máy, đổ bê tông lót, gia công lắp dựng cốt thép, cốp pha, đổ bê tông móng, cổ cột, đà kiềng; xây tường móng chắn đất bằng gạch block bê tông; bể tự hoại, hố ga; lấp đất, đổ cát nền 15 cm, đầm nền, bê tông lót nền đá 4x6 M100 dày 100; điện nước âm nền | m² | 77,6 | 1.550.000 | 120.280.000 | Tính bằng 80% diện tích sàn tầng 1 (97 m²) |
+| A.1 | Phần móng: định vị, đào móng thủ công kết hợp máy, đổ bê tông lót, gia công lắp dựng cốt thép, cốp pha, đổ bê tông móng, cổ cột, đà kiềng; xây tường móng chắn đất bằng gạch block bê tông; bể tự hoại, hố ga; lấp đất, đổ cát nền đầm chặt dày 10 cm, bê tông lót nền đá 4x6 M100 dày 100; điện nước âm nền | m² | 77,6 | 1.550.000 | 120.280.000 | Tính bằng 80% diện tích sàn tầng 1 (97 m²) |
 | A.2 | Tầng 1: cốt thép, cốp pha, bê tông cột, dầm, sàn, cầu thang; xây, tô tường, gờ chống thấm, chân khay; cán nền; đi ống, kéo dây điện, cấp thoát nước âm tường, âm sàn | m² | 97 | 1.550.000 | 150.350.000 | |
 | A.3 | Tầng 2: nội dung như A.2 | m² | 88 | 1.550.000 | 136.400.000 | |
 | A.4 | Tầng Tum: nội dung như A.2; xây tường bao sân thượng, giằng đầu tường; sàn mái, tường bao mái cao 0,8 m, mái che bồn nước | m² | 30 | 1.550.000 | 46.500.000 | Đã gồm sàn mái và các phần trên mái |

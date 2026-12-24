@@ -34,7 +34,7 @@ Hôm nay, ngày ...... tháng ...... năm 2027, tại ..........................
 ## Điều 1. Hình thức hợp đồng và phạm vi công việc
 **1. Hình thức.** Bên B **cung cấp vật tư phần thô và thi công phần thô, đồng thời cung cấp nhân công hoàn thiện**; Bên A **cung cấp vật tư, thiết bị hoàn thiện** theo Phụ lục 3. Hợp đồng áp dụng **giá theo đơn giá cố định** (điểm b khoản 2 Điều 82 Luật Xây dựng; điểm b khoản 2 Điều 6 Nghị định số 210/2026/NĐ-CP): đơn giá tại Phụ lục 1 không thay đổi trong suốt thời gian thực hiện; giá trị quyết toán bằng khối lượng thực tế hoàn thành được nghiệm thu nhân với đơn giá.
 **2. Bên B cung cấp vật tư và thi công:**
-- Phần móng: đào móng, bê tông lót, cốt thép, cốp pha, bê tông móng, cổ cột, đà kiềng; xây tường móng chắn đất bằng gạch block bê tông; bể tự hoại, hố ga ngăn mùi; lấp đất, đổ cát nền 15 cm, đầm nền, bê tông lót nền đá 4x6 M100 dày 100; vận chuyển đất thừa. Công trình không có bể nước ngầm.
+- Phần móng: đào móng, bê tông lót, cốt thép, cốp pha, bê tông móng, cổ cột, đà kiềng; xây tường móng chắn đất bằng gạch block bê tông; bể tự hoại, hố ga ngăn mùi; lấp đất, đổ cát nền đầm chặt dày 10 cm, bê tông lót nền đá 4x6 M100 dày 100; vận chuyển đất thừa. Công trình không có bể nước ngầm.
 - Kết cấu bê tông cốt thép cột, dầm, sàn, cầu thang các tầng; sàn mái, tường bao mái cao 0,8 m, mái che bồn nước; xây, tô tường, gờ chống thấm, chân khay, lưới chống nứt; cán nền toàn bộ.
 - Điện nước âm: dây điện, ống luồn, hộp chôn, ống cấp nước, thoát nước, phụ kiện âm tường, âm sàn đến đầu chờ thiết bị.
 - Phần xây ngoài diện tích sàn: cổng (phần xây), tường rào, cánh gà, giả khối mặt tiền, lan can xây sân thượng (cao 1 m) và tường bao sàn mái (cao 0,8 m).
@@ -56,7 +56,7 @@ Hôm nay, ngày ...... tháng ...... năm 2027, tại ..........................
 **3. Vật tư do Bên A cấp:** Bên B thông báo nhu cầu (loại, khối lượng, ngày cần) trước ít nhất 05 ngày; nhận, kiểm đếm có biên bản; bảo quản và sử dụng đúng mục đích. Hư hỏng, mất mát do lỗi bảo quản hoặc hao hụt vượt mức cho phép (gạch ốp lát khổ ≤ 600 mm: 3%; khổ lớn hơn và đá granite: 5%; sơn, bột bả: 3%) thì Bên B bồi thường theo giá mua có hóa đơn.
 **4. Nghiệm thu trước khi che khuất** (điểm c khoản 2 Điều 9 Nghị định số 210/2026/NĐ-CP): Bên B báo trước 01 ngày; chưa có biên bản nghiệm thu thì không thi công che lấp. Các mốc bắt buộc: (1) hố móng, cốt thép móng; (2) cốt thép, cốp pha từng sàn trước khi đổ bê tông; (3) xây tô; (4) điện nước âm, có thử áp lực đường cấp nước, chụp ảnh lưu hồ sơ; (5) chống thấm, có ngâm thử 24 giờ; (6) ốp lát, sơn bả, lắp đặt thiết bị; (7) nghiệm thu bàn giao, vận hành điện nước.
 ## Điều 3. Thời gian và tiến độ
-Thời gian thi công: **4,5 tháng (135 ngày)** kể từ ngày khởi công đến ngày nghiệm thu bàn giao (gồm cả thứ Bảy, Chủ nhật). Ngày khởi công: ....../01/2027. Ngày hoàn thành: ....../....../20......
+Thời gian thi công: **4,5 tháng (135 ngày)** kể từ ngày khởi công đến ngày nghiệm thu bàn giao (gồm cả thứ Bảy, Chủ nhật; không tính các ngày nghỉ Tết Nguyên đán, tối đa 10 ngày, lịch nghỉ do hai bên thống nhất bằng văn bản). Ngày khởi công: ....../01/2027. Ngày hoàn thành: ....../....../20......
 Bên B chậm tiến độ quá 10% tổng thời gian thi công (13,5 ngày) do lỗi của mình thì bị phạt 2% giá trị hợp đồng tạm tính trước thuế GTGT. Thời gian được kéo dài tương ứng khi chậm do Bên A cấp vật tư hoàn thiện không đúng thời hạn đã được thông báo, thay đổi thiết kế, Bên A chậm nghiệm thu, thanh toán hoặc do bất khả kháng; các trường hợp này phải được hai bên xác nhận bằng văn bản và ghi vào nhật ký thi công.
 ## Điều 4. Quyền và nghĩa vụ của Bên A
 - Cung cấp vật tư, thiết bị hoàn thiện đúng chủng loại, đủ số lượng, đúng thời hạn Bên B đã thông báo; giao nhận có biên bản.
@@ -85,11 +85,11 @@ Bên B chậm tiến độ quá 10% tổng thời gian thi công (13,5 ngày) do
 - Trước thuế GTGT: *Một tỷ, bốn trăm ba mươi mốt triệu, bảy trăm chín mươi lăm nghìn đồng.*
 - Thuế GTGT: *Một trăm bốn mươi ba triệu, một trăm bảy mươi chín nghìn, năm trăm đồng.*
 - Sau thuế GTGT: *Một tỷ, năm trăm bảy mươi tư triệu, chín trăm bảy mươi tư nghìn, năm trăm đồng.*
-Khảo sát, thiết kế bản vẽ thi công: Bên B miễn phí. Giá quyết toán = khối lượng thực tế nghiệm thu × đơn giá cố định, cộng phát sinh được chấp thuận (nếu có). Diện tích sàn quy đổi đo theo kích thước phủ bì trên bản vẽ; phần vượt thiết kế không có yêu cầu bằng văn bản của Bên A thì không tính. Thuế suất GTGT áp dụng theo thời điểm lập hóa đơn từng lần thanh toán.
+Khảo sát, thiết kế bản vẽ thi công: Bên B miễn phí. Giá quyết toán = khối lượng thực tế nghiệm thu × đơn giá cố định, cộng phát sinh được chấp thuận (nếu có). Diện tích sàn quy đổi đo theo kích thước phủ bì trên bản vẽ; phần vượt thiết kế không có yêu cầu bằng văn bản của Bên A thì không tính. Thuế suất GTGT áp dụng theo thời điểm lập hóa đơn từng lần thanh toán (theo quy định hiện hành, thuế suất 8% áp dụng cho hóa đơn lập đến hết ngày 31/12/2026, thuế suất 10% cho hóa đơn lập từ ngày 01/01/2027). Hóa đơn tạm ứng lập khi Bên B nhận tiền; khoản giữ lại 2% lập hóa đơn cùng lần thanh toán cuối.
 **3. Khối lượng tăng, giảm và công việc mới** (Điều 23, Điều 24 Nghị định số 210/2026/NĐ-CP, hai bên thỏa thuận áp dụng):
 - Công việc đã có đơn giá: thanh toán theo khối lượng thực tế nghiệm thu, kể cả khi tăng hoặc giảm so với Phụ lục 1.
 - Khối lượng một công việc tăng hoặc giảm quá 20% do Bên A thay đổi thiết kế thì hai bên có quyền thỏa thuận đơn giá mới cho phần chênh lệch.
-- Công việc mới chưa có đơn giá: hai bên thống nhất mô tả, khối lượng, đơn giá bằng văn bản trước khi thi công, trừ trường hợp khẩn cấp để bảo đảm an toàn.
+- Công việc mới chưa có đơn giá: hai bên thống nhất mô tả, khối lượng, đơn giá bằng văn bản trước khi thi công, trừ trường hợp khẩn cấp để bảo đảm an toàn. Đơn giá mới tham chiếu đơn giá nhân công xây dựng do Sở Xây dựng TP. Đà Nẵng công bố tại thời điểm thực hiện (hiện hành: Quyết định số 1394/QĐ-SXD ngày 25/11/2026 của Sở Xây dựng TP. Đà Nẵng) và mặt bằng giá thị trường.
 **4. Tạm ứng và thanh toán.** Tỷ lệ tính trên giá hợp đồng tạm tính trước thuế; mỗi lần cộng thuế GTGT. Đợt 1 là tạm ứng không lãi suất (Điều 12 Nghị định số 210/2026/NĐ-CP), được thu hồi bằng cách tính vào giá hợp đồng: tỷ lệ các đợt sau là phần còn lại sau khi đã trừ tạm ứng.
 | **Đợt** | **Tỷ lệ** | **Mốc thanh toán** | **Trước thuế (đ)** | **Sau thuế (đ)** |
 |---|---|---|---|---|
@@ -152,7 +152,7 @@ Bên B bảo hành kể từ ngày bàn giao: **kết cấu 03 năm**; **chống
 | 3 | Đá 1x2, đá 4x6 | Đá Hòa Nhơn | Đà Nẵng |
 | 4 | Thép xây dựng | Hòa Phát CB240-T (Ø6–8), CB300-V (Ø≥10) theo bản vẽ kết cấu | Hòa Phát |
 | 5 | Xi măng | Sông Gianh hoặc Kim Đỉnh | |
-| 6 | Gạch ống, gạch thẻ | Gạch 6 lỗ, gạch thẻ | Đại Hiệp, Điện Ngọc |
+| 6 | Gạch ống, gạch thẻ | Gạch ống 8×8×19, gạch thẻ | Đại Hiệp, Điện Ngọc |
 | 7 | Vật liệu cán nền, vữa lót ốp lát, lưới thép chống nứt, thép râu | Theo chỉ dẫn kỹ thuật | Nhà thầu |
 | **II** | **ĐIỆN NƯỚC ÂM** | | |
 | 8 | Dây điện CV 4.0; 2.5; 1.5 | Loại 1 | Cadivi |

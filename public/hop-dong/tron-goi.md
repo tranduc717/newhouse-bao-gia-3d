@@ -44,7 +44,7 @@ Diện tích sàn xây dựng: **S = 215 m²** theo hồ sơ thiết kế, gồm
 - Lắp dựng cốt thép đài móng theo hồ sơ thiết kế.
 - Lắp dựng ván khuôn, cốt thép, đổ bê tông, hoàn thiện bể tự hoại; xây hố ga ngăn mùi (công trình không có bể nước ngầm, cấp nước trực tiếp từ đường ống thủy cục qua bơm lên bồn mái).
 - Xây gạch block bê tông chắn đất từ đế móng lên đáy dầm giằng móng (4 mặt: dọc 2 bên và ngang trước, sau).
-- Lấp đất móng, đổ cát nền dày 15 cm tưới nước đầm kỹ, đổ bê tông lót nền đá 4x6 mác 100 dày 100 mm; vận chuyển đất thừa đi sau khi lấp hố móng xong.
+- Lấp đất móng, đổ cát nền dày 10 cm tưới nước đầm kỹ, đổ bê tông lót nền đá 4x6 mác 100 dày 100 mm; vận chuyển đất thừa đi sau khi lấp hố móng xong.
 - Lắng nước, đầm đất nền tầng.
 - Thi công phần điện, cấp thoát nước âm nền.
 **2. Tầng 1:**
@@ -92,7 +92,7 @@ Diện tích sàn xây dựng: **S = 215 m²** theo hồ sơ thiết kế, gồm
 - Tuân thủ quy chuẩn, tiêu chuẩn kỹ thuật xây dựng Việt Nam hiện hành.
 - Yêu cầu mỹ thuật theo thiết kế thi công.
 ## Điều 2. Thời gian và tiến độ thực hiện hợp đồng
-Thời gian thi công phần thô và hoàn thiện: **4,5 tháng (135 ngày)**, kể từ ngày khởi công đến ngày hoàn thành, nghiệm thu bàn giao công trình (bao gồm cả thứ Bảy và Chủ nhật), theo bảng tiến độ đính kèm.
+Thời gian thi công phần thô và hoàn thiện: **4,5 tháng (135 ngày)**, kể từ ngày khởi công đến ngày hoàn thành, nghiệm thu bàn giao công trình (bao gồm cả thứ Bảy và Chủ nhật; không tính các ngày nghỉ Tết Nguyên đán, tối đa 10 ngày, lịch nghỉ do hai bên thống nhất bằng văn bản), theo bảng tiến độ đính kèm.
 Ngày khởi công: ....../01/2027. Ngày hoàn thành: ....../....../20......
 Sau khi ký hợp đồng, Bên B lập tiến độ chi tiết cho từng giai đoạn thi công và thống nhất với Bên A.
 Bên B có trách nhiệm thi công ngay sau khi ký hợp đồng và nhận bàn giao mặt bằng, bảo đảm đúng thời gian thi công theo hợp đồng. Trường hợp Bên B thi công chậm vượt quá 10% tổng thời gian thi công (tương đương 13,5 ngày) thì Bên A phạt Bên B 2% giá hợp đồng trước thuế GTGT. Trường hợp chậm tiến độ do thay đổi thiết kế, thay đổi yêu cầu kỹ thuật, do Bên A chậm thực hiện các thủ tục nghiệm thu, tạm ứng, thanh toán, hoặc do sự kiện bất khả kháng thì phải được hai bên xác nhận bằng văn bản và ghi vào nhật ký thi công; khi đó Bên B được kéo dài thời gian thi công đúng bằng thời gian đã được xác nhận.
@@ -128,7 +128,7 @@ Bên B có trách nhiệm thi công ngay sau khi ký hợp đồng và nhận b�
 **3. Nội dung giá hợp đồng** (theo khoản 2 Điều 11 Nghị định số 210/2026/NĐ-CP):
 - a) Giá hợp đồng **đã bao gồm:** chi phí vật liệu, nhân công, máy và thiết bị thi công; chi phí biện pháp thi công; vận chuyển vật tư, giàn giáo, cốp pha; chi phí chung và lợi nhuận của Bên B; chi phí khảo sát, thiết kế thi công (Bên B miễn phí theo mục A của Bảng tính dự toán); cát nền, chống thấm sân thượng, mái che sân thượng trước và sau; chi phí vận chuyển đất thừa, vệ sinh bàn giao; thuế GTGT theo khoản 2, khoản 4 Điều này.
 - b) Giá hợp đồng **chưa bao gồm:** lệ phí cấp giấy phép xây dựng (nếu có), chi phí hoàn công và các khoản phí, lệ phí khác thuộc trách nhiệm của Bên A; chi phí đấu nối điện, nước từ mạng lưới chung vào công trình; các hạng mục ghi rõ "không thi công" hoặc "chủ đầu tư cung cấp" tại Phụ lục 1, Phụ lục 2, Phụ lục 3; khối lượng phát sinh ngoài hồ sơ thiết kế và Bảng tính dự toán.
-**4. Thuế GTGT.** Thuế suất thuế GTGT ghi tại khoản 2 Điều này là 10%. Trường hợp tại thời điểm Bên B lập hóa đơn của đợt thanh toán nào mà pháp luật đang áp dụng mức thuế suất khác (kể cả chính sách giảm thuế GTGT còn hiệu lực) thì đợt đó áp dụng thuế suất tại thời điểm lập hóa đơn; giá trước thuế không thay đổi, giá sau thuế được tính lại tương ứng. Bên B xuất hóa đơn GTGT cho từng đợt thanh toán.
+**4. Thuế GTGT.** Thuế suất thuế GTGT ghi tại khoản 2 Điều này là 10%. Trường hợp tại thời điểm Bên B lập hóa đơn của đợt thanh toán nào mà pháp luật đang áp dụng mức thuế suất khác (kể cả chính sách giảm thuế GTGT còn hiệu lực) thì đợt đó áp dụng thuế suất tại thời điểm lập hóa đơn; giá trước thuế không thay đổi, giá sau thuế được tính lại tương ứng (theo quy định hiện hành, thuế suất 8% áp dụng cho hóa đơn lập đến hết ngày 31/12/2026, thuế suất 10% cho hóa đơn lập từ ngày 01/01/2027). Bên B xuất hóa đơn GTGT cho từng đợt thanh toán: hóa đơn Đợt 1 (tạm ứng) lập khi Bên B nhận tiền; khoản giữ lại 2% lập hóa đơn cùng Đợt 9 và được thanh toán theo khoản 4 Điều 6.
 **5. Các trường hợp điều chỉnh giá hợp đồng** (theo điểm a khoản 2 Điều 6 Nghị định số 210/2026/NĐ-CP và thỏa thuận của hai bên). Giá hợp đồng chỉ được điều chỉnh trong các trường hợp:
 - a) Xảy ra sự kiện bất khả kháng theo Điều 7;
 - b) Hoàn cảnh thay đổi cơ bản theo quy định của pháp luật;
@@ -196,7 +196,7 @@ Bên B cam kết toàn bộ vật tư đưa vào công trình có xuất xứ r�
 | 3 | Đá 1x2, đá 4x6 | Đá Hòa Nhơn | TP. Đà Nẵng |
 | 4 | Thép xây dựng | Hòa Phát CB300 (theo bản vẽ kết cấu); kiểm tra thực tế trước khi gia công | TP. Đà Nẵng |
 | 5 | Xi măng | Sông Gianh hoặc Kim Đỉnh | TP. Đà Nẵng |
-| 6 | Gạch ống, gạch thẻ | Gạch 6 lỗ, gạch thẻ | Đại Hiệp, Điện Ngọc (TP. Đà Nẵng) |
+| 6 | Gạch ống, gạch thẻ | Gạch ống 8×8×19, gạch thẻ | Đại Hiệp, Điện Ngọc (TP. Đà Nẵng) |
 | 7 | Gạch block bê tông (tường móng chắn đất) | Gạch block bê tông quy cách, vữa mác 50 | TP. Đà Nẵng |
 | **II** | **PHẦN THÔ ĐIỆN, NƯỚC, ĐIỆN NHẸ** | | |
 | 1 | Ống cứng, ống mềm đi âm, phụ kiện | Nhà thầu thi công đến đầu dây chờ của thiết bị điện, nước. Thiết bị đặc biệt, chuyên dụng (xông hơi, máy massage...) nhà thầu chỉ cấp nguồn đến thiết bị | SP – Sino |
@@ -217,9 +217,9 @@ Bên B cam kết thi công đúng bản vẽ thiết kế đã được hai bên
 |---|---|---|
 | **I** | **PHẦN THÔ XÂY DỰNG** | |
 | 1 | Định vị, đào móng và xử lý hố móng theo bản vẽ thiết kế. Thi công phần ngầm gồm bể tự hoại, hố ga (không có bể nước ngầm). | Chưa gồm biện pháp chống sạt lở, hạ nước ngầm; không gồm phần cọc (nếu có). |
-| 2 | Đắp đất móng, đắp cát nền dày 15 cm, đổ bê tông lót nền đá 4x6 mác 100 dày 100 mm; vận chuyển đất thừa ra khỏi phạm vi công trường. | Đã gồm lấp trả đất, cát nền và bê tông lót nền (Điều 1). Tôn nền dày hơn thiết kế thì tính phát sinh. |
+| 2 | Đắp đất móng, đắp cát nền đầm chặt dày 10 cm, đổ bê tông lót nền đá 4x6 mác 100 dày 100 mm; vận chuyển đất thừa ra khỏi phạm vi công trường. | Đã gồm lấp trả đất, cát nền và bê tông lót nền (Điều 1). Tôn nền dày hơn thiết kế thì tính phát sinh. |
 | 3 | Toàn bộ công tác bê tông, ván khuôn, cốt thép cho công trình (kết hợp bê tông thương phẩm). | Không gồm cáp dự ứng lực, kèo thép tiền chế (nếu có). |
-| 4 | Xây tường theo bản vẽ: tường móng chắn đất gạch block bê tông; tường 200 gạch ống, giữa tường đổ giằng chống nứt; tường 100 gạch ống 6 lỗ; nhân công xây gạch bông gió 200x200, gạch kính trang trí (vật tư do CĐT cung cấp, nếu có). | Gạch bông gió, gạch kính, keo xây chuyên dụng do CĐT cung cấp theo mẫu thiết kế. Mặt tiền nếu xây gạch bông gió thì tính phát sinh. |
+| 4 | Xây tường theo bản vẽ: tường móng chắn đất gạch block bê tông; tường 200 gạch ống, giữa tường đổ giằng chống nứt; tường 100 gạch ống 8×8×19; nhân công xây gạch bông gió 200x200, gạch kính trang trí (vật tư do CĐT cung cấp, nếu có). | Gạch bông gió, gạch kính, keo xây chuyên dụng do CĐT cung cấp theo mẫu thiết kế. Mặt tiền nếu xây gạch bông gió thì tính phát sinh. |
 | 5 | Tô trát trong và ngoài nhà toàn công trình (không gồm đắp phù điêu, họa tiết trang trí – nếu có báo giá theo thực tế). Mặt tiền: đắp phào đơn, phào kép, ốp gạch, đắp vẩy cá mái xiên theo phối cảnh bằng xi măng. | Không tô trần (trừ hành lang, ban công, cầu thang nếu có). Chi tiết gang đúc sẵn, chi tiết mạ vàng, ốp đá mặt tiền do CĐT thi công. Lan can kính, lam nhôm mặt tiền, cổng cơ khí do Bên B thi công theo Phụ lục 3 (mục I.11, IV.4, IV.6). |
 | 6 | Vật tư và nhân công cán nền hoàn thiện, tạo mặt bằng phẳng cho công tác lát gạch, sàn gỗ. | Khu vực lát sàn gỗ, Conwood... không trừ lại vào nhân công ốp lát của nhà thầu. |
 | 7 | Nhân công ốp lát gạch, đá hoàn thiện nền phòng, chân tường, phòng vệ sinh, ban công, hành lang, sàn trong nhà tầng Tum và đá cầu thang, chân cửa. Không gồm đá Granite, Marble, đá mài ở vị trí khác; vị trí khác nếu ốp lát sẽ tính phát sinh theo loại gạch. | Vật tư gạch, đá theo Phụ lục 3 (mục I.1 – I.7). Gạch ốp tường hành lang tính phát sinh theo thực tế. |
