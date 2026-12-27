@@ -1,7 +1,7 @@
 import d3 from '../data/d3_du_toan_dinh_muc.json';
 import { project, sections } from '../data/project';
 
-/* ───────── Dự toán định mức tham khảo (D3) — đọc nguyên văn D3/D3_du_toan_dinh_muc.json (schema D3-1.5) */
+/* ───────── Dự toán định mức tham khảo (D3) — đọc nguyên văn D3/D3_du_toan_dinh_muc.json (schema D3-1.6) */
 export interface NormSection { muc: string; hd: number; tHamY: number; tDinhMuc: number; tBaoGia: number; gxdtt: number; chenh: number; tyLe: number }
 export interface NormGroup { nhom: string; ten: string; T: number; dong: number }
 export interface NormVersion { GXDTT: number; Gxd: number; Gxd_duPhong: number; GXDCT: number; ghiChu: string }

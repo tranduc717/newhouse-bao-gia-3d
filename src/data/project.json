@@ -1,5 +1,5 @@
 {
- "schemaVersion": "2.8",
+ "schemaVersion": "2.9",
  "meta": {
   "id": "nha-o-gia-dinh-3-tang-dn-2026",
   "title": "Báo giá thi công nhà ở gia đình 2 tầng + tum – Đà Nẵng",
@@ -8,8 +8,8 @@
   "currency": "VND",
   "purpose": "Trang mẫu quảng cáo công khai – thông tin cá nhân chủ nhà và nhà thầu gốc đã ẩn",
   "createdAt": "2026-11-20",
-  "updatedAt": "2026-12-24",
-  "session": "T3",
+  "updatedAt": "2026-12-28",
+  "session": "K8b",
   "sources": ["HỢP ĐỒNG THI CÔNG (PDF)", "DỰ TOÁN CHI TIẾT (PNG)", "XIN PHÉP XÂY DỰNG (PDF)", "KIẾN TRÚC / KẾT CẤU / MEP (PDF)"],
   "changelog": [
    {"session": "A1", "date": "2026-11-20", "text": "Nhập 56 dòng dự toán, hợp đồng, 9 đợt thanh toán, bảo hành, vật tư"},
@@ -109,6 +109,11 @@
     "session": "T3",
     "date": "2026-12-24",
     "text": "v2.8: settings.site (url + indexable) dùng cho og:image, canonical, robots, sitemap; câu đồng ý và bảo mật ghi rõ chuyển qua dịch vụ email (Resend) và Zalo. Số liệu không đổi."
+   },
+   {
+    "session": "K8b",
+    "date": "2026-12-28",
+    "text": "v2.9: 1 hố ga dưới P.ngủ 1 (anh chốt 24/12) → dự toán định mức tham khảo D3-1.6: Gxd + dự phòng 1.977.395.882 = 93,1% giá HĐ (trước 1.979.725.899 = 93,3%). Giá HĐ, đơn giá, KL dòng C, D không đổi."
    }
   ]
  },
@@ -2254,9 +2259,9 @@
  },
  "normEstimate": {
   "file": "src/data/d3_du_toan_dinh_muc.json",
-  "schema": "D3-1.5",
-  "date": "2026-12-07",
-  "source": "Project D3/D3_du_toan_dinh_muc.json (phiên D3.5)",
+  "schema": "D3-1.6",
+  "date": "2026-12-28",
+  "source": "Project D3/D3_du_toan_dinh_muc.json (phiên K8b)",
   "compareBasis": "Từng mục B–F: thành tiền HĐ (trọn gói) so với GXDTT định mức (đã gồm chi phí chung, thu nhập chịu thuế tính trước; chưa gồm nhà tạm, dự phòng, VAT). Tổng: Gxd + dự phòng so với giá HĐ.",
   "public": {
    "note": "Nguồn, giả định viết cho khách đọc; bản đầy đủ có mã phiên ở D3 (nguon, thamSo.giaDinh) không đưa lên web.",

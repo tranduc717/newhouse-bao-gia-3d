@@ -193,7 +193,7 @@ p.process.forEach(s => { if (!s.href) errs.push(`process ${s.step} thiếu href`
 // ── D5: việc 17 (KL C, D theo K8, giữ đơn giá + giá trọn gói) và dự toán định mức D3
 const d3 = JSON.parse(fs.readFileSync(new URL('../src/data/d3_du_toan_dinh_muc.json', import.meta.url)));
 if (!p.settings.showNormEstimate) errs.push('settings.showNormEstimate phải true (D5)');
-if (d3.schema !== p.normEstimate?.schema || d3.schema !== 'D3-1.5') errs.push(`D3 schema ${d3.schema} ≠ normEstimate ${p.normEstimate?.schema} / D3-1.5`);
+if (d3.schema !== p.normEstimate?.schema || d3.schema !== 'D3-1.6') errs.push(`D3 schema ${d3.schema} ≠ normEstimate ${p.normEstimate?.schema} / D3-1.6`);
 eq(d3.tong.hopDong, p.contract.value, 'D3 tong.hopDong = giá HĐ');
 for (const r of d3.soHopDong) eq(r.hd, sec_(r.muc), `D3 soHopDong ${r.muc} = mục ${r.muc}`);
 eq(d3.soHopDong.reduce((a, r) => a + r.hd, 0), p.estimate.total, 'D3 Σ mục B–F = tổng dự toán');
