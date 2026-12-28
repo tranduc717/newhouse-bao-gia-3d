@@ -113,7 +113,7 @@
    {
     "session": "K8b",
     "date": "2026-12-28",
-    "text": "v2.9: 1 hố ga dưới P.ngủ 1 (anh chốt 24/12) → dự toán định mức tham khảo D3-1.6: Gxd + dự phòng 1.977.395.882 = 93,1% giá HĐ (trước 1.979.725.899 = 93,3%). Giá HĐ, đơn giá, KL dòng C, D không đổi."
+    "text": "v2.9: 1 hố ga dưới P.ngủ 1 (anh chốt 24/12) → dự toán định mức tham khảo D3-1.6: Gxd + dự phòng 1.977.395.882 = 93,1% giá HĐ (trước 1.979.725.899 = 93,3%). Giá HĐ, đơn giá, KL dòng C, D không đổi. Sửa vị trí bể tự hoại, hố ga ở bảng phối màu (trước ghi nhầm dưới sân sau)."
    }
   ]
  },
@@ -1306,7 +1306,7 @@
     "mat": [],
     "rooms": ["mai-san"]
    },
-   {"group": "Thô", "part": "Bể tự hoại, hố ga", "color": "Xám xi măng", "hex": "#A8A49C", "where": "Ngầm dưới sân sau", "mat": [],"rooms": []}
+   {"group": "Thô", "part": "Bể tự hoại, hố ga", "color": "Xám xi măng", "hex": "#A8A49C", "where": "Ngầm dưới bếp ăn (bể) và P.ngủ 1 (hố ga)", "mat": [],"rooms": []}
   ],
   "items": [
    {
