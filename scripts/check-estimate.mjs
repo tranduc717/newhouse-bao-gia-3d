@@ -1,6 +1,7 @@
 // Kiểm cộng project.json: dòng, tiểu mục, tổng, HĐ, 9 đợt, vị trí dòng, tiến độ, A/B, phối màu, hồ sơ, xin phép, 4 HĐ (A7), việc 17 + dự toán định mức (D5)
 import fs from 'node:fs';
 import { INTERNAL, publicNorm, publicProject } from './public-data.mjs';
+import { quickQuote } from '../src/lib/quickquote.mjs';
 import { addDays, dateOfWorkDay, diffDays, inBreak, tetBreaks } from '../src/lib/calendar.mjs';
 const p = JSON.parse(fs.readFileSync(new URL('../src/data/project.json', import.meta.url)));
 const errs = []; let lines = 0;
@@ -294,5 +295,30 @@ console.log(`Dòng: ${lines} · Tổng: ${total.toLocaleString('vi-VN')} · HĐ:
     console.log(`Sa bàn ảnh: ${g.items.length} ảnh (${g.groups.map(x => `${x.name} ${g.items.filter(i => i.group === x.id).length}`).join(' · ')}) · ${Math.round(bytes / 1024)} KB cả 2 cỡ · tiến độ ${g.progress.items.length} ảnh + ${g.progress.items.filter(x => x.top).length} từ trên cao · A/B ${ci.items.length} hạng mục`);
   }
 }
-console.log(errs.length ? 'LỖI:\n' + errs.slice(0, 60).join('\n') : 'ĐẠT: mọi dòng, tiểu mục, tổng, HĐ, 9 đợt, vị trí dòng, tiến độ, nghỉ Tết, phương án A/B, phối màu, hồ sơ, xin phép, 4 hợp đồng, việc 17, dự toán định mức, ảnh sa bàn khớp');
+// ── A11: báo giá nhanh, gói vật tư, tra cứu cấp phối TT38; số nhà mẫu giữ nguyên
+{
+  const q = p.quickQuote, ci = p.estimate.choiceItems.items;
+  eq(p.contract.value, 2122900000, 'A11: giá HĐ nhà mẫu'); eq(p.estimate.total, 2122887750, 'A11: tổng dự toán nhà mẫu');
+  if (q.disclaimer !== 'Giá tham khảo, giá chính thức theo hợp đồng.') errs.push('quickQuote.disclaimer phải ghi "Giá tham khảo, giá chính thức theo hợp đồng."');
+  if (q.rangePercent !== 10) errs.push('quickQuote.rangePercent phải 10');
+  const same = (a, want, m) => { const g = a.map(x => `${x.id}:${x.percent ?? x.price}`).join(' '); if (g !== want) errs.push(`${m}: ${g} khác bản duyệt ${want}`); };
+  same(q.foundations, 'don:30 bang:50 coc:50 be:70', 'Hệ số móng'); same(q.roofs, 'btct:50 ton:30 ngoi-keo:70 btct-ngoi:100', 'Hệ số mái');
+  same(q.packs, 'tiet-kiem:6000000 tieu-chuan:6200000 kha:6600000 cao-cap:7100000', 'Đơn giá gói');
+  const r = quickQuote(q, q.sample), out = [];
+  eq(r.area * 100, r.rows.reduce((a, x) => a + x.area, 0) * 100, 'Diện tích quy đổi = tổng các phần');
+  if (Math.abs(r.mid / p.contract.value - 1) > 0.01) errs.push(`Nhà mẫu tính nhanh ${r.mid} lệch HĐ quá 1%`);
+  for (const k of q.packs) { let d = 0;
+    for (const c of ci) { const x = k.pick[c.id]; if (x !== 'A' && !c.quotes[x]) errs.push(`Gói ${k.id}: ${c.id} không có báo giá ${x}`); else if (x !== 'A') d += c.quotes[x].delta; }
+    const u = (p.contract.value + d) / r.area; out.push(`${k.name} ${(u / 1e6).toFixed(2)}→${k.price / 1e6}`);
+    if (Math.abs(u - k.price) > 60000) errs.push(`Gói ${k.id}: đơn giá ${k.price} lệch tính từ báo giá A/B ${Math.round(u)}`); }
+  if (q.brands.map(b => b.id).join() !== ci.map(c => c.id).join() || q.brands.some(b => b.values.length !== q.packs.length)) errs.push('Bảng hãng phải đủ 6 hạng mục × 4 gói');
+  const f = new URL('../src/tra-cuu/cap-phoi-tt38.json', import.meta.url), kb = fs.statSync(f).size / 1024, d = JSON.parse(fs.readFileSync(f, 'utf8'));
+  if (kb >= 100) errs.push(`Dữ liệu tra cứu ${kb.toFixed(1)} KB ≥ 100 KB`);
+  if (d.bt.length !== 358 || d.vua.length !== 51) errs.push(`Cấp phối ${d.bt.length} + ${d.vua.length} ≠ 358 + 51`);
+  for (const [a, n] of [[d.bt, 7], [d.vua, 6]]) if (new Set(a.map(x => x.slice(2, n).join('|'))).size !== a.length) errs.push('Cấp phối trùng điều kiện');
+  if (d.bt.some(x => x.length !== d.cotBt.length || !(x[7] > 100 && x[8] > 0.3 && x[9] > 0.5 && x[10] > 100)) || d.vua.some(x => x.length !== d.cotVua.length || !(x[6] > 30 && x[8] > 0.8 && x[9] > 150))) errs.push('Cấp phối có số ngoài khoảng');
+  if (d.bt.filter(x => x[12]).map(x => x[0]).join() !== '11.12441,11.12478') errs.push('Cờ nghi in sai phải ở 11.12441, 11.12478');
+  console.log(`A11: nhà mẫu ${r.area} m² quy đổi → ${r.mid.toLocaleString('vi-VN')} (${((r.mid / p.contract.value - 1) * 100).toFixed(1)}% so HĐ) · ${out.join(' · ')} tr/m² · cấp phối ${d.bt.length} bê tông + ${d.vua.length} vữa, ${kb.toFixed(1)} KB`);
+}
+console.log(errs.length ? 'LỖI:\n' + errs.slice(0, 60).join('\n') : 'ĐẠT: mọi dòng, tiểu mục, tổng, HĐ, 9 đợt, vị trí dòng, tiến độ, nghỉ Tết, phương án A/B, phối màu, hồ sơ, xin phép, 4 hợp đồng, việc 17, dự toán định mức, ảnh sa bàn, báo giá nhanh, cấp phối TT38 khớp');
 process.exit(errs.length ? 1 : 0);

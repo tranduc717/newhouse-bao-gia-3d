@@ -27,6 +27,8 @@ export default function MaterialsPage() {
       </div>
     </Card>
 
+    <Card title="4 gói vật tư" sub="Tiết kiệm, Tiêu chuẩn, Khá, Cao cấp: bảng hãng và đơn giá mỗi m² để ước tính cho nhà khác. Danh mục bên dưới là vật tư của nhà mẫu." right={<a href="#bao-gia-nhanh?xem=goi" className="text-xs font-medium text-brick">So sánh 4 gói →</a>}>{null}</Card>
+
     <section className="grid gap-4 md:grid-cols-2">
       <Card title="Phần thô xây dựng">
         <ul className="divide-y divide-navy/15 text-sm">{m.rough.map(r => <li key={r.item} className="py-1.5"><div className="text-navy">{r.item}{r.spec && <span className="text-navy/55"> · {r.spec}</span>}</div><div className="text-[13px] font-medium text-brick">{r.brand}</div></li>)}</ul>

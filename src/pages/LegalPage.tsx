@@ -26,6 +26,6 @@ export default function LegalPage() {
   return <div className="space-y-6 px-4 py-6 sm:px-8 sm:py-10">
     <PageHead title="Điều khoản và bảo mật" sub={<>Cập nhật {ddmmyyyy(legal.updatedAt)}. <a className="font-semibold text-brick underline underline-offset-4" href="#dieu-khoan?muc=dieu-khoan-su-dung">Điều khoản sử dụng</a> · <a className="font-semibold text-brick underline underline-offset-4" href="#dieu-khoan?muc=bao-mat">Bảo mật thông tin</a></>} />
     <List id="dieu-khoan-su-dung" title="Điều khoản sử dụng" parts={legal.terms} />
-    <List id="bao-mat" title="Bảo mật thông tin form Liên hệ" parts={legal.privacy} />
+    <List id="bao-mat" title="Bảo mật thông tin anh/chị gửi" parts={legal.privacy} />
   </div>;
 }

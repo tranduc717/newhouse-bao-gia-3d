@@ -7,9 +7,9 @@ import { Button } from './ui/button';
 import { Dialog, DialogClose, DialogTitle, SheetContent } from './ui/dialog';
 
 const pick = (ks: string[]) => ks.map(k => MENU.find(m => m.path === k)!);
-const TOP = pick(['', 'sa-ban', 'du-toan', 'tien-do', 'phuong-an', 'hop-dong', 'lien-he']);
+const TOP = pick(['', 'bao-gia-nhanh', 'sa-ban', 'du-toan', 'tien-do', 'phuong-an', 'lien-he']);
 const REST = MENU.filter(m => !TOP.includes(m));
-const BOTTOM = pick(['', 'sa-ban', 'du-toan', 'lien-he']); // thanh dưới điện thoại: 4 mục + Thêm
+const BOTTOM = pick(['', 'bao-gia-nhanh', 'du-toan', 'lien-he']); // thanh dưới điện thoại: 4 mục + Thêm
 
 export function Header({ route }: { route: string }) {
   const inRest = REST.some(m => m.path === route);
@@ -18,7 +18,7 @@ export function Header({ route }: { route: string }) {
     <div className="mx-auto flex h-full max-w-[1240px] items-center justify-between gap-6 px-4 sm:px-8">
       <a href="#"><Brand small /></a>
       <nav aria-label="Menu chính" className="hidden h-full flex-1 items-center gap-4 lg:flex xl:gap-6">
-        {TOP.map(m => <a key={m.path} href={`#${m.path}`} aria-current={route === m.path ? 'page' : undefined} className={link(route === m.path)}>{m.path === 'phuong-an' ? m.label : m.short}</a>)}
+        {TOP.map(m => <a key={m.path} href={`#${m.path}`} aria-current={route === m.path ? 'page' : undefined} className={link(route === m.path)}>{m.label !== m.short && (m.path === 'phuong-an' || m.path === 'bao-gia-nhanh') ? <><span className="xl:hidden">{m.short}</span><span className="hidden xl:inline">{m.label}</span></> : m.short}</a>)}
         <button popoverTarget="menu-them" className={`${link(inRest)} cursor-pointer gap-1`}>Thêm<Icon name="chevron" className="size-3.5 rotate-90" /></button>
         <div id="menu-them" popover="auto" className="fixed inset-auto top-[calc(var(--hh)-1px)] right-[max(2rem,calc((100vw-1240px)/2+2rem))] m-0 w-64 border border-navy bg-card p-0 text-navy">
           {REST.map(m => <a key={m.path} href={`#${m.path}`} onClick={() => document.getElementById('menu-them')?.hidePopover()} className={`flex items-center gap-3 border-b border-navy/20 px-4 py-3 text-[15px] last:border-0 hover:bg-muted ${route === m.path ? 'font-semibold text-brick' : ''}`}><Icon name={m.icon} className="size-4.5" />{m.label}</a>)}

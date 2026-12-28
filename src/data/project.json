@@ -1,5 +1,5 @@
 {
- "schemaVersion": "2.9",
+ "schemaVersion": "2.10",
  "meta": {
   "id": "nha-o-gia-dinh-3-tang-dn-2026",
   "title": "Báo giá thi công nhà ở gia đình 2 tầng + tum – Đà Nẵng",
@@ -9,7 +9,7 @@
   "purpose": "Trang mẫu quảng cáo công khai – thông tin cá nhân chủ nhà và nhà thầu gốc đã ẩn",
   "createdAt": "2026-11-20",
   "updatedAt": "2026-12-28",
-  "session": "K8b",
+  "session": "A11",
   "sources": ["HỢP ĐỒNG THI CÔNG (PDF)", "DỰ TOÁN CHI TIẾT (PNG)", "XIN PHÉP XÂY DỰNG (PDF)", "KIẾN TRÚC / KẾT CẤU / MEP (PDF)"],
   "changelog": [
    {"session": "A1", "date": "2026-11-20", "text": "Nhập 56 dòng dự toán, hợp đồng, 9 đợt thanh toán, bảo hành, vật tư"},
@@ -114,6 +114,11 @@
     "session": "K8b",
     "date": "2026-12-28",
     "text": "v2.9: 1 hố ga dưới P.ngủ 1 (anh chốt 24/12) → dự toán định mức tham khảo D3-1.6: Gxd + dự phòng 1.977.395.882 = 93,1% giá HĐ (trước 1.979.725.899 = 93,3%). Giá HĐ, đơn giá, KL dòng C, D không đổi. Sửa vị trí bể tự hoại, hố ga ở bảng phối màu (trước ghi nhầm dưới sân sau)."
+   },
+   {
+    "session": "A11",
+    "date": "2026-12-28",
+    "text": "v2.10: quickQuote (đơn giá/m² 4 gói 6,0 / 6,2 / 6,6 / 7,1 tr, hệ số móng, mái, bảng hãng theo gói — anh duyệt 28/12); điều khoản + bảo mật nêu trang Báo giá nhanh. Số liệu nhà Phạm Như Hiền không đổi."
    }
   ]
  },
@@ -2359,7 +2364,7 @@
   "projects": []
  },
  "legal": {
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2026-12-28",
   "terms": [
    {"h": "Trang này là gì", "t": ["Đây là hồ sơ báo giá mẫu của NEW HOUSE cho một nhà phố tại Đà Nẵng. Thông tin cá nhân của chủ nhà, số thửa, số tờ bản đồ đã được ẩn."]},
    {
@@ -2367,8 +2372,13 @@
     "t": [
      "Số liệu trên trang và trong file PDF là báo giá tham khảo. Giá có hiệu lực là giá ghi trong hợp đồng hai bên ký.",
      "Giá trọn gói chỉ áp dụng cho đúng công trình, bản vẽ và phạm vi công việc của hồ sơ mẫu. Nhà của anh/chị cần khảo sát và lập dự toán riêng.",
-     "Giá phương án A/B lấy từ báo giá thị trường tại thời điểm ghi trên trang và có thể thay đổi. VAT tính theo ngày xuất hóa đơn từng đợt."
+     "Giá phương án A/B lấy từ báo giá thị trường tại thời điểm ghi trên trang và có thể thay đổi. VAT tính theo ngày xuất hóa đơn từng đợt.",
+     "Trang Báo giá nhanh nhân diện tích quy đổi với đơn giá mỗi m² của gói vật tư, cho khoảng giá ±10%, chưa gồm VAT. Đây là giá tham khảo, giá chính thức theo hợp đồng sau khi khảo sát và lập dự toán."
     ]
+   },
+   {
+    "h": "Tra cứu cấp phối",
+    "t": ["Số liệu cấp phối bê tông, vữa trích từ Phụ lục VII Thông tư 38/2026/TT-BXD để tham khảo. Cấp phối dùng cho công trình theo thiết kế và kết quả thí nghiệm vật liệu tại chỗ."]
    },
    {"h": "Tiến độ", "t": ["Ngày khởi công, ngày hóa đơn và ngày bàn giao trên trang là dự kiến. Ngày chính thức theo hợp đồng và giấy phép xây dựng."]},
    {
@@ -2384,7 +2394,8 @@
    {
     "h": "Thông tin NEW HOUSE nhận",
     "t": [
-     "Chỉ những gì anh/chị tự điền và bấm gửi ở form Liên hệ: {fields}. Bắt buộc: {required}.",
+     "Chỉ những gì anh/chị tự điền và bấm gửi ở form Liên hệ hoặc form Báo giá nhanh: {fields}. Bắt buộc: {required}.",
+     "Form Báo giá nhanh gửi kèm kích thước nhà, số tầng, loại móng, mái, gói vật tư và khoảng giá đang xem.",
      "Kèm theo là thời điểm gửi, trang đang xem và việc anh/chị đã đồng ý.",
      "Để chặn tin rác, máy chủ giữ mã băm của địa chỉ mạng và số điện thoại (không đọc ngược trực tiếp ra nội dung gốc). Mã cũ hơn 24 giờ được xóa khi có lượt gửi tiếp theo."
     ]
@@ -2414,5 +2425,41 @@
     "t": ["Trang không dùng cookie quảng cáo hay công cụ theo dõi. Lựa chọn của anh/chị (ngày khởi công, số ngày nghỉ Tết, phương án A/B, phối màu) chỉ lưu trong trình duyệt trên máy này."]
    }
   ]
+ },
+ "quickQuote": {
+  "disclaimer": "Giá tham khảo, giá chính thức theo hợp đồng.",
+  "rangePercent": 10,
+  "noteInternal": "Anh duyệt 28/12/2026. Đơn giá = (giá HĐ + chênh báo giá A/B theo pick) ÷ diện tích quy đổi nhà mẫu theo sample; check kiểm lệch ≤ 0,06 tr/m².",
+  "limits": {"width": [3,20],"length": [5,40],"floors": [1,5],"tumPercent": [10,100]},
+  "sample": {"width": 5,"length": 19.4,"floors": 2,"tum": true,"tumPercent": 30,"foundation": "bang", "roof": "btct", "pack": "kha"},
+  "foundations": [
+   {"id": "don", "name": "Móng đơn", "percent": 30},
+   {"id": "bang", "name": "Móng băng", "percent": 50},
+   {"id": "coc", "name": "Móng cọc", "percent": 50,"note": "Chưa gồm cọc và công ép cọc"},
+   {"id": "be", "name": "Móng bè", "percent": 70}
+  ],
+  "roofs": [
+   {"id": "btct", "name": "Bê tông", "percent": 50},
+   {"id": "ton", "name": "Tôn", "percent": 30},
+   {"id": "ngoi-keo", "name": "Ngói vì kèo", "percent": 70},
+   {"id": "btct-ngoi", "name": "Bê tông dán ngói", "percent": 100}
+  ],
+  "packs": [
+   {"id": "tiet-kiem", "name": "Tiết kiệm", "price": 6000000,"pick": {"ab1": "A", "ab2": 0,"ab3": "A", "ab4": 0,"ab5": 0,"ab6": 0}},
+   {"id": "tieu-chuan", "name": "Tiêu chuẩn", "price": 6200000,"pick": {"ab1": "A", "ab2": 1,"ab3": "A", "ab4": 1,"ab5": 0,"ab6": 1}},
+   {"id": "kha", "name": "Khá", "price": 6600000,"note": "Vật tư như nhà mẫu", "pick": {"ab1": "A", "ab2": "A", "ab3": "A", "ab4": "A", "ab5": "A", "ab6": "A"}},
+   {"id": "cao-cap", "name": "Cao cấp", "price": 7100000,"pick": {"ab1": 2,"ab2": "A", "ab3": 2,"ab4": "A", "ab5": 2,"ab6": "A"}}
+  ],
+  "brands": [
+   {"id": "ab1", "name": "Gạch lát 800×800", "values": ["Viglacera", "Viglacera", "Viglacera", "Nhập Tây Ban Nha"]},
+   {"id": "ab2", "name": "Cửa nhôm kính", "values": ["Nhôm Việt Pháp hệ 4400", "Topal Prima (Austdoor)", "Xingfa nhập tem đỏ", "Xingfa nhập tem đỏ"]},
+   {"id": "ab3", "name": "Thiết bị vệ sinh", "values": ["Inax / Caesar", "Inax / Caesar", "Inax / Caesar", "Toto (bồn cầu MS625DT8)"]},
+   {"id": "ab4", "name": "Sơn nước", "values": ["Dulux, không bả", "Dulux, 2 lớp bả", "Jotun, có bả", "Jotun, có bả"]},
+   {"id": "ab5", "name": "Lan can", "values": ["Sắt hộp sơn tĩnh điện", "Sắt hộp sơn tĩnh điện", "Kính cường lực 10 mm, tay vịn gỗ", "Sắt hoa văn CNC sơn tĩnh điện"]},
+   {"id": "ab6", "name": "Chống thấm", "values": ["Kova CT-11A Plus", "Kova CT-11A + xi măng", "Mapei / Sika", "Mapei / Sika"]}
+  ],
+  "brandsNote": "Có thể thay bằng vật tư tương đương khi chủ nhà duyệt trước. Phần thô, điện, nước như nhau ở cả 4 gói.",
+  "included": ["Phần thô và hoàn thiện", "Điện, nước, thiết bị vệ sinh theo gói", "Cổng, tường rào, mái che ở mức như nhà mẫu", "Bản vẽ thiết kế khi nhận thi công trọn gói"],
+  "excluded": ["VAT", "Cọc và ép cọc, xử lý nền yếu", "Phá dỡ nhà cũ, thang máy", "Máy điều hòa, nội thất rời", "Xin phép, hoàn công"]
  }
 }

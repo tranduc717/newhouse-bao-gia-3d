@@ -1,6 +1,6 @@
 # NEW HOUSE · Báo giá xây nhà (web)
 
-Trang báo giá nhà phố Phạm Như Hiền, Đà Nẵng — React 19 + Vite 8 + Tailwind 4 + shadcn/ui + Motion (không còn 3D từ A9). Dữ liệu một nguồn: `src/data/project.json` (2.8) + `src/data/d3_du_toan_dinh_muc.json` (D3-1.5).
+Trang báo giá nhà phố Phạm Như Hiền, Đà Nẵng — React 19 + Vite 8 + Tailwind 4 + shadcn/ui + Motion (không còn 3D từ A9). Dữ liệu một nguồn: `src/data/project.json` (2.10) + `src/data/d3_du_toan_dinh_muc.json` (D3-1.6).
 
 ```
 npm ci
@@ -26,3 +26,7 @@ Vercel build = `npm run check && npm run build` (xem `vercel.json`).
 **Người phụ trách, điều khoản (A10):** `about` (ảnh, số năm; `projects` + `settings.showPastProjects` để bật "công trình đã làm"), `legal` → trang `#dieu-khoan`. Bộ chuyển dữ liệu 2.4 → 2.5: `tools/a10_data.mjs`.
 
 **Ghi chú nội bộ không lên web (A10b):** khóa tên kết thúc bằng `Internal` (vd `noteInternal`) và các phần lịch sử (changelog, bảng gốc…) bị bỏ khi build bởi `scripts/public-data.mjs` (gọi trong `vite.config.ts`). `npm run check` báo lỗi nếu chữ công khai còn "anh chốt", "việc 17", "Phiên A2", mã K8/D3…
+
+**Báo giá nhanh + gói vật tư (A11):** trang `#bao-gia-nhanh`, dữ liệu `project.json` → `quickQuote` (đơn giá/m² từng gói, hệ số móng, mái, bảng hãng). Đổi giá: sửa `packs[].price`, rồi sửa chuỗi bản duyệt tương ứng trong khối A11 của `scripts/check-estimate.mjs` (check báo nếu giá lệch quá 0,06 tr/m² so với giá tính từ báo giá A/B). Công thức dùng chung `src/lib/quickquote.mjs`. Form gửi khách `src/components/LeadForm.tsx` dùng chung với trang Liên hệ, thông số nhà nằm trong các cột sẵn có của `newhouse_leads` (`ghi_chu` bắt đầu bằng "[Báo giá nhanh]").
+
+**Tra cứu cấp phối TT38 (A11):** trang `#tra-cuu`, dữ liệu `src/tra-cuu/cap-phoi-tt38.json` (358 cấp phối bê tông + 51 vữa, giới hạn 100 KB), tạo bằng `python3 tools/a11_cap_phoi.py <DinhMuc_TT38_D1.11.sqlite>`.

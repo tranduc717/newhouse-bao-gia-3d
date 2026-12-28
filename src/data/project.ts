@@ -1,5 +1,5 @@
 import raw from './project.json';
-import type { About, Legal, AuxRule, Gallery, Locations, ChoiceItem, Contact, Contracts, DesignDocs, EstimateSection, Milestone, PaymentStage, Permit, Room, ScheduleTask, VatPeriod } from './types';
+import type { About, Legal, AuxRule, Gallery, Locations, ChoiceItem, Contact, Contracts, DesignDocs, EstimateSection, Milestone, PaymentStage, Permit, QuickQuote, Room, ScheduleTask, VatPeriod } from './types';
 
 export const project = raw;
 export const rooms = raw.building.rooms.items as Room[];
@@ -31,6 +31,8 @@ export const overview = raw.overview as { heroImage: string; heroAlt: string; he
 // A10: người phụ trách, điều khoản & bảo mật
 export const about = raw.about as About;
 export const legal = raw.legal as Legal;
+// A11: báo giá nhanh + gói vật tư
+export const quick = raw.quickQuote as unknown as QuickQuote;
 /** Khối "Người phụ trách" chỉ hiện khi có ảnh hoặc số năm (không bịa số) */
 export const showAbout = !!(about.photo || about.years);
 export const pastProjects = raw.settings.showPastProjects ? about.projects : [];

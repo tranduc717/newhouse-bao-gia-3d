@@ -58,6 +58,7 @@ export default function Overview() {
         </div>
         <div className="flex flex-wrap gap-3">
           <Button asChild size="lg"><a href="#du-toan">Xem dự toán chi tiết</a></Button>
+          <Button asChild size="lg" variant="brand"><a href="#bao-gia-nhanh">Tính giá nhà của bạn</a></Button>
           <Button asChild size="lg" variant="outline"><a href="#sa-ban">Xem sa bàn {gallery.items.length} ảnh</a></Button>
         </div>
       </div>

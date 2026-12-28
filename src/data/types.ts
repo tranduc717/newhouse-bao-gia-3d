@@ -53,3 +53,13 @@ export interface PastProject { name: string; place: string; year: number; img?: 
 export interface About { years: number | null; photo: { dir: string; id: string; w: number; h: number; widths: number[]; alt: string } | null; projects: PastProject[] }
 export interface LegalPart { h: string; t: string[] }
 export interface Legal { updatedAt: string; terms: LegalPart[]; privacy: LegalPart[] }
+// A11: báo giá nhanh + gói vật tư
+export interface QuickFactor { id: string; name: string; percent: number; note?: string }
+export interface QuickPack { id: string; name: string; price: number; note?: string; pick: Record<string, 'A' | number> }
+export interface QuickQuote {
+  disclaimer: string; rangePercent: number;
+  limits: { width: number[]; length: number[]; floors: number[]; tumPercent: number[] };
+  sample: { width: number; length: number; floors: number; tum: boolean; tumPercent: number; foundation: string; roof: string; pack: string };
+  foundations: QuickFactor[]; roofs: QuickFactor[]; packs: QuickPack[];
+  brands: { id: string; name: string; values: string[] }[]; brandsNote: string; included: string[]; excluded: string[];
+}

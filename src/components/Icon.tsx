@@ -31,6 +31,7 @@ const P: Record<string, string> = {
   sun: 'M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4',
   moon: 'M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z',
   plan: 'M3 4h18v16H3zM3 11h8v9M11 4v4m4 3h6',
+  calc: 'M5 2h14v20H5zM8 6h8v3H8zM8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01',
   camera: 'M4 7h4l2-3h4l2 3h4v13H4zm8 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
 };
 export default function Icon({ name, className = 'size-5' }: { name: string; className?: string }) {

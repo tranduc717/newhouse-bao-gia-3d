@@ -19,12 +19,14 @@ const ContractsPage = lazy(() => import('./pages/ContractsPage'));
 const MaterialsPage = lazy(() => import('./pages/MaterialsPage'));
 const WarrantyPage = lazy(() => import('./pages/WarrantyPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
+const QuickQuotePage = lazy(() => import('./pages/QuickQuotePage'));
+const LookupPage = lazy(() => import('./pages/LookupPage'));
 const LegalPage = lazy(() => import('./pages/LegalPage'));
 
 const PAGES: Record<string, React.ComponentType> = {
   '': Overview, 'sa-ban': SaBanPage, 'mo-hinh-3d': SaBanPage, 'du-toan': EstimatePage, 'tien-do': SchedulePage, 'phuong-an': ChoicesPage,
   'cong-trinh': SitePage, 'ho-so': DesignPage, 'xin-phep': PermitPage, 'hop-dong': ContractsPage, 'vat-tu': MaterialsPage,
-  'bao-hanh': WarrantyPage, 'lien-he': ContactPage, 'dieu-khoan': LegalPage,
+  'bao-hanh': WarrantyPage, 'lien-he': ContactPage, 'dieu-khoan': LegalPage, 'bao-gia-nhanh': QuickQuotePage, 'tra-cuu': LookupPage,
 };
 
 export default function App() {

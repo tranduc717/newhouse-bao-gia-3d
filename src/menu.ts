@@ -1,5 +1,5 @@
 export interface MenuItem { path: string; label: string; short: string; ready: boolean; icon: string }
-/** 12 mục — đủ trang từ phiên A7 */
+/** 14 mục — A11 thêm Báo giá nhanh, Tra cứu cấp phối (để cuối: giữ số bản BG-01…12) */
 export const MENU: MenuItem[] = [
   { path: '', label: 'Tổng quan', short: 'Tổng quan', ready: true, icon: 'home' },
   { path: 'sa-ban', label: 'Sa bàn', short: 'Sa bàn', ready: true, icon: 'image' },
@@ -13,4 +13,6 @@ export const MENU: MenuItem[] = [
   { path: 'vat-tu', label: 'Vật tư', short: 'Vật tư', ready: true, icon: 'box' },
   { path: 'bao-hanh', label: 'Bảo hành', short: 'Bảo hành', ready: true, icon: 'shield' },
   { path: 'lien-he', label: 'Liên hệ', short: 'Liên hệ', ready: true, icon: 'phone' },
+  { path: 'bao-gia-nhanh', label: 'Báo giá nhanh', short: 'Báo giá', ready: true, icon: 'calc' },
+  { path: 'tra-cuu', label: 'Tra cứu cấp phối', short: 'Tra cứu', ready: true, icon: 'zoom' },
 ];
