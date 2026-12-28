@@ -1,6 +1,6 @@
 # NEW HOUSE · Báo giá xây nhà (web)
 
-Trang báo giá nhà phố Phạm Như Hiền, Đà Nẵng — React 19 + Vite 8 + Tailwind 4 + shadcn/ui + Motion (không còn 3D từ A9). Dữ liệu một nguồn: `src/data/project.json` (2.10) + `src/data/d3_du_toan_dinh_muc.json` (D3-1.6).
+Trang báo giá nhà phố Phạm Như Hiền, Đà Nẵng — React 19 + Vite 8 + Tailwind 4 + shadcn/ui + Motion (không còn 3D từ A9). Dữ liệu một nguồn: `src/data/project.json` (2.11) + `src/data/d3_du_toan_dinh_muc.json` (D3-1.6).
 
 ```
 npm ci

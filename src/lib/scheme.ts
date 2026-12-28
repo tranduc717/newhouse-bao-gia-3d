@@ -3,8 +3,8 @@ import { project } from '../data/project';
 
 /* ───────── Phương án phối màu (colorSchemes trong project.json) — người xem chọn (ô màu ở trang Sa bàn, Phương án A/B) */
 export interface SchemeItem { group: string; part: string; color: string; hex: string; where: string; mat: string[]; rooms: string[] }
-export interface Scheme { id: string; name: string; mood: string; items: SchemeItem[] }
-export const colorSchemes = project.colorSchemes as unknown as { note: string; default: string; chosen?: string; chosenAt?: string; chosenNote?: string; common: SchemeItem[]; items: Scheme[] };
+export interface Scheme { id: string; name: string; mood: string; image: { img: string; w: number; h: number }; items: SchemeItem[] }
+export const colorSchemes = project.colorSchemes as unknown as { note: string; imageDir: string; default: string; chosen?: string; chosenAt?: string; chosenNote?: string; common: SchemeItem[]; items: Scheme[] };
 export const schemes = colorSchemes.items;
 
 const KEY = 'newhouse.scheme';

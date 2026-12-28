@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { auxRule, choiceItems, choiceMeta, gallery, project } from '../data/project';
 import { imgUrl, srcSet } from '../lib/gallery';
-import { schemeById, useSchemeId } from '../lib/scheme';
+import { colorSchemes, schemeById, schemes, useSchemeId } from '../lib/scheme';
 import type { ChoiceItem } from '../data/types';
 import { cheapest, defaultState, evaluate, isDefault, setAll, setAux, setChoices, setQuote, setSide, useChoices, type Eval, type ItemEval } from '../lib/choices';
-import SchemePicker from '../components/SchemePicker';
+import SchemePicker, { SchemeCards } from '../components/SchemePicker';
 import { checkEstimate } from '../lib/estimate';
 import { paymentPlan, useCalendar } from '../lib/schedule';
 import { ddmmyyyy, num, signed, signedTr, trieu, unitLabel, vnd } from '../lib/format';
@@ -44,7 +44,7 @@ export default function ChoicesPage() {
     const onHash = () => { const ab = abFromHash(); if (ab) setFocus(ab); };
     window.addEventListener('hashchange', onHash);
     const ab = abFromHash();
-    if (ab) window.setTimeout(() => document.getElementById(`ab-${ab}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 250);
+    if (ab) window.setTimeout(() => document.getElementById(`ab-${ab}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 250);
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
@@ -55,22 +55,19 @@ export default function ChoicesPage() {
   return <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(340px,40%)] lg:gap-6 lg:px-8 lg:py-10">
     {/* ───── Ảnh tĩnh hạng mục (A ↔ B) + ô màu phối màu */}
     <div className="sticky top-[var(--hh)] z-20 border-b border-navy/25 bg-paper lg:order-2 lg:top-[calc(var(--hh)+1.5rem)] lg:h-[460px] lg:rounded-2xl lg:border lg:bg-[#f6f1e8]">
-      <div className={`relative overflow-hidden transition-[height] lg:h-full ${showImg ? 'h-[36dvh]' : 'h-0'} lg:!h-full`}>
-        {showImg && <ItemImage c={focusItem ?? choiceItems[1]} side={focusRow?.side ?? 'A'} />}
-        <div className="absolute inset-x-2 top-2"><SchemePicker compact /></div>
-        <div className="pointer-events-none absolute inset-x-2 bottom-2 flex justify-center">
-          <div className="pointer-events-auto max-w-full rounded-xl bg-card/95 px-3 py-2 text-xs shadow backdrop-blur">
-            {focusRow ? <div className="flex items-start gap-2">
-              <div className="min-w-0">
-                <div className="truncate font-semibold text-navy">{focusRow.item.name} · <span className={focusRow.side === 'B' ? 'text-brick' : ''}>{focusRow.side === 'A' ? 'A' : `B${focusRow.quote + 1}`}</span></div>
-                <div className="truncate text-navy/70">{focusRow.side === 'A' ? focusRow.item.optionA.label : focusRow.item.quotes[focusRow.quote].label}</div>
-                {focusRow.item.visual.note && <div className="line-clamp-2 text-[11px] text-navy/50">{focusRow.item.visual.note}</div>}
-              </div>
-              <button onClick={() => setFocus(null)} aria-label="Bỏ chọn"><Icon name="close" className="size-4 text-navy/60" /></button>
-            </div> : <div className="num text-navy/80">
-              {e.nB ? <>B {e.nB}/6 · chênh <b className={dCls(e.delta)}>{signedTr(e.delta)}</b> · HĐ tham khảo <b className="text-navy">{trieu(e.contract)}</b></> : <>Đang xem phương án A (đúng hợp đồng) · chạm <Icon name="eye" className="inline size-3.5" /> để xem vị trí hạng mục</>}
-            </div>}
-          </div>
+      <div className={`flex flex-col overflow-hidden transition-[height] ${showImg ? 'h-[44dvh]' : 'h-0'} lg:!h-full`}>
+        <div className="shrink-0 px-2 pt-2" onClick={() => setFocus(null)}><SchemePicker compact /></div>
+        <div className="min-h-0 flex-1 p-2">{showImg && (focusItem ? <ItemImage c={focusItem} side={focusRow?.side ?? 'A'} /> : <SchemeImage />)}</div>
+        <div className="shrink-0 border-t border-navy/15 bg-card px-3 py-1.5 text-xs">
+          {focusRow ? <div className="flex items-start gap-2">
+            <div className="min-w-0 flex-1">
+              <div className="truncate font-semibold text-navy">{focusRow.item.name} · <span className={focusRow.side === 'B' ? 'text-brick' : ''}>{focusRow.side === 'A' ? 'A' : `B${focusRow.quote + 1}`}</span> <span className="font-normal text-navy/70">{focusRow.side === 'A' ? focusRow.item.optionA.label : focusRow.item.quotes[focusRow.quote].label}</span></div>
+              {focusRow.item.visual.note && <div className="line-clamp-2 text-[11px] text-navy/70">{focusRow.item.visual.note}</div>}
+            </div>
+            <button onClick={() => setFocus(null)} aria-label="Bỏ chọn"><Icon name="close" className="size-4 text-navy/60" /></button>
+          </div> : <div className="num text-navy/80">
+            {e.nB ? <>B {e.nB}/6 · chênh <b className={dCls(e.delta)}>{signedTr(e.delta)}</b> · HĐ tham khảo <b className="text-navy">{trieu(e.contract)}</b></> : <>Đang xem phương án A (đúng hợp đồng) · chạm <Icon name="eye" className="inline size-3.5" /> để xem vị trí hạng mục</>}
+          </div>}
         </div>
       </div>
       <button onClick={() => setShowImg(v => !v)} className="flex w-full items-center justify-center gap-1 py-1 text-[12px] font-medium text-navy/70 lg:hidden">
@@ -84,13 +81,19 @@ export default function ChoicesPage() {
 
       <Summary e={e} plan={plan} planA={planA} start={start} />
       {choiceItems.map(c => <ItemCard key={c.id} c={c} r={e.rows.find(r => r.item.id === c.id)!} focused={focus === c.id} onView={() => view(c.id)} />)}
+      <section className="card space-y-2 p-4">
+        <h2 className="text-sm font-semibold text-navy">Phối màu mặt tiền: 3 phương án</h2>
+        {colorSchemes.chosenNote && <p className="text-xs text-navy/75">★ {colorSchemes.chosenNote} Đổi màu không đổi giá.</p>}
+        <SchemeCards onPick={() => { setFocus(null); setShowImg(true); }} />
+        <a href="#sa-ban" className="block text-xs font-medium text-brick">Bảng màu từng bộ phận ở trang Sa bàn →</a>
+      </section>
       <section className="card p-4 text-xs leading-relaxed text-navy/75">
         <h2 className="mb-1 text-sm font-semibold text-navy">Cách áp dụng</h2>
         <ul className="list-disc space-y-1 pl-5">
           <li>Giá hợp đồng ký {vnd(project.contract.value)} đ tính theo <b>phương án A</b>. Chọn B ở trang này chỉ để so sánh — tổng và giá HĐ ở đây là <b>tham khảo</b>.</li>
           <li>{choiceMeta.priceNote}</li>
           <li>Khi chủ nhà chốt B: hai bên lập phụ lục, chênh lệch tính như phát sinh — {project.contract.changeOrders.toLowerCase()}.</li>
-          <li>Ảnh hạng mục là ảnh minh họa (tô đỏ = vị trí hạng mục); màu vật liệu xem ở ô màu theo phương án phối màu đang chọn (đổi ở góc trên ảnh hoặc trang Sa bàn); kiểu lan can B là minh họa.</li>
+          <li>Ảnh hạng mục là ảnh minh họa (tô đỏ = vị trí hạng mục); màu vật liệu xem ở ô màu theo phương án phối màu đang chọn (đổi ở phía trên ảnh hoặc trang Sa bàn); kiểu lan can B là minh họa.</li>
         </ul>
       </section>
     </div>
@@ -99,14 +102,21 @@ export default function ChoicesPage() {
 
 /* ───────── Ảnh tĩnh hạng mục: ab5 có ảnh riêng A (kính) ↔ B (sắt hộp); hạng mục khác 1 ảnh vị trí */
 const VD = choiceMeta.visualDir;
-function ItemImage({ c, side }: { c: ChoiceItem; side: 'A' | 'B' }) {
-  const id = side === 'B' && c.visual.imgB ? c.visual.imgB : c.visual.img;
-  const widths = id.startsWith('ab5') ? [600, 900] : [600, 1200];
-  return <div className="relative grid h-full w-full place-items-center overflow-hidden bg-[#f6f1e8]">
-    <img key={id} src={imgUrl(VD, id, widths[0])} srcSet={srcSet(VD, id, widths)} sizes="(min-width: 1024px) 40vw, 100vw" width={widths[1]} height={(widths[1] * 2) / 3}
-      alt={`Ảnh minh họa: ${c.name}${c.visual.imgB ? ` — phương án ${side}` : ''}`} className="h-full w-full object-contain" decoding="async" />
-    <span className="pointer-events-none absolute bottom-[72px] right-2 bg-card/90 px-2 py-0.5 text-[12px] font-medium text-navy shadow lg:bottom-auto lg:top-12">{gallery.label}{c.visual.imgB ? ` · ${side}` : ''}</span>
+function Pic({ dir, id, w, h, alt, tag }: { dir: string; id: string; w: number; h: number; alt: string; tag: string }) {
+  const W = [600, 1200];
+  return <div className="relative h-full w-full">
+    <img key={id} src={imgUrl(dir, id, W[0])} srcSet={srcSet(dir, id, W)} sizes="(min-width: 1024px) 40vw, 100vw" width={w} height={h} alt={`${gallery.label}: ${alt}`} className="absolute inset-0 h-full w-full object-contain" decoding="async" />
+    <span className="pointer-events-none absolute bottom-0 left-0 bg-card/90 px-2 py-0.5 text-[12px] font-medium text-navy shadow">{tag}</span>
   </div>;
+}
+function ItemImage({ c, side }: { c: ChoiceItem; side: 'A' | 'B' }) {
+  const v = c.visual, two = !!v.imgB;
+  return <Pic dir={VD} id={side === 'B' && v.imgB ? v.imgB : v.img} w={v.w} h={v.h} alt={`${c.name}${two ? `, phương án ${side}` : ''}`} tag={`${gallery.label}${two ? ` · ${side}` : ''}`} />;
+}
+/** Chưa chọn hạng mục: mặt tiền theo phương án phối màu đang chọn */
+function SchemeImage() {
+  const s = schemeById(useSchemeId()), i = schemes.indexOf(s);
+  return <Pic dir={colorSchemes.imageDir} id={s.image.img} w={s.image.w} h={s.image.h} alt={`phối màu ${i + 1}, ${s.name}`} tag={`${gallery.label} · Màu ${i + 1}${s.id === colorSchemes.chosen ? ' ★ đã chọn' : ''}`} />;
 }
 
 /** Ô màu vật liệu của hạng mục theo phương án phối màu đang chọn */
@@ -180,7 +190,7 @@ function Bars({ e }: { e: Eval }) {
 /* ───────── Một hạng mục */
 function ItemCard({ c, r, focused, onView }: { c: ChoiceItem; r: ItemEval; focused: boolean; onView: () => void }) {
   const u = unitTxt(c);
-  return <section id={`ab-${c.id}`} className={`card scroll-mt-[45dvh] overflow-hidden lg:scroll-mt-6 ${focused ? 'ring-2 ring-brick/50' : ''}`}>
+  return <section id={`ab-${c.id}`} className={`card scroll-mt-[60dvh] overflow-hidden lg:scroll-mt-28 ${focused ? 'ring-2 ring-brick/50' : ''}`}>
     <div className="flex items-start gap-3 px-4 pt-3">
       <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-navy text-[12px] font-bold uppercase text-white">{c.id}</span>
       <div className="min-w-0 flex-1">

@@ -6,7 +6,7 @@ export interface EstimateSection { code: string; name: string; subtotal: number;
 export interface ChoiceOption { label: string; amount: number; unitPrice?: number; delta?: number; priceSource?: string; note?: string | null }
 export interface ChoiceQuote { label: string; unitPrice: number; unitPriceGross: number; amount: number; delta: number; range: string; source: string; url: string; note: string | null; default: boolean }
 /** A9: ảnh tĩnh hạng mục A/B (public/<visualDir><img>-<rộng>.webp); imgB = ảnh riêng phương án B (lan can) */
-export interface ChoiceVisual { img: string; imgB?: string; note?: string }
+export interface ChoiceVisual { img: string; imgB?: string; w: number; h: number; note?: string }
 export interface ChoiceItem { id: string; name: string; lines: string[]; qty: number; qtyContract?: number; unit: string; qtyLabel: string; selected: 'A' | 'B'; defaultQuote: number; optionA: ChoiceOption; optionB: ChoiceOption; quotes: ChoiceQuote[]; visual: ChoiceVisual }
 export interface AuxRule { default: boolean; text: string; lines: Record<string, { rate: number; of: string[] }> }
 export interface VatPeriod { ratePercent: number; validFrom: string; validTo: string | null; basis: string }

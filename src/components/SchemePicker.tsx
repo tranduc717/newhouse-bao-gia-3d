@@ -1,4 +1,6 @@
 import { Fragment } from 'react';
+import { gallery } from '../data/project';
+import { imgUrl, srcSet } from '../lib/gallery';
 import { colorSchemes, schemes, setScheme, useSchemeId, type SchemeItem } from '../lib/scheme';
 
 const dotsOf = (items: SchemeItem[]) => ['wallExt', 'accent', 'floor', 'frame'].map(m => items.find(i => i.mat.includes(m))?.hex ?? '#ccc');
@@ -13,6 +15,25 @@ export default function SchemePicker({ compact = false }: { compact?: boolean })
         className={`flex shrink-0 items-center gap-1.5 border px-2 py-1 text-[12px] font-medium shadow-sm transition ${on ? 'border-brick bg-card text-navy ring-2 ring-brick/40' : 'border-navy/35 bg-card/90 text-navy/75'}`}>
         <span className="flex -space-x-1">{dotsOf(s.items).map((h, k) => <i key={k} className="size-3 rounded-full border border-white" style={{ background: h }} />)}</span>
         {compact ? `Màu ${i + 1}` : `${i + 1}. ${s.name}`}{s.id === colorSchemes.chosen && <span className="text-brick" title={colorSchemes.chosenNote}>{compact ? ' ★' : ' · ★ đã chọn'}</span>}
+      </button>;
+    })}
+  </div>;
+}
+
+/** Ảnh mặt tiền 3 phương án phối màu; chạm ảnh = chọn phương án */
+export function SchemeCards({ onPick }: { onPick?: () => void }) {
+  const cur = useSchemeId(), W = [600, 1200];
+  return <div className="grid gap-3 sm:grid-cols-3">
+    {schemes.map((s, i) => {
+      const on = s.id === cur;
+      return <button key={s.id} onClick={() => { setScheme(s.id); onPick?.(); }} aria-pressed={on} className={`flex flex-col overflow-hidden border bg-card text-left transition ${on ? 'border-brick ring-2 ring-brick/40' : 'border-navy/25 hover:border-navy/50'}`}>
+        <span className="relative block w-full bg-[#f6f1e8]">
+          <img src={imgUrl(colorSchemes.imageDir, s.image.img, W[0])} srcSet={srcSet(colorSchemes.imageDir, s.image.img, W)} sizes="(min-width: 640px) 30vw, 100vw" width={s.image.w} height={s.image.h} loading="lazy" decoding="async" alt={`${gallery.label}: phối màu ${i + 1}, ${s.name}`} className="block h-auto w-full" />
+          <span className="absolute left-1.5 top-1.5 bg-card/90 px-1.5 py-0.5 text-[11px] font-medium text-navy shadow">{gallery.label}</span>
+        </span>
+        <span className="block px-2.5 py-2 text-[13px] font-semibold leading-snug text-navy">{i + 1}. {s.name}
+          {s.id === colorSchemes.chosen && <span className="chip ml-1 bg-amber-100 !py-0 text-amber-900">★ đã chọn</span>}{on && <span className="chip ml-1 bg-brick !py-0 text-white">đang xem</span>}
+        </span>
       </button>;
     })}
   </div>;
@@ -34,6 +55,7 @@ export function SchemeTable() {
       <h2 className="font-semibold text-navy">Bảng phối màu — 3 phương án</h2>
       {colorSchemes.chosenNote && <p className="text-[13px] font-medium text-navy">★ {colorSchemes.chosenNote}</p>}
       <p className="text-[12px] leading-snug text-navy/60">{colorSchemes.note.split(' mat = ')[0]}</p>
+      <div className="pt-1"><SchemeCards /></div>
     </div>
     <div className="overflow-x-auto">
       <table className="w-full min-w-[640px] border-t border-navy/25 text-left">

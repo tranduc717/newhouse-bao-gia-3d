@@ -1,5 +1,5 @@
 {
- "schemaVersion": "2.10",
+ "schemaVersion": "2.11",
  "meta": {
   "id": "nha-o-gia-dinh-3-tang-dn-2026",
   "title": "Báo giá thi công nhà ở gia đình 2 tầng + tum – Đà Nẵng",
@@ -9,7 +9,7 @@
   "purpose": "Trang mẫu quảng cáo công khai – thông tin cá nhân chủ nhà và nhà thầu gốc đã ẩn",
   "createdAt": "2026-11-20",
   "updatedAt": "2026-12-28",
-  "session": "A11",
+  "session": "A9d",
   "sources": ["HỢP ĐỒNG THI CÔNG (PDF)", "DỰ TOÁN CHI TIẾT (PNG)", "XIN PHÉP XÂY DỰNG (PDF)", "KIẾN TRÚC / KẾT CẤU / MEP (PDF)"],
   "changelog": [
    {"session": "A1", "date": "2026-11-20", "text": "Nhập 56 dòng dự toán, hợp đồng, 9 đợt thanh toán, bảo hành, vật tư"},
@@ -119,6 +119,11 @@
     "session": "A11",
     "date": "2026-12-28",
     "text": "v2.10: quickQuote (đơn giá/m² 4 gói 6,0 / 6,2 / 6,6 / 7,1 tr, hệ số móng, mái, bảng hãng theo gói — anh duyệt 28/12); điều khoản + bảo mật nêu trang Báo giá nhanh. Số liệu nhà Phạm Như Hiền không đổi."
+   },
+   {
+    "session": "A9d",
+    "date": "2026-12-28",
+    "text": "v2.11: thay hết ảnh tạm trang Phương án A/B (ab1–4, ab6 từ mô hình SketchUp; ab5 làm bằng AI từ ảnh SketchUp); thêm ảnh 3 phương án phối màu (pa1–pa3). Số liệu không đổi."
    }
   ]
  },
@@ -851,7 +856,7 @@
       }
      ],
      "qtyContract": 140,
-     "visual": {"img": "ab1", "note": "Vùng lát gạch 800 × 800 (tô đỏ): phòng khách, bếp, hành lang, phòng ngủ T1–T2"}
+     "visual": {"img": "ab1", "w": 1720,"h": 1120,"note": "Vùng lát gạch 800 × 800 (tô đỏ) ở tầng 1, tầng 2; phòng thờ tầng tum lát cùng loại, không vẽ ở đây"}
     },
     {
      "id": "ab2",
@@ -910,7 +915,7 @@
       }
      ],
      "qtyContract": 51,
-     "visual": {"img": "ab2", "note": "Cửa, vách nhôm kính các tầng (tô đỏ)"}
+     "visual": {"img": "ab2", "w": 1560,"h": 1170,"note": "Cửa, vách nhôm kính mặt tiền (tô đỏ); các cửa bên trong và phía sau không thấy ở góc này"}
     },
     {
      "id": "ab3",
@@ -968,7 +973,7 @@
        "default": false
       }
      ],
-     "visual": {"img": "ab3", "note": "Vị trí 3 WC (tô đỏ): WC1 tầng 1, WC2 + WC3 tầng 2"}
+     "visual": {"img": "ab3", "w": 1720,"h": 1120,"note": "Vị trí 3 WC (tô đỏ): WC1 tầng 1, WC2 + WC3 tầng 2"}
     },
     {
      "id": "ab4",
@@ -1026,7 +1031,7 @@
        "default": false
       }
      ],
-     "visual": {"img": "ab4", "note": "Tường sơn trong + ngoài (tô đỏ)"}
+     "visual": {"img": "ab4", "w": 1560,"h": 1170,"note": "Tường sơn ngoài nhà (tô đỏ); hạng mục gồm cả sơn trong nhà"}
     },
     {
      "id": "ab5",
@@ -1085,7 +1090,7 @@
       }
      ],
      "qtyContract": 32.6,
-     "visual": {"img": "ab5-a", "imgB": "ab5-b", "note": "A: lan can kính, tay vịn gỗ · B: song đứng sắt hộp sơn tĩnh điện (minh họa)"}
+     "visual": {"img": "ab5-a", "imgB": "ab5-b", "w": 2720,"h": 1530,"note": "A: lan can kính · B: song đứng sắt hộp sơn tĩnh điện"}
     },
     {
      "id": "ab6",
@@ -1144,7 +1149,7 @@
       }
      ],
      "qtyContract": 122.5,
-     "visual": {"img": "ab6", "note": "Vùng chống thấm (tô đỏ): WC tầng 2, ban công, sân thượng, sân phơi, sân mái"}
+     "visual": {"img": "ab6", "w": 1720,"h": 1670,"note": "Vùng chống thấm (tô đỏ): WC tầng 2, ban công, sân thượng, sân phơi, sân mái"}
     }
    ],
    "priceVat": {
@@ -1153,7 +1158,7 @@
     "basis": "Hàng hóa, dịch vụ của 6 hạng mục (gạch ốp lát, nhôm kính, thiết bị vệ sinh, sơn, lan can sắt, chống thấm) thuộc diện giảm thuế GTGT còn 8% theo NĐ 174/2025/NĐ-CP (sản phẩm từ kim loại đúc sẵn không còn trong Phụ lục I) — báo giá T11–12/2026 tính VAT 8%"
    },
    "qtyNote": "Từ D5: chênh A/B tính theo khối lượng bản vẽ (K8) của dòng dự toán; vật liệu phụ C.14, D.W.11 tính theo chênh lệch dòng.",
-   "visualNote": "A9: ảnh tĩnh chụp từ mô hình 3D A8 (tag git a8-3d), public/anh/phuong-an/<img>-<rộng>.webp. Màu vật liệu xem ở ô màu phối màu PA1–PA3.",
+   "visualNote": "A9d: ab1–4, ab6 chụp từ mô hình SketchUp; ab5-a/b làm bằng AI từ ảnh SketchUp. public/anh/phuong-an/<img>-<600|1200>.webp.",
    "visualDir": "anh/phuong-an/"
   },
   "total": 2122887750,
@@ -1365,7 +1370,8 @@
      {"group": "Cơ khí", "part": "Lam nhôm mặt tiền 38×76", "color": "Vân gỗ óc chó", "hex": "#6B4A33", "where": "14 thanh", "mat": ["alu"],"rooms": []},
      {"group": "Cơ khí", "part": "Conwood dưới ban công", "color": "Vân gỗ teak", "hex": "#A8774F", "where": "", "mat": ["conwood"],"rooms": []},
      {"group": "Cơ khí", "part": "Mái tôn sân phơi, sàn mái", "color": "Ghi xám", "hex": "#6E7781", "where": "", "mat": ["ton"],"rooms": []}
-    ]
+    ],
+    "image": {"img": "pa1", "w": 2720,"h": 1530}
    },
    {
     "id": "s2",
@@ -1426,7 +1432,8 @@
      {"group": "Cơ khí", "part": "Lam nhôm mặt tiền 38×76", "color": "Vân gỗ sồi sáng", "hex": "#B88A5C", "where": "", "mat": ["alu"],"rooms": []},
      {"group": "Cơ khí", "part": "Conwood dưới ban công", "color": "Vân gỗ sồi", "hex": "#B98A5E", "where": "", "mat": ["conwood"],"rooms": []},
      {"group": "Cơ khí", "part": "Mái tôn sân phơi, sàn mái", "color": "Nâu đỏ", "hex": "#7A4B3A", "where": "", "mat": ["ton"],"rooms": []}
-    ]
+    ],
+    "image": {"img": "pa2", "w": 2720,"h": 1530}
    },
    {
     "id": "s3",
@@ -1479,13 +1486,15 @@
      {"group": "Cơ khí", "part": "Lam nhôm mặt tiền 38×76", "color": "Vân gỗ teak", "hex": "#9A6A43", "where": "", "mat": ["alu"],"rooms": []},
      {"group": "Cơ khí", "part": "Conwood dưới ban công", "color": "Vân gỗ teak", "hex": "#9A6A43", "where": "", "mat": ["conwood"],"rooms": []},
      {"group": "Cơ khí", "part": "Mái tôn sân phơi, sàn mái", "color": "Xanh navy", "hex": "#2C4560", "where": "", "mat": ["ton"],"rooms": []}
-    ]
+    ],
+    "image": {"img": "pa3", "w": 2720,"h": 1530}
    }
   ],
   "chosen": "s1",
   "chosenAt": "2026-12-06",
   "chosenNote": "NEW HOUSE đề xuất phương án 1 (Hiện đại trắng – ghi) cho công trình này. Chủ nhà xem và chọn được cả 3 phương án.",
-  "chosenNoteInternal": "NEW HOUSE chốt phương án 1 (Hiện đại trắng – ghi) cho công trình này ngày 06/12/2026; chủ nhà vẫn xem được cả 3 phương án."
+  "chosenNoteInternal": "NEW HOUSE chốt phương án 1 (Hiện đại trắng – ghi) cho công trình này ngày 06/12/2026; chủ nhà vẫn xem được cả 3 phương án.",
+  "imageDir": "anh/phuong-an/"
  },
  "schedule": {
   "note": "Tiến độ dự kiến 135 ngày (gồm thứ Bảy, Chủ nhật) chia 20 tuần, 9 mốc thanh toán theo paymentSchedule. day = ngày thứ n kể từ ngày khởi công (ngày khởi công = ngày 1). Công việc thuộc đợt có mốc đầu tiên ≥ ngày kết thúc. zones = vị trí công việc (cú pháp như estimate.locations, thêm part:<tên>@<tầng>), hiện dạng chữ. Ảnh nhà dựng tới hết từng đợt: gallery.progress.",

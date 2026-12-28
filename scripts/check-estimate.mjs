@@ -281,7 +281,11 @@ console.log(`Dòng: ${lines} · Tổng: ${total.toLocaleString('vi-VN')} · HĐ:
       if (!pg.items.some(x => x.id === pg.done && x.stage === ps.stages.length)) errs.push('Ảnh nhà hoàn thành phải là ảnh đợt cuối');
     }
     for (const c of ci.items) { const v = c.visual; if (!v?.img) { errs.push(`${c.id}: thiếu visual.img`); continue; }
-      for (const id of [v.img, v.imgB].filter(Boolean)) for (const w of id.startsWith('ab5') ? [600, 900] : [600, 1200]) file(`${ci.visualDir}${id}-${w}.webp`, LIM_S, `Ảnh A/B ${c.id}`); }
+      if (!(v.w > 0 && v.h > 0)) errs.push(`${c.id}: visual thiếu cỡ ảnh w, h`);
+      for (const id of [v.img, v.imgB].filter(Boolean)) for (const w of [600, 1200]) file(`${ci.visualDir}${id}-${w}.webp`, LIM_S, `Ảnh A/B ${c.id}`); }
+    csch.items.forEach((s, i) => { if (s.image?.img !== `pa${i + 1}` || !(s.image.w > 0 && s.image.h > 0)) { errs.push(`Phối màu ${s.id}: ảnh phải là pa${i + 1}`); return; }
+      for (const w of [600, 1200]) file(`${csch.imageDir}${s.image.img}-${w}.webp`, LIM_S, `Ảnh phối màu ${s.id}`); });
+    if (csch.chosen !== 's1' || csch.default !== 's1') errs.push('Phối màu đã chọn phải là PA1 (s1)');
     const loc = p.estimate.locations;
     for (const [c, keys] of Object.entries(loc.map)) { if (!codes.has(c)) errs.push(`locations: không có dòng ${c}`);
       for (const k of keys) { if (k.startsWith('room:') && !roomIds.has(k.slice(5))) errs.push(`locations ${c}: không có phòng ${k}`); if (k.startsWith('part:') && !(k.slice(5) in loc.partLabels && k.slice(5) in loc.partLevels)) errs.push(`locations ${c}: bộ phận ${k} chưa có nhãn/tầng`); } }
